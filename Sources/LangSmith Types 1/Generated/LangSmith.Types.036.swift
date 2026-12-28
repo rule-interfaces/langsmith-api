@@ -1,0 +1,15 @@
+public import JSON
+public import JSON_Macros
+
+extension LangSmith {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ResponseBodyForRunsGenerateQuery: Hashable, Sendable, JSON.Coded {
+        public var filter: String
+        public var feedbackUrls: [String: String]
+
+        public init(filter: String, feedbackUrls: [String: String]) {
+            self.filter = filter
+            self.feedbackUrls = feedbackUrls
+        }
+    }
+}

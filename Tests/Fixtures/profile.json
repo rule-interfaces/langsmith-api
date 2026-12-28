@@ -1,0 +1,698 @@
+{
+  "namespace": "LangSmith",
+  "root": "/api",
+  "outside": [
+    "/.well-known",
+    "/auth",
+    "/aws-marketplace",
+    "/me",
+    "/oauth",
+    "/orgs",
+    "/repos",
+    "/userinfo",
+    "/v1/agent-builder",
+    "/v1/fleet",
+    "/v2/sql",
+    "/workspaces"
+  ],
+  "corrections": {
+    "paths": {
+      "/api/v1/datasets/{dataset_id}/csv": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": null,
+                "text/csv": {
+                  "schema": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/v1/datasets/{dataset_id}/jsonl": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": null,
+                "application/octet-stream": {
+                  "schema": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/v1/datasets/{dataset_id}/openai_ft": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": null,
+                "application/octet-stream": {
+                  "schema": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/v2/public/threads/{share_token}/messages": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "text/event-stream": {
+                  "schema": {
+                    "$ref": "#/components/schemas/StreamEvent"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/v2/sandboxes/{sandbox_id}/execute/stream/start": {
+        "post": {
+          "responses": {
+            "200": {
+              "content": {
+                "text/event-stream": {
+                  "schema": {
+                    "$ref": "#/components/schemas/StreamEvent"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/v2/sandboxes/{sandbox_id}/execute/stream/resume": {
+        "post": {
+          "responses": {
+            "200": {
+              "content": {
+                "text/event-stream": {
+                  "schema": {
+                    "$ref": "#/components/schemas/StreamEvent"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/v1/audit-logs": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v1/orgs/current/model-price-map": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v1/orgs/current/tracing-keys": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v1/runs/rules/{rule_id}/logs/v2": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v1/service-accounts/{service_account_id}/federation-rules": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v1/repos": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v1/comments/{owner}/{repo}": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v1/comments/{owner}/{repo}/{parent_comment_id}": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v1/commits/{owner}/{repo}": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v1/platform/annotation-queues/{queue_id}/items": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v1/platform/annotation-queues/{queue_id}/reviewers": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v1/platform/evaluators": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v1/platform/mcp-vendors/{vendor_slug}/tools": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v1/platform/orgs/current/user-groups/{user_group_id}/access-policies": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v1/platform/orgs/current/user-groups/{user_group_id}/members": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v1/platform/orgs/current/user-groups/{user_group_id}/workspace-members": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v1/platform/orgs/current/user-groups/{user_group_id}/workspaces": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v1/platform/orgs/current/user-groups": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v1/platform/sessions/{session_id}/users": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v1/platform/tools": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v1/platform/tracing-views": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v2/custom-apps": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v2/datasets/{dataset_id}/versions": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v2/datasets": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v2/platform/bulk-exports/destinations": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v2/platform/bulk-exports/{bulk_export_id}/runs": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v2/platform/bulk-exports": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v2/platform/gateway-policies": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v2/playground-settings": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v2/public/threads/{share_token}/traces": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v2/runs/rules": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v2/sandboxes/boxes/{name}/service-urls": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v2/sandboxes/usage/costs": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v2/sandboxes/volumes": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v2/sessions/{session_id}/views": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v2/sessions": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v2/threads/{thread_id}/traces": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v2/traces/{trace_id}/runs": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v2/workspaces/current/secrets": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v2/workspaces": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/fleet/agents": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/fleet/orgs/{org_id}/tenants": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/fleet/orgs": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/fleet/secrets": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/fleet/threads": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/fleet/usage/agents": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/fleet/usage/users": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/fleet/users": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/repos/{owner}/{repo}/tags/{tag_name}/history": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/v2/public/threads/{share_token}/stats": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "text/event-stream": {
+                  "schema": {
+                    "$ref": "#/components/schemas/StreamEvent"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/v2/public/threads/{share_token}/traces/{trace_id}/runs": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "text/event-stream": {
+                  "schema": {
+                    "$ref": "#/components/schemas/StreamEvent"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/v1/runs/{run_id}": {
+        "patch": {
+          "responses": {
+            "202": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": {
+                      "allOf": null,
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/v1/runs": {
+        "post": {
+          "responses": {
+            "202": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": {
+                      "allOf": null,
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/v1/runs/batch": {
+        "post": {
+          "responses": {
+            "202": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": {
+                      "allOf": null,
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/v1/platform/alerts/{session_id}/test": {
+        "post": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": {
+                      "allOf": null,
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/v1/platform/alerts/{session_id}/{alert_rule_id}": {
+        "delete": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": {
+                      "allOf": null,
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "StreamEvent": {
+          "type": "object",
+          "description": "One server-sent event: its name and its data.",
+          "required": [
+            "event",
+            "data"
+          ],
+          "properties": {
+            "event": {
+              "type": "string"
+            },
+            "data": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "streams": {
+    "POST /api/v2/runs/query": {
+      "kind": "text",
+      "part": "shared.SSEEvent",
+      "end": {
+        "event": "end"
+      }
+    },
+    "POST /api/v2/threads/query": {
+      "kind": "text",
+      "part": "shared.SSEEvent",
+      "end": {
+        "event": "end"
+      }
+    },
+    "POST /api/v2/traces/query": {
+      "kind": "text",
+      "part": "shared.SSEEvent",
+      "end": {
+        "event": "end"
+      }
+    },
+    "GET /api/v2/public/threads/{share_token}/messages": {
+      "kind": "text",
+      "part": "StreamEvent"
+    },
+    "POST /api/v2/sandboxes/{sandbox_id}/execute/stream/start": {
+      "kind": "text",
+      "part": "StreamEvent",
+      "end": {
+        "event": [
+          "exit",
+          "ack_required"
+        ]
+      }
+    },
+    "POST /api/v2/sandboxes/{sandbox_id}/execute/stream/resume": {
+      "kind": "text",
+      "part": "StreamEvent",
+      "end": {
+        "event": [
+          "exit",
+          "ack_required"
+        ]
+      }
+    },
+    "GET /api/v2/public/threads/{share_token}/stats": {
+      "kind": "text",
+      "part": "StreamEvent"
+    },
+    "GET /api/v2/public/threads/{share_token}/traces/{trace_id}/runs": {
+      "kind": "text",
+      "part": "StreamEvent"
+    }
+  },
+  "operations": {
+    "POST /api/v1/charts/{chart_id}": "get",
+    "POST /api/v1/charts/section/{section_id}": "get",
+    "POST /api/v1/org-charts/{chart_id}": "get",
+    "POST /api/v1/org-charts/section/{section_id}": "get",
+    "POST /api/v1/annotation-queues/status/{annotation_queue_run_id}": "create",
+    "POST /api/v1/comments/{owner}/{repo}": "create",
+    "POST /api/v1/comments/{owner}/{repo}/{parent_comment_id}": "create",
+    "POST /api/v1/commits/{owner}/{repo}": "create",
+    "POST /api/v1/examples/upload/{dataset_id}": "create",
+    "POST /api/v1/feedback/tokens/{token}": "create",
+    "POST /api/v1/likes/{owner}/{repo}": "create",
+    "POST /api/v1/platform/alerts/{session_id}": "create",
+    "PATCH /api/v1/charts/{chart_id}": "update",
+    "PATCH /api/v1/charts/section/{section_id}": "update",
+    "PATCH /api/v1/org-charts/{chart_id}": "update",
+    "PATCH /api/v1/org-charts/section/{section_id}": "update",
+    "POST /api/v1/annotation-queues/populate": "callAsFunction",
+    "POST /api/v1/annotation-queues/{queue_id}/runs/delete": "callAsFunction",
+    "POST /api/v1/charts/preview": "callAsFunction",
+    "POST /api/v1/charts/section/clone": "callAsFunction",
+    "POST /api/v1/comments/{owner}/{repo}/{parent_comment_id}/like": "callAsFunction",
+    "POST /api/v1/datasets/clone": "callAsFunction",
+    "POST /api/v1/datasets/upload": "callAsFunction",
+    "POST /api/v1/datasets/upload-experiment": "callAsFunction",
+    "POST /api/v1/examples/validate": "callAsFunction",
+    "POST /api/v1/login": "callAsFunction",
+    "POST /api/v1/mcp/proxy": "callAsFunction",
+    "POST /api/v1/org-charts/preview": "callAsFunction",
+    "POST /api/v1/orgs/current/set-default-sso-provision": "callAsFunction",
+    "POST /api/v1/orgs/current/setup": "callAsFunction",
+    "POST /api/v1/platform/annotation-queues/{queue_id}/items/delete": "callAsFunction",
+    "POST /api/v1/platform/datasets/examples/delete": "callAsFunction",
+    "POST /api/v1/platform/gateway-policies/search": "callAsFunction",
+    "POST /api/v1/platform/ops/backfills/restart": "callAsFunction",
+    "POST /api/v1/prompt-webhooks/test": "callAsFunction",
+    "POST /api/v1/prompts/invoke_prompt": "callAsFunction",
+    "POST /api/v1/public/{share_token}/datasets/runs/generate-query": "callAsFunction",
+    "POST /api/v1/public/{share_token}/datasets/runs/query": "callAsFunction",
+    "POST /api/v1/public/{share_token}/datasets/runs/stats": "callAsFunction",
+    "POST /api/v1/public/{share_token}/runs/query": "callAsFunction",
+    "POST /api/v1/repos/optimize-job": "callAsFunction",
+    "POST /api/v1/runs/delete": "callAsFunction",
+    "POST /api/v1/runs/generate-query": "callAsFunction",
+    "POST /api/v1/runs/group/stats": "callAsFunction",
+    "POST /api/v1/runs/query": "callAsFunction",
+    "POST /api/v1/runs/query/validate": "callAsFunction",
+    "POST /api/v1/runs/rules/trigger": "callAsFunction",
+    "POST /api/v1/runs/rules/validate": "callAsFunction",
+    "POST /api/v1/runs/stats": "callAsFunction",
+    "POST /api/v1/sessions/{session_id}/insights/configs/generate": "callAsFunction",
+    "POST /api/v1/sso/email-lookup": "callAsFunction",
+    "POST /api/v1/sso/email-verification/confirm": "callAsFunction",
+    "POST /api/v1/sso/email-verification/send": "callAsFunction",
+    "POST /api/v1/sso/email-verification/status": "callAsFunction",
+    "POST /api/v2/ai-search/parse": "callAsFunction",
+    "POST /api/v2/public/{share_token}/runs/query": "callAsFunction",
+    "POST /api/v2/runs/query": "callAsFunction",
+    "POST /api/v2/runs/users/query": "callAsFunction",
+    "POST /api/v2/sandboxes/boxes/batch-delete": "callAsFunction",
+    "POST /api/v2/sandboxes/browsers/{name}/extensions/load": "callAsFunction",
+    "POST /api/v2/sandboxes/{sandbox_id}/commands/query": "callAsFunction",
+    "POST /api/v2/sandboxes/{sandbox_id}/execute/stream/kill": "callAsFunction",
+    "POST /api/v2/sandboxes/{sandbox_id}/execute/stream/resume": "callAsFunction",
+    "POST /api/v2/sandboxes/{sandbox_id}/execute/stream/start": "callAsFunction",
+    "POST /api/v2/sandboxes/{sandbox_id}/execute/stream/stdin": "callAsFunction",
+    "POST /api/v2/sandboxes/{sandbox_id}/network-logs/query": "callAsFunction",
+    "POST /api/v2/threads/query": "callAsFunction",
+    "POST /api/v2/threads/stats": "callAsFunction",
+    "POST /api/v2/traces/query": "callAsFunction",
+    "POST /aws-marketplace/register": "callAsFunction",
+    "POST /oauth/authorize/approve": "callAsFunction",
+    "POST /oauth/register": "callAsFunction",
+    "POST /oauth/revoke": "callAsFunction",
+    "POST /v2/sql/query": "callAsFunction"
+  },
+  "steps": {
+    "/api/v1/platform/tools/{handle}": "tool",
+    "/orgs/current/data-planes/{id}": "dataPlane",
+    "/oauth/client/{clientID}": "client",
+    "/v1/fleet/tenants/{tenant_id}/users/{id}": "user",
+    "/api/v1/examples/upload/{dataset_id}": "upload",
+    "/api/v1/platform/oauth/authorized-apps/{clientID}": "authorizedApp",
+    "/api/v1/sessions/{session_id}": "session",
+    "/api/v1/workspaces/current/secrets/{key}": "secret",
+    "/api/v1/public/{share_token}/datasets/runs/{run_id}": "run",
+    "/api/v1/annotation-queues/{queue_id}/runs/{queue_run_id}": "run",
+    "/api/v1/bulk-exports/{bulk_export_id}/runs/{run_id}": "run",
+    "/api/v1/charts/{chart_id}": "chart",
+    "/api/v1/org-charts/{chart_id}": "orgChart",
+    "/api/v1/orgs/current/tracing-keys/{api_key_id}": "tracingKey",
+    "/api/v1/orgs/current/service-keys/{api_key_id}": "serviceKey",
+    "/api/v1/hub/environments/{id}": "environment",
+    "/api/v1/platform/datasets/{dataset_id}/experiment-view-overrides/{id}": "experimentViewOverride",
+    "/api/v1/platform/gateway-policies/{id}": "gatewayPolicy",
+    "/api/v1/platform/hub/repos/{owner}/{repo}": "repo",
+    "/api/v1/platform/issues/{id}": "issue",
+    "/api/v1/platform/oauth/clients/{id}": "client",
+    "/api/v1/platform/sessions/{session_id}/issues-agent/webhooks/{id}": "webhook",
+    "/api/v2/public/threads/{share_token}/runs/{run_id}": "run",
+    "/api/v2/public/threads/{share_token}/traces/{trace_id}": "trace",
+    "/api/v2/sandboxes/boxes/{name}": "box",
+    "/api/v2/sandboxes/browsers/{name}": "browser",
+    "/api/v2/sandboxes/registries/{name}": "registry",
+    "/api/v2/sessions/{session_id}": "session",
+    "/repos/{owner}/{repo}": "repo",
+    "/v1/fleet/secrets/{name}": "secret"
+  },
+  "types": {
+    "AnnotationQueueRubricItemSchema": "AnnotationQueueRubricItem",
+    "AnnotationQueueRunAddSchema": "AnnotationQueueRunAdd",
+    "AnnotationQueueRunSchema": "AnnotationQueueRun",
+    "AnnotationQueueSchema": "AnnotationQueue",
+    "AnnotationQueueSchemaWithRubric": "AnnotationQueueWithRubric",
+    "AnnotationQueueSchemaWithSize": "AnnotationQueueWithSize",
+    "AnnotationQueueSizeSchema": "AnnotationQueueSize",
+    "AssignedReviewerSchema": "AssignedReviewer",
+    "DatasetPublicSchema": "DatasetPublic",
+    "DatasetSchemaForUpdate": "DatasetForUpdate",
+    "DatasetShareSchema": "DatasetShare",
+    "FeedbackCreateCoreSchema": "FeedbackCreateCore",
+    "FeedbackIngestTokenCreateSchema": "FeedbackIngestTokenCreate",
+    "FeedbackIngestTokenSchema": "FeedbackIngestToken",
+    "FeedbackSchema": "Feedback",
+    "ModelPriceMapSchema": "ModelPriceMap",
+    "OrganizationDashboardSchema": "OrganizationDashboard",
+    "ResolvedAnnotationQueueRunSchema": "ResolvedAnnotationQueueRun",
+    "RuleLogSchema": "RuleLog",
+    "RunPublicDatasetSchema": "RunPublicDataset",
+    "RunPublicSchema": "RunPublic",
+    "RunRuleSpendLimitSchema-Input": "RunRuleSpendLimitInput",
+    "RunRuleSpendLimitSchema-Output": "RunRuleSpendLimitOutput",
+    "RunRulesPagerdutyAlertSchema": "RunRulesPagerdutyAlert",
+    "RunRulesSchema": "RunRules",
+    "RunRulesWebhookSchema": "RunRulesWebhook",
+    "RunSchema": "Run",
+    "RunSchemaComparisonView": "RunComparisonView",
+    "RunSchemaWithAnnotationQueueInfo": "RunWithAnnotationQueueInfo",
+    "RunShareSchema": "RunShare"
+  }
+}

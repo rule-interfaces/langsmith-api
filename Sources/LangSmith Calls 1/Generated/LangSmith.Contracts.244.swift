@@ -1,0 +1,11 @@
+public import LangSmith_Types
+
+extension LangSmith.Path.V1 {
+    public struct Ace: Sendable {
+        package let contract: LangSmithContracts.API
+    }
+}
+
+extension LangSmith.Path.V1 {
+    public var ace: LangSmith.Path.V1.Ace { .init(contract: contract) }
+}

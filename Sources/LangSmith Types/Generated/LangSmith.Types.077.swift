@@ -1,0 +1,16 @@
+public import JSON
+public import JSON_Macros
+public import LangSmith_Types_1
+
+extension LangSmith {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ThreadsListThreadsResponse: Hashable, Sendable, JSON.Coded {
+        public var items: [LangSmith.ThreadsThreadSummary]?
+        public var nextCursor: String?
+
+        public init(items: [LangSmith.ThreadsThreadSummary]? = nil, nextCursor: String? = nil) {
+            self.items = items
+            self.nextCursor = nextCursor
+        }
+    }
+}

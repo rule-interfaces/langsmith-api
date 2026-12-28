@@ -1,0 +1,64 @@
+public import Coder
+public import IETF_RFC_9562
+public import JSON
+import JSON_IETF_RFC_9562
+public import JSON_Macros
+public import LangSmith_Types_1
+
+extension LangSmith {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ExampleUpdate: Hashable, Sendable, JSON.Coded {
+        public var datasetId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
+        public var inputs: JSON?
+        public var outputs: JSON?
+        public var attachmentsOperations: LangSmith.AttachmentsOperations?
+        public var metadata: JSON?
+        public var split: LangSmith.ExampleUpdate.Split?
+        public var overwrite: Bool?
+
+        public init(
+            datasetId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            inputs: JSON? = nil,
+            outputs: JSON? = nil,
+            attachmentsOperations: LangSmith.AttachmentsOperations? = nil,
+            metadata: JSON? = nil,
+            split: LangSmith.ExampleUpdate.Split? = nil,
+            overwrite: Bool? = nil
+        ) {
+            self.datasetId = datasetId
+            self.inputs = inputs
+            self.outputs = outputs
+            self.attachmentsOperations = attachmentsOperations
+            self.metadata = metadata
+            self.split = split
+            self.overwrite = overwrite
+        }
+    }
+}
+
+extension LangSmith.ExampleUpdate.Split {
+    public static var coder: LangSmith.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isArray { return .list(try JSON.Array(String.coder).parse(json: json)) }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .list(let value): try JSON.Array(String.coder).json(value)
+                case .text(let value): try String.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension LangSmith.ExampleUpdate {
+    public enum Split: Hashable, Sendable, JSON.Coded {
+        indirect case list([String])
+        indirect case text(String)
+        case other(JSON)
+    }
+}

@@ -1,0 +1,18 @@
+public import JSON
+public import JSON_Macros
+public import LangSmith_Types_1
+
+extension LangSmith {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ListPublicRunsResponse: Hashable, Sendable, JSON.Coded {
+        public var runs: [LangSmith.RunPublic]
+        public var cursors: [String: String]
+        public var parsedQuery: String?
+
+        public init(runs: [LangSmith.RunPublic], cursors: [String: String], parsedQuery: String? = nil) {
+            self.runs = runs
+            self.cursors = cursors
+            self.parsedQuery = parsedQuery
+        }
+    }
+}
