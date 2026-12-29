@@ -12,13 +12,13 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "LangSmith", targets: ["LangSmith"]),
-        .library(name: "LangSmith HTTP Client", targets: ["LangSmith HTTP Client"]),
-        .library(name: "LangSmith Test Support", targets: ["LangSmith Test Support"]),
+        .library(name: "Lang Smith", targets: ["Lang Smith"]),
+        .library(name: "Lang Smith HTTP Client", targets: ["Lang Smith HTTP Client"]),
+        .library(name: "Lang Smith Test Support", targets: ["Lang Smith Test Support"]),
     ],
     traits: [
-        .trait(name: "HTTPClient", description: "LangSmith HTTP Client: the region's origin, the key, the workspace and the organization over http-client"),
-        .trait(name: "Generator", description: "LangSmith Generator: writes the Generated folders from the pinned description"),
+        .trait(name: "HTTPClient", description: "Lang Smith HTTP Client: the region's origin, the key, the workspace and the organization over http-client"),
+        .trait(name: "Generator", description: "Lang Smith Generator: writes the Generated folders from the pinned description"),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
@@ -40,16 +40,16 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "LangSmith",
+            name: "Lang Smith",
             dependencies: [
-                .target(name: "LangSmith Calls 1"),
-                .target(name: "LangSmith Contracts 1"),
-                .target(name: "LangSmith Contracts 2"),
-                .target(name: "LangSmith Contracts 3"),
-                .target(name: "LangSmith Contracts 4"),
-                .target(name: "LangSmith Types 1"),
-                .target(name: "LangSmith Types 2"),
-                .target(name: "LangSmith Types"),
+                .target(name: "Lang Smith Calls 1"),
+                .target(name: "Lang Smith Contracts 1"),
+                .target(name: "Lang Smith Contracts 2"),
+                .target(name: "Lang Smith Contracts 3"),
+                .target(name: "Lang Smith Contracts 4"),
+                .target(name: "Lang Smith Types 1"),
+                .target(name: "Lang Smith Types 2"),
+                .target(name: "Lang Smith Types"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Form IETF RFC 4122", package: "form"),
@@ -70,15 +70,15 @@ let package = Package(
             ]
         ),
         .target(
-            name: "LangSmith Calls 1",
+            name: "Lang Smith Calls 1",
             dependencies: [
-                .target(name: "LangSmith Contracts 1"),
-                .target(name: "LangSmith Contracts 2"),
-                .target(name: "LangSmith Contracts 3"),
-                .target(name: "LangSmith Contracts 4"),
-                .target(name: "LangSmith Types 1"),
-                .target(name: "LangSmith Types 2"),
-                .target(name: "LangSmith Types"),
+                .target(name: "Lang Smith Contracts 1"),
+                .target(name: "Lang Smith Contracts 2"),
+                .target(name: "Lang Smith Contracts 3"),
+                .target(name: "Lang Smith Contracts 4"),
+                .target(name: "Lang Smith Types 1"),
+                .target(name: "Lang Smith Types 2"),
+                .target(name: "Lang Smith Types"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Coder", package: "coder"),
@@ -110,11 +110,11 @@ let package = Package(
             ]
         ),
         .target(
-            name: "LangSmith Contracts 1",
+            name: "Lang Smith Contracts 1",
             dependencies: [
-                .target(name: "LangSmith Types 1"),
-                .target(name: "LangSmith Types 2"),
-                .target(name: "LangSmith Types"),
+                .target(name: "Lang Smith Types 1"),
+                .target(name: "Lang Smith Types 2"),
+                .target(name: "Lang Smith Types"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Email Form", package: "email"),
@@ -141,11 +141,11 @@ let package = Package(
             ]
         ),
         .target(
-            name: "LangSmith Contracts 2",
+            name: "Lang Smith Contracts 2",
             dependencies: [
-                .target(name: "LangSmith Types 1"),
-                .target(name: "LangSmith Types 2"),
-                .target(name: "LangSmith Types"),
+                .target(name: "Lang Smith Types 1"),
+                .target(name: "Lang Smith Types 2"),
+                .target(name: "Lang Smith Types"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Coder", package: "coder"),
@@ -171,11 +171,11 @@ let package = Package(
             ]
         ),
         .target(
-            name: "LangSmith Contracts 3",
+            name: "Lang Smith Contracts 3",
             dependencies: [
-                .target(name: "LangSmith Types 1"),
-                .target(name: "LangSmith Types 2"),
-                .target(name: "LangSmith Types"),
+                .target(name: "Lang Smith Types 1"),
+                .target(name: "Lang Smith Types 2"),
+                .target(name: "Lang Smith Types"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Form IETF RFC 3339", package: "form"),
@@ -202,11 +202,11 @@ let package = Package(
             ]
         ),
         .target(
-            name: "LangSmith Contracts 4",
+            name: "Lang Smith Contracts 4",
             dependencies: [
-                .target(name: "LangSmith Types 1"),
-                .target(name: "LangSmith Types 2"),
-                .target(name: "LangSmith Types"),
+                .target(name: "Lang Smith Types 1"),
+                .target(name: "Lang Smith Types 2"),
+                .target(name: "Lang Smith Types"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Coder", package: "coder"),
@@ -232,10 +232,10 @@ let package = Package(
             ]
         ),
         .target(
-            name: "LangSmith Types",
+            name: "Lang Smith Types",
             dependencies: [
-                .target(name: "LangSmith Types 1"),
-                .target(name: "LangSmith Types 2"),
+                .target(name: "Lang Smith Types 1"),
+                .target(name: "Lang Smith Types 2"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Coder", package: "coder"),
@@ -254,7 +254,7 @@ let package = Package(
             ]
         ),
         .target(
-            name: "LangSmith Types 1",
+            name: "Lang Smith Types 1",
             dependencies: [
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Coder", package: "coder"),
@@ -272,9 +272,9 @@ let package = Package(
             ]
         ),
         .target(
-            name: "LangSmith Types 2",
+            name: "Lang Smith Types 2",
             dependencies: [
-                .target(name: "LangSmith Types 1"),
+                .target(name: "Lang Smith Types 1"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Decimal", package: "decimal"),
@@ -290,9 +290,9 @@ let package = Package(
             ]
         ),
         .target(
-            name: "LangSmith HTTP Client",
+            name: "Lang Smith HTTP Client",
             dependencies: [
-                .target(name: "LangSmith"),
+                .target(name: "Lang Smith"),
                 .product(name: "HTTP Client Interface", package: "http-client", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "HTTP", package: "http", condition: .when(traits: ["HTTPClient"])),
@@ -301,23 +301,23 @@ let package = Package(
             ]
         ),
         .target(
-            name: "LangSmith Test Support",
+            name: "Lang Smith Test Support",
             dependencies: [
-                .target(name: "LangSmith")
+                .target(name: "Lang Smith")
             ]
         ),
         .executableTarget(
-            name: "LangSmith Generator",
+            name: "Lang Smith Generator",
             dependencies: [
                 .product(name: "OpenAPI Interface Command", package: "openapi", condition: .when(traits: ["Generator"]))
             ]
         ),
         .testTarget(
-            name: "LangSmith Tests",
+            name: "Lang Smith Tests",
             dependencies: [
-                .target(name: "LangSmith HTTP Client"),
-                .target(name: "LangSmith Test Support"),
-                .target(name: "LangSmith"),
+                .target(name: "Lang Smith HTTP Client"),
+                .target(name: "Lang Smith Test Support"),
+                .target(name: "Lang Smith"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "HTTP Client Interface", package: "http-client", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["HTTPClient"])),
@@ -328,10 +328,10 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "LangSmith Test Support Tests",
+            name: "Lang Smith Test Support Tests",
             dependencies: [
-                .target(name: "LangSmith Test Support"),
-                .target(name: "LangSmith"),
+                .target(name: "Lang Smith Test Support"),
+                .target(name: "Lang Smith"),
                 .product(name: "Byte", package: "byte"),
             ]
         ),

@@ -1,5 +1,7 @@
 {
   "namespace": "LangSmith",
+  "module": "Lang Smith",
+  "typesModule": "Lang Smith Types",
   "root": "/api",
   "outside": [
     "/.well-known",

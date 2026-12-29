@@ -9,15 +9,15 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ## Install
 
 - `.package(url: "https://github.com/rule-interfaces/langsmith-api", branch: "main")`
-- `.product(name: "LangSmith", package: "langsmith-api")`
-- `.product(name: "LangSmith HTTP Client", package: "langsmith-api")`, which needs `traits: ["HTTPClient"]` on the `.package` line
-- `.product(name: "LangSmith Test Support", package: "langsmith-api")`
+- `.product(name: "Lang Smith", package: "langsmith-api")`
+- `.product(name: "Lang Smith HTTP Client", package: "langsmith-api")`, which needs `traits: ["HTTPClient"]` on the `.package` line
+- `.product(name: "Lang Smith Test Support", package: "langsmith-api")`
 
 ## Products
 
-- `LangSmith` (library)
-- `LangSmith HTTP Client` (library)
-- `LangSmith Test Support` (library)
+- `Lang Smith` (library)
+- `Lang Smith HTTP Client` (library)
+- `Lang Smith Test Support` (library)
 
 ## Traits
 
