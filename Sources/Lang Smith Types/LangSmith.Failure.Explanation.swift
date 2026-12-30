@@ -2,36 +2,20 @@ import Coder_Macros
 public import JSON
 public import JSON_Macros
 public import Lang_Smith_Types_1
+public import Product_Macro
 
 extension LangSmith.Failure {
     @Coded(keys: .snake, nulls: .omitted)
+    @Memberwise
     @frozen public struct Explanation: JSON.Coded, Hashable, Sendable {
         public var detail: JSON?
         public var error: JSON?
         public var errorDescription: String?
         @Named("error_class")
-        public var kind: String?
+        public var kind: String? = nil
         public var code: JSON?
         public var message: String?
         public var title: String?
-
-        public init(
-            detail: JSON? = nil,
-            error: JSON? = nil,
-            errorDescription: String? = nil,
-            kind: String? = nil,
-            code: JSON? = nil,
-            message: String? = nil,
-            title: String? = nil
-        ) {
-            self.detail = detail
-            self.error = error
-            self.errorDescription = errorDescription
-            self.kind = kind
-            self.code = code
-            self.message = message
-            self.title = title
-        }
     }
 }
 

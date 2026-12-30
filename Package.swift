@@ -37,6 +37,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/json", branch: "main", traits: ["Decimal", "IETF_RFC_3339", "IETF_RFC_3986", "IETF_RFC_4648", "IETF_RFC_9562", "Macros"]),
         .package(url: "https://github.com/rule-codes/openapi", branch: "main", traits: [.trait(name: "Command", condition: .when(traits: ["Generator"]))]),
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
     ],
     targets: [
         .target(
@@ -251,6 +252,7 @@ let package = Package(
                 .product(name: "JSON IETF RFC 9562", package: "json"),
                 .product(name: "JSON Macros", package: "json"),
                 .product(name: "JSON", package: "json"),
+                .product(name: "Product Macro", package: "product"),
             ]
         ),
         .target(
