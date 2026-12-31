@@ -1,12 +1,10 @@
 # Notice
 
-`langsmith-platform-openapi.json` in this folder is LangChain's description of the LangSmith API, copied from
-https://github.com/langchain-ai/docs at commit `d091515ff26d494d53bb9a1474a4b4894be1e44f`
-(committed 28 December 2026), where it is `src/langsmith/langsmith-platform-openapi.json`. It was copied on
-28 December 2026; it was then the newest version there.
-It is licensed under the MIT License, the text of which is in `LICENSE`, unchanged from that commit.
-
-The file was not changed: it is byte-identical to the one at that commit.
+`langsmith-platform-openapi.json` in this folder is LangChain's description of the LangSmith API, copied unchanged
+from https://github.com/langchain-ai/docs, where it is `src/langsmith/langsmith-platform-openapi.json` on `main`.
+The weekly update (`.github/workflows/update.yml`) copies it again, from the addresses in `source.json`, so the history of the file says when its copy was made.
+It is licensed under the MIT License, the text of which is in `LICENSE`, unchanged from `LICENSE` there; the update
+stops when that text changes.
 
 ## Corrections
 
