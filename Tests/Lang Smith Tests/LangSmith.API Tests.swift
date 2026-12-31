@@ -14,6 +14,15 @@ extension `LangSmith.API Tests` {
         })
     }
 
+    @Test
+    func `a key and an identifier made from a string are written as that string`() {
+        let text = Swift.String(repeating: "a", count: 3)
+
+        #expect(LangSmith.Key(text).description == text)
+        #expect(LangSmith.Workspace.ID(text).description == text)
+        #expect(LangSmith.Organization.ID(text).description == text)
+    }
+
     @Test(
         arguments: [
             (#"{"detail":"Dataset not found"}"#, nil, "Dataset not found"),
