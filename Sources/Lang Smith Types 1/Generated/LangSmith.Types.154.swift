@@ -1,53 +1,46 @@
 public import Coder
 public import IETF_RFC_3339
-public import IETF_RFC_9562
 public import JSON
 import JSON_IETF_RFC_3339
-import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IssuesIssueValidationResult: Hashable, Sendable, JSON.Coded {
-        public var activeRevisionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var baselineExperimentId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var completedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var datasetId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var deploymentId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var outcome: LangSmith.IssuesIssueValidationResult.Outcome?
-        public var reason: String?
-        public var rootTraceIds: [String]?
+    public struct AgentGithubRepo: Hashable, Sendable, JSON.Coded {
+        public var baseBranch: String?
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var id: String?
+        public var provider: LangSmith.AgentGithubRepo.Provider?
+        public var repoUrl: String?
+        public var subdir: String?
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
         public init(
-            activeRevisionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            baselineExperimentId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            completedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            datasetId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            deploymentId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            outcome: LangSmith.IssuesIssueValidationResult.Outcome? = nil,
-            reason: String? = nil,
-            rootTraceIds: [String]? = nil
+            baseBranch: String? = nil,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            id: String? = nil,
+            provider: LangSmith.AgentGithubRepo.Provider? = nil,
+            repoUrl: String? = nil,
+            subdir: String? = nil,
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
         ) {
-            self.activeRevisionId = activeRevisionId
-            self.baselineExperimentId = baselineExperimentId
-            self.completedAt = completedAt
-            self.datasetId = datasetId
-            self.deploymentId = deploymentId
-            self.outcome = outcome
-            self.reason = reason
-            self.rootTraceIds = rootTraceIds
+            self.baseBranch = baseBranch
+            self.createdAt = createdAt
+            self.id = id
+            self.provider = provider
+            self.repoUrl = repoUrl
+            self.subdir = subdir
+            self.updatedAt = updatedAt
         }
     }
 }
 
-extension LangSmith.IssuesIssueValidationResult.Outcome {
+extension LangSmith.AgentGithubRepo.Provider {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "reproduced": .reproduced
-            case "not_reproduced": .notReproduced
-            case "inconclusive": .inconclusive
-            case "error": .error
+            case "github": .github
+            case "gitlab": .gitlab
             default: .other(rawValue)
             }
     }
@@ -56,21 +49,17 @@ extension LangSmith.IssuesIssueValidationResult.Outcome {
 
     public var description: String {
         switch self {
-        case .reproduced: "reproduced"
-        case .notReproduced: "not_reproduced"
-        case .inconclusive: "inconclusive"
-        case .error: "error"
+        case .github: "github"
+        case .gitlab: "gitlab"
         case .other(let value): value
         }
     }
 }
 
-extension LangSmith.IssuesIssueValidationResult {
-    public enum Outcome: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case reproduced
-        case notReproduced
-        case inconclusive
-        case error
+extension LangSmith.AgentGithubRepo {
+    public enum Provider: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case github
+        case gitlab
         case other(String)
     }
 }

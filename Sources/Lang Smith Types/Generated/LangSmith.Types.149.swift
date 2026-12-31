@@ -8,8 +8,8 @@ public import Lang_Smith_Types_2
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DirectorySkillEntryInput: Hashable, Sendable, JSON.Coded {
-        public let type: LangSmith.DirectorySkillEntryInput.TypeValue
+    public struct DirectoryAgentEntryInput: Hashable, Sendable, JSON.Coded {
+        public let type: LangSmith.DirectoryAgentEntryInput.TypeValue
         public var repoHandle: String
         public var commitId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var selector: LangSmith.DirectoryDirectorySelector?
@@ -18,10 +18,10 @@ extension LangSmith {
             self.repoHandle = repoHandle
             self.commitId = commitId
             self.selector = selector
-            self.type = .skill
+            self.type = .agent
         }
 
-        private init(type: LangSmith.DirectorySkillEntryInput.TypeValue, repoHandle: String, commitId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?, selector: LangSmith.DirectoryDirectorySelector?) {
+        private init(type: LangSmith.DirectoryAgentEntryInput.TypeValue, repoHandle: String, commitId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?, selector: LangSmith.DirectoryDirectorySelector?) {
             self.type = type
             self.repoHandle = repoHandle
             self.commitId = commitId
@@ -30,12 +30,12 @@ extension LangSmith {
     }
 }
 
-extension LangSmith.DirectorySkillEntryInput.TypeValue {
+extension LangSmith.DirectoryAgentEntryInput.TypeValue {
     public var description: String { rawValue }
 }
 
-extension LangSmith.DirectorySkillEntryInput {
+extension LangSmith.DirectoryAgentEntryInput {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case skill
+        case agent
     }
 }

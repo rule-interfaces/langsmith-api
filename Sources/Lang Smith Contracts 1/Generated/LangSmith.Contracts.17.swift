@@ -114,7 +114,7 @@ extension LangSmithContracts1.V1.Workspaces.Current.Secrets {
 }
 
 extension LangSmithContracts1.V1.Workspaces.Current.Secrets.Reply {
-    public struct ReplaceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReplaceHeaders: Hashable, HTTP.Header.Record {
         public var location: String?
 
         public init(location: String? = nil) {

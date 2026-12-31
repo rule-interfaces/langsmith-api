@@ -1,12 +1,12 @@
 public import Lang_Smith_Calls_1
 
 extension LangSmith.Path.V1.Fleet {
-    public struct Org: Sendable {
+    public struct Tenant: Sendable {
         package let contract: LangSmithContracts.API
-        package let orgId: String
+        package let tenantId: String
     }
 }
 
 extension LangSmith.Path.V1.Fleet {
-    public func org(_ orgId: String) -> LangSmith.Path.V1.Fleet.Org { .init(contract: contract, orgId: orgId) }
+    public func tenant(_ tenantId: String) -> LangSmith.Path.V1.Fleet.Tenant { .init(contract: contract, tenantId: tenantId) }
 }

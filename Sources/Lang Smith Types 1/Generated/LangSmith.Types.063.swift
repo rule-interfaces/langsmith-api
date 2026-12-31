@@ -1,38 +1,42 @@
 public import Coder
-public import IETF_RFC_3339
 public import IETF_RFC_9562
 public import JSON
-import JSON_IETF_RFC_3339
 import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension LangSmith {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct RepoTag: Hashable, Sendable, JSON.Coded {
-        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var repoId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var commitId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var commitHash: String
-        public var tagName: String
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+    @Coded(keys: .snake)
+    public struct PromptimConfig: Hashable, Sendable, JSON.Coded {
+        public var messageIndex: Int64
+        public var taskDescription: String
+        public var datasetName: String
+        public var evaluators: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]
+        public var numEpochs: Int64
+        public var autoCommit: Bool
+        public var trainSplit: String?
+        public var devSplit: String?
+        public var testSplit: String?
 
         public init(
-            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            repoId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            commitId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            commitHash: String,
-            tagName: String,
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+            messageIndex: Int64,
+            taskDescription: String,
+            datasetName: String,
+            evaluators: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>],
+            numEpochs: Int64,
+            autoCommit: Bool,
+            trainSplit: String? = nil,
+            devSplit: String? = nil,
+            testSplit: String? = nil
         ) {
-            self.id = id
-            self.repoId = repoId
-            self.commitId = commitId
-            self.commitHash = commitHash
-            self.tagName = tagName
-            self.createdAt = createdAt
-            self.updatedAt = updatedAt
+            self.messageIndex = messageIndex
+            self.taskDescription = taskDescription
+            self.datasetName = datasetName
+            self.evaluators = evaluators
+            self.numEpochs = numEpochs
+            self.autoCommit = autoCommit
+            self.trainSplit = trainSplit
+            self.devSplit = devSplit
+            self.testSplit = testSplit
         }
     }
 }

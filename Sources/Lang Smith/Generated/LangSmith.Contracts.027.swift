@@ -1,27 +1,57 @@
+public import Coder
+public import HTTP
+public import HTTP_Router
+public import HTTP_Router_Multipart
+public import IETF_RFC_9562
 public import Lang_Smith_Calls_1
 import Lang_Smith_Contracts_4
-public import Lang_Smith_Types
+public import Lang_Smith_Types_1
 
-extension LangSmith.Path.V1.Platform.Queue.Item.Reviews {
-    public struct Item: Sendable {
+extension LangSmith.Path.V1.Platform.Dataset {
+    public struct Examples: Sendable {
         package let contract: LangSmithContracts.API
-        package let queueId: String
-        package let itemId: String
-        package let key: String
+        package let datasetId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension LangSmith.Path.V1.Platform.Queue.Item.Reviews {
-    public func callAsFunction(_ key: String) -> LangSmith.Path.V1.Platform.Queue.Item.Reviews.Item { .init(contract: contract, queueId: queueId, itemId: itemId, key: key) }
+extension LangSmith.Path.V1.Platform.Dataset {
+    public var examples: LangSmith.Path.V1.Platform.Dataset.Examples { .init(contract: contract, datasetId: datasetId) }
 }
 
-extension LangSmith.Path.V1.Platform.Queue.Item.Reviews.Item {
-    public func replace(score: Double? = nil, value: String? = nil, values: [String]? = nil) async throws(LangSmith.Failure) -> LangSmith.AnnotationqueuesAnnotationQueueItemKeyReviews {
-        try await self.contract.v1.platform.annotationQueues.items.reviews.replace(
-            queueId: self.queueId,
-            itemId: self.itemId,
-            key: self.key,
-            LangSmithContracts4.V1.Platform.AnnotationQueues.Items.Reviews.Request.Replace(score: score, value: value, values: values)
+extension LangSmith.Path.V1.Platform.Dataset.Examples {
+    public func create(
+        exampleId: [String: HTTP.Body.Multipart.File],
+        exampleIdInputs: [String: HTTP.Body.Multipart.File],
+        exampleIdOutputs: [String: HTTP.Body.Multipart.File] = [:],
+        exampleIdAttachmentsName: [String: HTTP.Body.Multipart.File] = [:]
+    ) async throws(LangSmith.Failure) -> LangSmith.ExamplesExamplesCreatedResponse {
+        try await self.contract.v1.platform.datasets.examples.create(
+            datasetId: self.datasetId,
+            LangSmithContracts4.V1.Platform.Datasets.Examples.Request.Create(
+                exampleId: exampleId,
+                exampleIdInputs: exampleIdInputs,
+                exampleIdOutputs: exampleIdOutputs,
+                exampleIdAttachmentsName: exampleIdAttachmentsName
+            )
+        )
+    }
+
+    public func update(
+        exampleId: [String: HTTP.Body.Multipart.File],
+        exampleIdInputs: [String: HTTP.Body.Multipart.File] = [:],
+        exampleIdOutputs: [String: HTTP.Body.Multipart.File] = [:],
+        exampleIdAttachmentsOperations: [String: HTTP.Body.Multipart.File] = [:],
+        exampleIdAttachmentName: [String: HTTP.Body.Multipart.File] = [:]
+    ) async throws(LangSmith.Failure) -> LangSmith.ExamplesExamplesUpdatedResponse {
+        try await self.contract.v1.platform.datasets.examples.update(
+            datasetId: self.datasetId,
+            LangSmithContracts4.V1.Platform.Datasets.Examples.Request.Update(
+                exampleId: exampleId,
+                exampleIdInputs: exampleIdInputs,
+                exampleIdOutputs: exampleIdOutputs,
+                exampleIdAttachmentsOperations: exampleIdAttachmentsOperations,
+                exampleIdAttachmentName: exampleIdAttachmentName
+            )
         )
     }
 }

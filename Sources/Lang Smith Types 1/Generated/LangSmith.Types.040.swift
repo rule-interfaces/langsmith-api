@@ -4,29 +4,29 @@ public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct APIFeedbackSource: Hashable, Sendable, JSON.Coded {
-        @Absent(LangSmith.APIFeedbackSource.TypeValue.api)
-        public let type: LangSmith.APIFeedbackSource.TypeValue
+    public struct ModelFeedbackSource: Hashable, Sendable, JSON.Coded {
+        @Absent(LangSmith.ModelFeedbackSource.TypeValue.model)
+        public let type: LangSmith.ModelFeedbackSource.TypeValue
         public var metadata: JSON?
 
         public init(metadata: JSON? = nil) {
             self.metadata = metadata
-            self.type = .api
+            self.type = .model
         }
 
-        private init(type: LangSmith.APIFeedbackSource.TypeValue, metadata: JSON?) {
+        private init(type: LangSmith.ModelFeedbackSource.TypeValue, metadata: JSON?) {
             self.type = type
             self.metadata = metadata
         }
     }
 }
 
-extension LangSmith.APIFeedbackSource.TypeValue {
+extension LangSmith.ModelFeedbackSource.TypeValue {
     public var description: String { rawValue }
 }
 
-extension LangSmith.APIFeedbackSource {
+extension LangSmith.ModelFeedbackSource {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case api
+        case model
     }
 }

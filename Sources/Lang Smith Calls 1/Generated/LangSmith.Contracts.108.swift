@@ -3,7 +3,6 @@ public import IETF_RFC_3339
 public import IETF_RFC_9562
 public import JSON
 public import Lang_Smith_Contracts_1
-public import Lang_Smith_Types
 
 extension LangSmith.Path.V1 {
     public struct Sessions: Sendable {
@@ -69,10 +68,43 @@ extension LangSmith.Path.V1.Sessions {
 
     @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func create(
-        _ query: LangSmithContracts1.V1.Sessions.Request.CreateQuery,
-        _ request: LangSmithContracts1.V1.Sessions.Request.Create
+        upsert: Bool? = nil,
+        tagValueIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]? = nil,
+        startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        endTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        extra: JSON? = nil,
+        name: String? = nil,
+        description: String? = nil,
+        defaultDatasetId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        referenceDatasetId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        traceTier: LangSmithContracts1.V1.Sessions.Request.Create.TraceTier? = nil,
+        longlivedTtlDays: Int64? = nil,
+        id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        numExamples: Int64? = nil,
+        numRepetitions: Int64? = nil,
+        evaluatorKeys: [String]? = nil,
+        kickedOffBy: String? = nil
     ) async throws(LangSmith.Failure) -> LangSmith.TracerSession {
-        try await self.contract.v1.sessions.create(query, request)
+        try await self.contract.v1.sessions.create(
+            LangSmithContracts1.V1.Sessions.Request.CreateQuery(upsert: upsert),
+            LangSmithContracts1.V1.Sessions.Request.Create(
+                tagValueIds: tagValueIds,
+                startTime: startTime,
+                endTime: endTime,
+                extra: extra,
+                name: name,
+                description: description,
+                defaultDatasetId: defaultDatasetId,
+                referenceDatasetId: referenceDatasetId,
+                traceTier: traceTier,
+                longlivedTtlDays: longlivedTtlDays,
+                id: id,
+                numExamples: numExamples,
+                numRepetitions: numRepetitions,
+                evaluatorKeys: evaluatorKeys,
+                kickedOffBy: kickedOffBy
+            )
+        )
     }
 
     public func delete(sessionIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]) async throws(LangSmith.Failure) -> JSON {

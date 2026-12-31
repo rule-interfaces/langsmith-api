@@ -3,21 +3,43 @@ public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OauthDeviceCodeResponse: Hashable, Sendable, JSON.Coded {
-        public var deviceCode: String?
-        public var expiresIn: Int64?
-        public var interval: Int64?
-        public var userCode: String?
-        public var verificationUri: String?
-        public var verificationUriComplete: String?
+    public struct OauthClientRegistrationResponse: Hashable, Sendable, JSON.Coded {
+        public var clientId: String?
+        public var clientIdIssuedAt: Int64?
+        public var clientName: String?
+        public var clientUri: String?
+        public var grantTypes: [String]?
+        public var logoUri: String?
+        public var policyUri: String?
+        public var redirectUris: [String]?
+        public var responseTypes: [String]?
+        public var tokenEndpointAuthMethod: String?
+        public var tosUri: String?
 
-        public init(deviceCode: String? = nil, expiresIn: Int64? = nil, interval: Int64? = nil, userCode: String? = nil, verificationUri: String? = nil, verificationUriComplete: String? = nil) {
-            self.deviceCode = deviceCode
-            self.expiresIn = expiresIn
-            self.interval = interval
-            self.userCode = userCode
-            self.verificationUri = verificationUri
-            self.verificationUriComplete = verificationUriComplete
+        public init(
+            clientId: String? = nil,
+            clientIdIssuedAt: Int64? = nil,
+            clientName: String? = nil,
+            clientUri: String? = nil,
+            grantTypes: [String]? = nil,
+            logoUri: String? = nil,
+            policyUri: String? = nil,
+            redirectUris: [String]? = nil,
+            responseTypes: [String]? = nil,
+            tokenEndpointAuthMethod: String? = nil,
+            tosUri: String? = nil
+        ) {
+            self.clientId = clientId
+            self.clientIdIssuedAt = clientIdIssuedAt
+            self.clientName = clientName
+            self.clientUri = clientUri
+            self.grantTypes = grantTypes
+            self.logoUri = logoUri
+            self.policyUri = policyUri
+            self.redirectUris = redirectUris
+            self.responseTypes = responseTypes
+            self.tokenEndpointAuthMethod = tokenEndpointAuthMethod
+            self.tosUri = tosUri
         }
     }
 }

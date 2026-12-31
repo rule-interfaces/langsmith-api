@@ -1,17 +1,26 @@
+public import Coder
+public import IETF_RFC_9562
 public import Lang_Smith_Calls_1
-public import Lang_Smith_Types
-public import Lang_Smith_Types_1
 
-extension LangSmith.Path.WellKnown {
-    public struct OpenidConfiguration: Sendable {
+extension LangSmith.Path.V2.AiSearch {
+    public struct Parse: Sendable {
         package let contract: LangSmithContracts.API
     }
 }
 
-extension LangSmith.Path.WellKnown {
-    public var openidConfiguration: LangSmith.Path.WellKnown.OpenidConfiguration { .init(contract: contract) }
+extension LangSmith.Path.V2.AiSearch {
+    public var parse: LangSmith.Path.V2.AiSearch.Parse { .init(contract: contract) }
 }
 
-extension LangSmith.Path.WellKnown.OpenidConfiguration {
-    public func get() async throws(LangSmith.Failure) -> LangSmith.OauthOIDCProviderMetadata { try await self.contract.wellKnown.openidConfiguration.get() }
+extension LangSmith.Path.V2.AiSearch.Parse {
+    public func callAsFunction(
+        aiSearch: String,
+        projectIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>],
+        allowClarification: Bool? = nil,
+        scope: LangSmithContracts.API.V2.AiSearch.Parse.RequestValues.CallAsFunction.Scope? = nil
+    ) async throws(LangSmith.Failure) -> LangSmith.QueryAISearchParseResponse {
+        try await self.contract.v2.aiSearch.parse(
+            LangSmithContracts.API.V2.AiSearch.Parse.RequestValues.CallAsFunction(aiSearch: aiSearch, projectIds: projectIds, allowClarification: allowClarification, scope: scope)
+        )
+    }
 }

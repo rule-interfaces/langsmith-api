@@ -1,170 +1,129 @@
-public import Coder
-public import IETF_RFC_3339
-public import IETF_RFC_9562
 public import JSON
-import JSON_IETF_RFC_3339
-import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import Lang_Smith_Types_1
 public import Lang_Smith_Types_2
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RepoWithLookups: Hashable, Sendable, JSON.Coded {
-        public var repoHandle: String
-        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var tenantId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var isPublic: Bool
-        public var isArchived: Bool
-        public var tags: [String]
-        public var repoType: LangSmith.RepoWithLookups.RepoType
-        public var fullName: String
-        public var numLikes: Int64
-        public var numDownloads: Int64
-        public var numViews: Int64
-        public var numCommits: Int64
-        public var description: String?
-        public var readme: String?
-        public var restrictedMode: Bool?
-        public var originalRepoId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var upstreamRepoId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var commitTags: [String]?
-        public var source: LangSmith.RepoWithLookups.Source?
-        public var owner: String?
-        public var likedByAuthUser: Bool?
-        public var lastCommitHash: String?
-        public var createdBy: String?
-        public var originalRepoFullName: String?
-        public var upstreamRepoFullName: String?
-        public var latestCommitManifest: LangSmith.CommitManifestResponse?
-        public var owners: [LangSmith.RepoOwner]?
+    public struct CustomChartMetricRatioInput: Hashable, Sendable, JSON.Coded {
+        public let type: LangSmith.CustomChartMetricRatioInput.TypeValue
+        public var numerator: LangSmith.CustomChartMetricRatioInput.Numerator
+        public var denominator: LangSmith.CustomChartMetricRatioInput.Denominator
 
-        public init(
-            repoHandle: String,
-            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            tenantId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            isPublic: Bool,
-            isArchived: Bool,
-            tags: [String],
-            repoType: LangSmith.RepoWithLookups.RepoType,
-            fullName: String,
-            numLikes: Int64,
-            numDownloads: Int64,
-            numViews: Int64,
-            numCommits: Int64,
-            description: String? = nil,
-            readme: String? = nil,
-            restrictedMode: Bool? = nil,
-            originalRepoId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            upstreamRepoId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            commitTags: [String]? = nil,
-            source: LangSmith.RepoWithLookups.Source? = nil,
-            owner: String? = nil,
-            likedByAuthUser: Bool? = nil,
-            lastCommitHash: String? = nil,
-            createdBy: String? = nil,
-            originalRepoFullName: String? = nil,
-            upstreamRepoFullName: String? = nil,
-            latestCommitManifest: LangSmith.CommitManifestResponse? = nil,
-            owners: [LangSmith.RepoOwner]? = nil
+        public init(numerator: LangSmith.CustomChartMetricRatioInput.Numerator, denominator: LangSmith.CustomChartMetricRatioInput.Denominator) {
+            self.numerator = numerator
+            self.denominator = denominator
+            self.type = .ratio
+        }
+
+        private init(
+            type: LangSmith.CustomChartMetricRatioInput.TypeValue,
+            numerator: LangSmith.CustomChartMetricRatioInput.Numerator,
+            denominator: LangSmith.CustomChartMetricRatioInput.Denominator
         ) {
-            self.repoHandle = repoHandle
-            self.id = id
-            self.tenantId = tenantId
-            self.createdAt = createdAt
-            self.updatedAt = updatedAt
-            self.isPublic = isPublic
-            self.isArchived = isArchived
-            self.tags = tags
-            self.repoType = repoType
-            self.fullName = fullName
-            self.numLikes = numLikes
-            self.numDownloads = numDownloads
-            self.numViews = numViews
-            self.numCommits = numCommits
-            self.description = description
-            self.readme = readme
-            self.restrictedMode = restrictedMode
-            self.originalRepoId = originalRepoId
-            self.upstreamRepoId = upstreamRepoId
-            self.commitTags = commitTags
-            self.source = source
-            self.owner = owner
-            self.likedByAuthUser = likedByAuthUser
-            self.lastCommitHash = lastCommitHash
-            self.createdBy = createdBy
-            self.originalRepoFullName = originalRepoFullName
-            self.upstreamRepoFullName = upstreamRepoFullName
-            self.latestCommitManifest = latestCommitManifest
-            self.owners = owners
+            self.type = type
+            self.numerator = numerator
+            self.denominator = denominator
         }
     }
 }
 
-extension LangSmith.RepoWithLookups.RepoType {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "prompt": .prompt
-            case "file": .file
-            case "agent": .agent
-            case "skill": .skill
-            default: .other(rawValue)
+extension LangSmith.CustomChartMetricRatioInput.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension LangSmith.CustomChartMetricRatioInput.Numerator {
+    public static var coder: LangSmith.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("percentile") && json["field"] == .string("feedback_score") {
+                    return .customChartFeedbackScoreMetricPercentile(try LangSmith.CustomChartFeedbackScoreMetricPercentile.coder.parse(json: json))
+                }
+                if json.isObject && json["type"] == .string("count") && json["entity"] == .string("feedback") {
+                    return .customChartFeedbackCountMetric(try LangSmith.CustomChartFeedbackCountMetric.coder.parse(json: json))
+                }
+                if json.isObject && json["field"] == .string("feedback_score") {
+                    return .customChartFeedbackScoreMetricScalar(try LangSmith.CustomChartFeedbackScoreMetricScalar.coder.parse(json: json))
+                }
+                if json.isObject && json["type"] == .string("percentile") { return .customChartMetricPercentile(try LangSmith.CustomChartMetricPercentile.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("count") { return .customChartMetricCount(try LangSmith.CustomChartMetricCount.coder.parse(json: json)) }
+                if json.isObject && LangSmith.has(json, ["type", "field"]) { return .customChartMetricScalar(try LangSmith.CustomChartMetricScalar.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .customChartFeedbackCountMetric(let value): try LangSmith.CustomChartFeedbackCountMetric.coder.json(value)
+                case .customChartMetricCount(let value): try LangSmith.CustomChartMetricCount.coder.json(value)
+                case .customChartFeedbackScoreMetricScalar(let value): try LangSmith.CustomChartFeedbackScoreMetricScalar.coder.json(value)
+                case .customChartMetricScalar(let value): try LangSmith.CustomChartMetricScalar.coder.json(value)
+                case .customChartFeedbackScoreMetricPercentile(let value): try LangSmith.CustomChartFeedbackScoreMetricPercentile.coder.json(value)
+                case .customChartMetricPercentile(let value): try LangSmith.CustomChartMetricPercentile.coder.json(value)
+                case .other(let value): value
+                }
             }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .prompt: "prompt"
-        case .file: "file"
-        case .agent: "agent"
-        case .skill: "skill"
-        case .other(let value): value
-        }
+        )
     }
 }
 
-extension LangSmith.RepoWithLookups.Source {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "internal": .`internal`
-            case "external": .external
-            default: .other(rawValue)
+extension LangSmith.CustomChartMetricRatioInput.Denominator {
+    public static var coder: LangSmith.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("percentile") && json["field"] == .string("feedback_score") {
+                    return .customChartFeedbackScoreMetricPercentile(try LangSmith.CustomChartFeedbackScoreMetricPercentile.coder.parse(json: json))
+                }
+                if json.isObject && json["type"] == .string("count") && json["entity"] == .string("feedback") {
+                    return .customChartFeedbackCountMetric(try LangSmith.CustomChartFeedbackCountMetric.coder.parse(json: json))
+                }
+                if json.isObject && json["field"] == .string("feedback_score") {
+                    return .customChartFeedbackScoreMetricScalar(try LangSmith.CustomChartFeedbackScoreMetricScalar.coder.parse(json: json))
+                }
+                if json.isObject && json["type"] == .string("percentile") { return .customChartMetricPercentile(try LangSmith.CustomChartMetricPercentile.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("count") { return .customChartMetricCount(try LangSmith.CustomChartMetricCount.coder.parse(json: json)) }
+                if json.isObject && LangSmith.has(json, ["type", "field"]) { return .customChartMetricScalar(try LangSmith.CustomChartMetricScalar.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .customChartFeedbackCountMetric(let value): try LangSmith.CustomChartFeedbackCountMetric.coder.json(value)
+                case .customChartMetricCount(let value): try LangSmith.CustomChartMetricCount.coder.json(value)
+                case .customChartFeedbackScoreMetricScalar(let value): try LangSmith.CustomChartFeedbackScoreMetricScalar.coder.json(value)
+                case .customChartMetricScalar(let value): try LangSmith.CustomChartMetricScalar.coder.json(value)
+                case .customChartFeedbackScoreMetricPercentile(let value): try LangSmith.CustomChartFeedbackScoreMetricPercentile.coder.json(value)
+                case .customChartMetricPercentile(let value): try LangSmith.CustomChartMetricPercentile.coder.json(value)
+                case .other(let value): value
+                }
             }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .`internal`: "internal"
-        case .external: "external"
-        case .other(let value): value
-        }
+        )
     }
 }
 
-extension LangSmith.RepoWithLookups {
-    public enum RepoType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case prompt
-        case file
-        case agent
-        case skill
-        case other(String)
+extension LangSmith.CustomChartMetricRatioInput {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case ratio
     }
 }
 
-extension LangSmith.RepoWithLookups {
-    public enum Source: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case `internal`
-        case external
-        case other(String)
+extension LangSmith.CustomChartMetricRatioInput {
+    public enum Numerator: Hashable, Sendable, JSON.Coded {
+        indirect case customChartFeedbackCountMetric(LangSmith.CustomChartFeedbackCountMetric)
+        indirect case customChartMetricCount(LangSmith.CustomChartMetricCount)
+        indirect case customChartFeedbackScoreMetricScalar(LangSmith.CustomChartFeedbackScoreMetricScalar)
+        indirect case customChartMetricScalar(LangSmith.CustomChartMetricScalar)
+        indirect case customChartFeedbackScoreMetricPercentile(LangSmith.CustomChartFeedbackScoreMetricPercentile)
+        indirect case customChartMetricPercentile(LangSmith.CustomChartMetricPercentile)
+        case other(JSON)
+    }
+}
+
+extension LangSmith.CustomChartMetricRatioInput {
+    public enum Denominator: Hashable, Sendable, JSON.Coded {
+        indirect case customChartFeedbackCountMetric(LangSmith.CustomChartFeedbackCountMetric)
+        indirect case customChartMetricCount(LangSmith.CustomChartMetricCount)
+        indirect case customChartFeedbackScoreMetricScalar(LangSmith.CustomChartFeedbackScoreMetricScalar)
+        indirect case customChartMetricScalar(LangSmith.CustomChartMetricScalar)
+        indirect case customChartFeedbackScoreMetricPercentile(LangSmith.CustomChartFeedbackScoreMetricPercentile)
+        indirect case customChartMetricPercentile(LangSmith.CustomChartMetricPercentile)
+        case other(JSON)
     }
 }

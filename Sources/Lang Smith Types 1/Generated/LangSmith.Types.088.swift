@@ -3,13 +3,15 @@ public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GatewayPoliciesSubjectMatcher: Hashable, Sendable, JSON.Coded {
-        public var key: String?
-        public var value: String?
+    public struct McpVendorsArcadeSettingsResponse: Hashable, Sendable, JSON.Coded {
+        public var isConfigured: Bool?
+        public var organizationId: String?
+        public var projectId: String?
 
-        public init(key: String? = nil, value: String? = nil) {
-            self.key = key
-            self.value = value
+        public init(isConfigured: Bool? = nil, organizationId: String? = nil, projectId: String? = nil) {
+            self.isConfigured = isConfigured
+            self.organizationId = organizationId
+            self.projectId = projectId
         }
     }
 }

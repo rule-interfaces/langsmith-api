@@ -5,15 +5,11 @@ public import Lang_Smith_Types_2
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SandboxesProxyAWSStaticConfig: Hashable, Sendable, JSON.Coded {
-        public var accessKeyId: LangSmith.SandboxesProxySecretValue
-        public var secretAccessKey: LangSmith.SandboxesProxySecretValue
-        public var roleArn: String?
+    public struct SandboxesSandboxAzureMountSASAuthConfig: Hashable, Sendable, JSON.Coded {
+        public var sasToken: LangSmith.SandboxesProxySecretValue
 
-        public init(accessKeyId: LangSmith.SandboxesProxySecretValue, secretAccessKey: LangSmith.SandboxesProxySecretValue, roleArn: String? = nil) {
-            self.accessKeyId = accessKeyId
-            self.secretAccessKey = secretAccessKey
-            self.roleArn = roleArn
+        public init(sasToken: LangSmith.SandboxesProxySecretValue) {
+            self.sasToken = sasToken
         }
     }
 }

@@ -4,46 +4,69 @@ public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DataPlanesCreateDataPlaneRequestGCP: Hashable, Sendable, JSON.Coded {
-        public var gcpProjectId: String
-        public var name: String
-        public var provisionerServiceAccount: String
-        public var region: String
-        public var vpcCidr: String
-        public var byoiamEnabled: Bool?
-        public var certificateSecretId: String?
-        public var customHostname: String?
-        public var imageRegistry: LangSmith.DataPlanesDataPlaneImageRegistry?
-        public var mtuBytes: Int64?
-        public var publicLoadBalancer: Bool?
-        public var sandboxesEnabled: Bool?
+    public struct SqlqueryColumn: Hashable, Sendable, JSON.Coded {
+        public var dataType: LangSmith.SqlqueryColumn.DataType?
+        public var name: String?
 
-        public init(
-            gcpProjectId: String,
-            name: String,
-            provisionerServiceAccount: String,
-            region: String,
-            vpcCidr: String,
-            byoiamEnabled: Bool? = nil,
-            certificateSecretId: String? = nil,
-            customHostname: String? = nil,
-            imageRegistry: LangSmith.DataPlanesDataPlaneImageRegistry? = nil,
-            mtuBytes: Int64? = nil,
-            publicLoadBalancer: Bool? = nil,
-            sandboxesEnabled: Bool? = nil
-        ) {
-            self.gcpProjectId = gcpProjectId
+        public init(dataType: LangSmith.SqlqueryColumn.DataType? = nil, name: String? = nil) {
+            self.dataType = dataType
             self.name = name
-            self.provisionerServiceAccount = provisionerServiceAccount
-            self.region = region
-            self.vpcCidr = vpcCidr
-            self.byoiamEnabled = byoiamEnabled
-            self.certificateSecretId = certificateSecretId
-            self.customHostname = customHostname
-            self.imageRegistry = imageRegistry
-            self.mtuBytes = mtuBytes
-            self.publicLoadBalancer = publicLoadBalancer
-            self.sandboxesEnabled = sandboxesEnabled
         }
+    }
+}
+
+extension LangSmith.SqlqueryColumn.DataType {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "uuid": .uuid
+            case "string": .string
+            case "integer": .integer
+            case "float": .float
+            case "boolean": .boolean
+            case "timestamp": .timestamp
+            case "date": .date
+            case "binary": .binary
+            case "list": .list
+            case "object": .object
+            case "null": .null
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .uuid: "uuid"
+        case .string: "string"
+        case .integer: "integer"
+        case .float: "float"
+        case .boolean: "boolean"
+        case .timestamp: "timestamp"
+        case .date: "date"
+        case .binary: "binary"
+        case .list: "list"
+        case .object: "object"
+        case .null: "null"
+        case .other(let value): value
+        }
+    }
+}
+
+extension LangSmith.SqlqueryColumn {
+    public enum DataType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case uuid
+        case string
+        case integer
+        case float
+        case boolean
+        case timestamp
+        case date
+        case binary
+        case list
+        case object
+        case null
+        case other(String)
     }
 }

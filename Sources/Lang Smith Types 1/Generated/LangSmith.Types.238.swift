@@ -1,36 +1,19 @@
-public import Coder
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AuditLogWorkloadTokenExchange: Hashable, Sendable, JSON.Coded {
-        public var federationRuleId: String
-        public var serviceAccountId: String
-        public var issuer: String
-        public var subject: String?
-        public var refusalReason: String?
-        public var jti: String?
-        public var exp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+    public struct AuditLogSandboxCluster: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        public var ingressUrl: String
+        public var volumeUuid: String?
+        public var isQuietWindowSkipRequested: Bool?
 
-        public init(
-            federationRuleId: String,
-            serviceAccountId: String,
-            issuer: String,
-            subject: String? = nil,
-            refusalReason: String? = nil,
-            jti: String? = nil,
-            exp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
-        ) {
-            self.federationRuleId = federationRuleId
-            self.serviceAccountId = serviceAccountId
-            self.issuer = issuer
-            self.subject = subject
-            self.refusalReason = refusalReason
-            self.jti = jti
-            self.exp = exp
+        public init(name: String, ingressUrl: String, volumeUuid: String? = nil, isQuietWindowSkipRequested: Bool? = nil) {
+            self.name = name
+            self.ingressUrl = ingressUrl
+            self.volumeUuid = volumeUuid
+            self.isQuietWindowSkipRequested = isQuietWindowSkipRequested
         }
     }
 }

@@ -3,13 +3,13 @@ public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct McpVendorsMcpGatewayBinding: Hashable, Sendable, JSON.Coded {
-        public var id: String?
-        public var type: String?
+    public struct AuthnSandboxCreateRateLimit: Hashable, Sendable, JSON.Coded {
+        public var burst: Int64?
+        public var perSecond: Int64?
 
-        public init(id: String? = nil, type: String? = nil) {
-            self.id = id
-            self.type = type
+        public init(burst: Int64? = nil, perSecond: Int64? = nil) {
+            self.burst = burst
+            self.perSecond = perSecond
         }
     }
 }

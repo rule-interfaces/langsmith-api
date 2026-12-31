@@ -1,36 +1,44 @@
+public import Coder
+public import IETF_RFC_3339
+public import IETF_RFC_9562
 public import Lang_Smith_Calls_1
-public import Lang_Smith_Contracts_4
-public import Lang_Smith_Types
+import Lang_Smith_Contracts_4
 public import Lang_Smith_Types_1
-public import Lang_Smith_Types_2
 
-extension LangSmith.Path.V1.Platform {
-    public struct AlertRule: Sendable {
+extension LangSmith.Path.V1.Platform.Queue.Items {
+    public struct Count: Sendable {
         package let contract: LangSmithContracts.API
-        package let sessionId: String
-        package let alertRuleId: String
+        package let queueId: String
     }
 }
 
-extension LangSmith.Path.V1.Platform {
-    public func alertRule(_ sessionId: String, _ alertRuleId: String) -> LangSmith.Path.V1.Platform.AlertRule { .init(contract: contract, sessionId: sessionId, alertRuleId: alertRuleId) }
+extension LangSmith.Path.V1.Platform.Queue.Items {
+    public var count: LangSmith.Path.V1.Platform.Queue.Items.Count { .init(contract: contract, queueId: queueId) }
 }
 
-extension LangSmith.Path.V1.Platform.AlertRule {
-    public func get() async throws(LangSmith.Failure) -> LangSmith.AlertsAlertRuleResponse { try await self.contract.v1.platform.alerts.get(sessionId: self.sessionId, alertRuleId: self.alertRuleId) }
-
-    public func update(
-        actions: [LangSmith.AlertsAlertActionBase]? = nil,
-        mutedUntil: String? = nil,
-        rule: LangSmith.AlertsAlertRuleBase? = nil,
-        status: LangSmithContracts4.V1.Platform.Alerts.Request.Update.Status? = nil
-    ) async throws(LangSmith.Failure) -> LangSmith.AlertsUpdateAlertRuleResponse {
-        try await self.contract.v1.platform.alerts.update(
-            sessionId: self.sessionId,
-            alertRuleId: self.alertRuleId,
-            LangSmithContracts4.V1.Platform.Alerts.Request.Update(actions: actions, mutedUntil: mutedUntil, rule: rule, status: status)
+extension LangSmith.Path.V1.Platform.Queue.Items.Count {
+    public func get(
+        status: String,
+        startTime: String? = nil,
+        endTime: String? = nil,
+        minStartTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        maxStartTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        sourceRuleId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        agreement: String? = nil,
+        hasUnresolvedKeys: Bool? = nil
+    ) async throws(LangSmith.Failure) -> LangSmith.AnnotationqueuesAnnotationQueueItemCountResponse {
+        try await self.contract.v1.platform.annotationQueues.items.count.get(
+            queueId: self.queueId,
+            LangSmithContracts4.V1.Platform.AnnotationQueues.Items.Count.Request.GetQuery(
+                status: status,
+                startTime: startTime,
+                endTime: endTime,
+                minStartTime: minStartTime,
+                maxStartTime: maxStartTime,
+                sourceRuleId: sourceRuleId,
+                agreement: agreement,
+                hasUnresolvedKeys: hasUnresolvedKeys
+            )
         )
     }
-
-    public func delete() async throws(LangSmith.Failure) -> [String: String] { try await self.contract.v1.platform.alerts.delete(sessionId: self.sessionId, alertRuleId: self.alertRuleId) }
 }

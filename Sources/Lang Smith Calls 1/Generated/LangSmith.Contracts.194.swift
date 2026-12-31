@@ -2,7 +2,6 @@ public import HTTP
 public import HTTP_Router
 public import HTTP_Router_Multipart
 public import Lang_Smith_Contracts_2
-public import Lang_Smith_Types
 public import Lang_Smith_Types_2
 
 extension LangSmith.Path.V1.Datasets {

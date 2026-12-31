@@ -6,43 +6,28 @@ public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CustomChartFilterByTracingProject: Hashable, Sendable, JSON.Coded {
-        public let sourceType: LangSmith.CustomChartFilterByTracingProject.SourceType
-        public var projectIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]
-        public var runFilter: String?
-        public var traceFilter: String?
-        public var treeFilter: String?
+    public struct CustomChartFilterByDataset: Hashable, Sendable, JSON.Coded {
+        public let sourceType: LangSmith.CustomChartFilterByDataset.SourceType
+        public var datasetIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]
 
-        public init(projectIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>], runFilter: String? = nil, traceFilter: String? = nil, treeFilter: String? = nil) {
-            self.projectIds = projectIds
-            self.runFilter = runFilter
-            self.traceFilter = traceFilter
-            self.treeFilter = treeFilter
-            self.sourceType = .tracingProject
+        public init(datasetIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]) {
+            self.datasetIds = datasetIds
+            self.sourceType = .dataset
         }
 
-        private init(
-            sourceType: LangSmith.CustomChartFilterByTracingProject.SourceType,
-            projectIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>],
-            runFilter: String?,
-            traceFilter: String?,
-            treeFilter: String?
-        ) {
+        private init(sourceType: LangSmith.CustomChartFilterByDataset.SourceType, datasetIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]) {
             self.sourceType = sourceType
-            self.projectIds = projectIds
-            self.runFilter = runFilter
-            self.traceFilter = traceFilter
-            self.treeFilter = treeFilter
+            self.datasetIds = datasetIds
         }
     }
 }
 
-extension LangSmith.CustomChartFilterByTracingProject.SourceType {
+extension LangSmith.CustomChartFilterByDataset.SourceType {
     public var description: String { rawValue }
 }
 
-extension LangSmith.CustomChartFilterByTracingProject {
+extension LangSmith.CustomChartFilterByDataset {
     public enum SourceType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case tracingProject = "tracing_project"
+        case dataset
     }
 }

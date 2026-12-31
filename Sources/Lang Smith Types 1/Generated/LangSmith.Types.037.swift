@@ -1,33 +1,24 @@
+public import Coder
+public import IETF_RFC_3339
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_3339
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FeedbackFormulaWeightedVariable: Hashable, Sendable, JSON.Coded {
-        public let partType: LangSmith.FeedbackFormulaWeightedVariable.PartType
-        public var weight: Double
-        public var key: String
+    public struct FeedbackIngestToken: Hashable, Sendable, JSON.Coded {
+        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var url: String
+        public var expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var feedbackKey: String
 
-        public init(weight: Double, key: String) {
-            self.weight = weight
-            self.key = key
-            self.partType = .weightedKey
+        public init(id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, url: String, expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, feedbackKey: String) {
+            self.id = id
+            self.url = url
+            self.expiresAt = expiresAt
+            self.feedbackKey = feedbackKey
         }
-
-        private init(partType: LangSmith.FeedbackFormulaWeightedVariable.PartType, weight: Double, key: String) {
-            self.partType = partType
-            self.weight = weight
-            self.key = key
-        }
-    }
-}
-
-extension LangSmith.FeedbackFormulaWeightedVariable.PartType {
-    public var description: String { rawValue }
-}
-
-extension LangSmith.FeedbackFormulaWeightedVariable {
-    public enum PartType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case weightedKey = "weighted_key"
     }
 }

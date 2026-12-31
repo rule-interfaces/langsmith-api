@@ -1,13 +1,16 @@
+public import Coder
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct McpVendorsMcpGatewayToolFilter: Hashable, Sendable, JSON.Coded {
-        public var allowedTools: [String]?
+    public struct AgentsComputerEnvironmentReference: Hashable, Sendable, JSON.Coded {
+        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
 
-        public init(allowedTools: [String]? = nil) {
-            self.allowedTools = allowedTools
+        public init(id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) {
+            self.id = id
         }
     }
 }

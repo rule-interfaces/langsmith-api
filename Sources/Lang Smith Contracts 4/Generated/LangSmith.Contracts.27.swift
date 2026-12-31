@@ -138,7 +138,7 @@ extension LangSmithContracts4.V1.Platform.Issues {
 }
 
 extension LangSmithContracts4.V1.Platform.Issues.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var xPaginationTotal: String?
 
         public init(xPaginationTotal: String? = nil) {

@@ -4,14 +4,12 @@ public import Lang_Smith_Types_1
 public import Lang_Smith_Types_2
 
 extension LangSmith {
-    @Coded(keys: .snake)
-    public struct UserGroupsListUserGroupWorkspaceMembersResponse: Hashable, Sendable, JSON.Coded {
-        public var items: [LangSmith.UserGroupsUserGroupWorkspaceMember]
-        public var nextCursor: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct UserGroupsAddUserGroupMembersResponse: Hashable, Sendable, JSON.Coded {
+        public var statuses: [LangSmith.UserGroupsUserGroupMemberStatus]
 
-        public init(items: [LangSmith.UserGroupsUserGroupWorkspaceMember], nextCursor: String? = nil) {
-            self.items = items
-            self.nextCursor = nextCursor
+        public init(statuses: [LangSmith.UserGroupsUserGroupMemberStatus]) {
+            self.statuses = statuses
         }
     }
 }

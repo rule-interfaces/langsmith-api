@@ -1,7 +1,6 @@
 public import Coder
 public import IETF_RFC_9562
 public import Lang_Smith_Contracts_3
-public import Lang_Smith_Types
 public import Lang_Smith_Types_1
 
 extension LangSmith.Path.V1.Charts {
@@ -40,9 +39,14 @@ extension LangSmith.Path.V1.Charts.Section {
     }
 
     public func create(
-        _ query: LangSmithContracts3.V1.Charts.Section.Request.CreateQuery,
-        _ request: LangSmithContracts3.V1.Charts.Section.Request.Create
+        title: String,
+        accessScope: LangSmithContracts3.V1.Charts.Section.Request.CreateQuery.AccessScope? = nil,
+        description: String? = nil,
+        index: Int64? = nil
     ) async throws(LangSmith.Failure) -> LangSmith.CustomChartsSectionResponse {
-        try await self.contract.v1.charts.section.create(query, request)
+        try await self.contract.v1.charts.section.create(
+            LangSmithContracts3.V1.Charts.Section.Request.CreateQuery(accessScope: accessScope),
+            LangSmithContracts3.V1.Charts.Section.Request.Create(title: title, description: description, index: index)
+        )
     }
 }

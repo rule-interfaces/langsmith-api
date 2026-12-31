@@ -5,13 +5,11 @@ public import Lang_Smith_Types_2
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SandboxesProxyAzureAccountKeyConfig: Hashable, Sendable, JSON.Coded {
-        public var storageAccount: String
-        public var accountKey: LangSmith.SandboxesProxySecretValue
+    public struct SandboxesSandboxGCPMountServiceAccountAuthConfig: Hashable, Sendable, JSON.Coded {
+        public var serviceAccountJson: LangSmith.SandboxesProxySecretValue
 
-        public init(storageAccount: String, accountKey: LangSmith.SandboxesProxySecretValue) {
-            self.storageAccount = storageAccount
-            self.accountKey = accountKey
+        public init(serviceAccountJson: LangSmith.SandboxesProxySecretValue) {
+            self.serviceAccountJson = serviceAccountJson
         }
     }
 }

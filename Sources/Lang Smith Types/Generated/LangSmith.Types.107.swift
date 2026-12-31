@@ -1,78 +1,96 @@
-public import Coder
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 public import Lang_Smith_Types_1
 public import Lang_Smith_Types_2
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SandboxesBrowserAttachment: Hashable, Sendable, JSON.Coded {
-        public var actUrl: String?
-        public var apiCdpUrl: String?
-        public var cdpUrl: String?
-        public var clients: [String]?
-        public var controller: LangSmith.SandboxesBrowserAttachment.Controller?
+    public struct SandboxesSnapshotResponse: Hashable, Sendable, JSON.Coded {
+        public var architecture: LangSmith.SandboxesSnapshotResponse.Architecture?
         public var createdAt: String?
-        public var height: Int64?
+        public var createdBy: String?
+        public var description: String?
+        public var dockerImage: String?
+        public var fsCapacityBytes: Int64?
+        public var fsUsedBytes: Int64?
         public var id: String?
-        public var linksExpireAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var localhostAlias: String?
+        public var imageDigest: String?
+        public var included: [LangSmith.SandboxesSnapshotResponse.Included]?
+        public var labels: [String: String]?
+        public var memorySnapshotSizeBytes: Int64?
+        public var mountConfig: LangSmith.SandboxesSandboxMountConfig?
         public var name: String?
-        public var reason: String?
-        public var sandbox: String?
-        public var tabs: [LangSmith.SandboxesBrowserTab]?
-        public var unrestricted: Bool?
-        public var viewUrl: String?
-        public var width: Int64?
+        public var nestedVirtualization: Bool?
+        public var proxyConfig: LangSmith.SandboxesProxyConfig?
+        public var registryId: String?
+        public var runConfig: LangSmith.SandboxapiRunConfig?
+        public var sourceSandboxId: String?
+        public var startupCommand: LangSmith.SandboxesSnapshotResponse.StartupCommand?
+        public var status: String?
+        public var statusMessage: String?
+        public var tags: [String]?
+        public var updatedAt: String?
 
         public init(
-            actUrl: String? = nil,
-            apiCdpUrl: String? = nil,
-            cdpUrl: String? = nil,
-            clients: [String]? = nil,
-            controller: LangSmith.SandboxesBrowserAttachment.Controller? = nil,
+            architecture: LangSmith.SandboxesSnapshotResponse.Architecture? = nil,
             createdAt: String? = nil,
-            height: Int64? = nil,
+            createdBy: String? = nil,
+            description: String? = nil,
+            dockerImage: String? = nil,
+            fsCapacityBytes: Int64? = nil,
+            fsUsedBytes: Int64? = nil,
             id: String? = nil,
-            linksExpireAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            localhostAlias: String? = nil,
+            imageDigest: String? = nil,
+            included: [LangSmith.SandboxesSnapshotResponse.Included]? = nil,
+            labels: [String: String]? = nil,
+            memorySnapshotSizeBytes: Int64? = nil,
+            mountConfig: LangSmith.SandboxesSandboxMountConfig? = nil,
             name: String? = nil,
-            reason: String? = nil,
-            sandbox: String? = nil,
-            tabs: [LangSmith.SandboxesBrowserTab]? = nil,
-            unrestricted: Bool? = nil,
-            viewUrl: String? = nil,
-            width: Int64? = nil
+            nestedVirtualization: Bool? = nil,
+            proxyConfig: LangSmith.SandboxesProxyConfig? = nil,
+            registryId: String? = nil,
+            runConfig: LangSmith.SandboxapiRunConfig? = nil,
+            sourceSandboxId: String? = nil,
+            startupCommand: LangSmith.SandboxesSnapshotResponse.StartupCommand? = nil,
+            status: String? = nil,
+            statusMessage: String? = nil,
+            tags: [String]? = nil,
+            updatedAt: String? = nil
         ) {
-            self.actUrl = actUrl
-            self.apiCdpUrl = apiCdpUrl
-            self.cdpUrl = cdpUrl
-            self.clients = clients
-            self.controller = controller
+            self.architecture = architecture
             self.createdAt = createdAt
-            self.height = height
+            self.createdBy = createdBy
+            self.description = description
+            self.dockerImage = dockerImage
+            self.fsCapacityBytes = fsCapacityBytes
+            self.fsUsedBytes = fsUsedBytes
             self.id = id
-            self.linksExpireAt = linksExpireAt
-            self.localhostAlias = localhostAlias
+            self.imageDigest = imageDigest
+            self.included = included
+            self.labels = labels
+            self.memorySnapshotSizeBytes = memorySnapshotSizeBytes
+            self.mountConfig = mountConfig
             self.name = name
-            self.reason = reason
-            self.sandbox = sandbox
-            self.tabs = tabs
-            self.unrestricted = unrestricted
-            self.viewUrl = viewUrl
-            self.width = width
+            self.nestedVirtualization = nestedVirtualization
+            self.proxyConfig = proxyConfig
+            self.registryId = registryId
+            self.runConfig = runConfig
+            self.sourceSandboxId = sourceSandboxId
+            self.startupCommand = startupCommand
+            self.status = status
+            self.statusMessage = statusMessage
+            self.tags = tags
+            self.updatedAt = updatedAt
         }
     }
 }
 
-extension LangSmith.SandboxesBrowserAttachment.Controller {
+extension LangSmith.SandboxesSnapshotResponse.Architecture {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "agent": .agent
-            case "user": .user
+            case "amd64": .amd64
+            case "arm64": .arm64
             default: .other(rawValue)
             }
     }
@@ -81,17 +99,85 @@ extension LangSmith.SandboxesBrowserAttachment.Controller {
 
     public var description: String {
         switch self {
-        case .agent: "agent"
-        case .user: "user"
+        case .amd64: "amd64"
+        case .arm64: "arm64"
         case .other(let value): value
         }
     }
 }
 
-extension LangSmith.SandboxesBrowserAttachment {
-    public enum Controller: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case agent
-        case user
+extension LangSmith.SandboxesSnapshotResponse.Included {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "mounts": .mounts
+            case "proxy_config": .proxyConfig
+            case "env_vars": .envVars
+            case "resources": .resources
+            case "lifecycle": .lifecycle
+            case "labels": .labels
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .mounts: "mounts"
+        case .proxyConfig: "proxy_config"
+        case .envVars: "env_vars"
+        case .resources: "resources"
+        case .lifecycle: "lifecycle"
+        case .labels: "labels"
+        case .other(let value): value
+        }
+    }
+}
+
+extension LangSmith.SandboxesSnapshotResponse.StartupCommand {
+    public static var coder: LangSmith.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isArray { return .list(try JSON.Array(String.coder).parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .list(let value): try JSON.Array(String.coder).json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension LangSmith.SandboxesSnapshotResponse {
+    public enum Architecture: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case amd64
+        case arm64
         case other(String)
+    }
+}
+
+extension LangSmith.SandboxesSnapshotResponse {
+    public enum Included: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case mounts
+        case proxyConfig
+        case envVars
+        case resources
+        case lifecycle
+        case labels
+        case other(String)
+    }
+}
+
+extension LangSmith.SandboxesSnapshotResponse {
+    public enum StartupCommand: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case list([String])
+        case other(JSON)
     }
 }

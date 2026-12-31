@@ -1,24 +1,25 @@
+public import Coder
+public import IETF_RFC_9562
 public import Lang_Smith_Calls_1
-public import Lang_Smith_Types
+public import Lang_Smith_Types_2
 
-extension LangSmith.Path.V2.Sandbox.Command {
-    public struct Output: Sendable {
+extension LangSmith.Path.V2.Session {
+    public struct Views: Sendable {
         package let contract: LangSmithContracts.API
-        package let sandboxId: String
-        package let commandId: String
+        package let sessionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension LangSmith.Path.V2.Sandbox.Command {
-    public var output: LangSmith.Path.V2.Sandbox.Command.Output { .init(contract: contract, sandboxId: sandboxId, commandId: commandId) }
+extension LangSmith.Path.V2.Session {
+    public var views: LangSmith.Path.V2.Session.Views { .init(contract: contract, sessionId: sessionId) }
 }
 
-extension LangSmith.Path.V2.Sandbox.Command.Output {
-    public func get(cursor: String? = nil, maxBytesPerStream: Int64? = nil, maxEventsPerStream: Int64? = nil) async throws(LangSmith.Failure) -> LangSmith.SandboxapiCommandHistoryOutputResponse {
-        try await self.contract.v2.sandboxes.commands.output.get(
-            sandboxId: self.sandboxId,
-            commandId: self.commandId,
-            LangSmithContracts.API.V2.Sandboxes.Commands.Output.Request.GetQuery(cursor: cursor, maxBytesPerStream: maxBytesPerStream, maxEventsPerStream: maxEventsPerStream)
-        )
+extension LangSmith.Path.V2.Session.Views {
+    public func list(
+        type: LangSmithContracts.API.V2.Sessions.Views.Request.ListQuery.TypeValue? = nil,
+        pageSize: Int64? = nil,
+        cursor: String? = nil
+    ) async throws(LangSmith.Failure) -> LangSmith.ListFilterViewsResponse {
+        try await self.contract.v2.sessions.views.list(sessionId: self.sessionId, LangSmithContracts.API.V2.Sessions.Views.Request.ListQuery(type: type, pageSize: pageSize, cursor: cursor))
     }
 }

@@ -4,15 +4,15 @@ public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SandboxesProxyAWSRoleConfig: Hashable, Sendable, JSON.Coded {
-        public var roleArn: String
+    public struct SandboxesSandboxAzureMountWorkloadIdentityAuthConfig: Hashable, Sendable, JSON.Coded {
+        public var tenantId: String
+        public var clientId: String
         public var subjectScope: String?
-        public var sessionTags: [String: String]?
 
-        public init(roleArn: String, subjectScope: String? = nil, sessionTags: [String: String]? = nil) {
-            self.roleArn = roleArn
+        public init(tenantId: String, clientId: String, subjectScope: String? = nil) {
+            self.tenantId = tenantId
+            self.clientId = clientId
             self.subjectScope = subjectScope
-            self.sessionTags = sessionTags
         }
     }
 }

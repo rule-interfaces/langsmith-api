@@ -4,47 +4,19 @@ public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnnotationqueuesItemKeyAgreement: Hashable, Sendable, JSON.Coded {
-        public var answer: LangSmith.AgreementAnswer?
-        public var hasFinal: Bool?
-        public var state: LangSmith.AnnotationqueuesItemKeyAgreement.State?
+    public struct BulkExportRunProgress: Hashable, Sendable, JSON.Coded {
+        public var rowsWritten: Int64
+        public var exportedFiles: [String]
+        public var exportPath: String
+        public var latestCursor: String?
+        public var pendingUpload: LangSmith.PendingUpload?
 
-        public init(answer: LangSmith.AgreementAnswer? = nil, hasFinal: Bool? = nil, state: LangSmith.AnnotationqueuesItemKeyAgreement.State? = nil) {
-            self.answer = answer
-            self.hasFinal = hasFinal
-            self.state = state
+        public init(rowsWritten: Int64, exportedFiles: [String], exportPath: String, latestCursor: String? = nil, pendingUpload: LangSmith.PendingUpload? = nil) {
+            self.rowsWritten = rowsWritten
+            self.exportedFiles = exportedFiles
+            self.exportPath = exportPath
+            self.latestCursor = latestCursor
+            self.pendingUpload = pendingUpload
         }
-    }
-}
-
-extension LangSmith.AnnotationqueuesItemKeyAgreement.State {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "agreed": .agreed
-            case "disagreed": .disagreed
-            case "none": .none
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .agreed: "agreed"
-        case .disagreed: "disagreed"
-        case .none: "none"
-        case .other(let value): value
-        }
-    }
-}
-
-extension LangSmith.AnnotationqueuesItemKeyAgreement {
-    public enum State: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case agreed
-        case disagreed
-        case none
-        case other(String)
     }
 }

@@ -1,23 +1,48 @@
 public import Coder
 public import IETF_RFC_3339
+public import IETF_RFC_9562
 public import JSON
 import JSON_IETF_RFC_3339
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct InsightsSummary: Hashable, Sendable, JSON.Coded {
-        public var keyPoints: [String]?
-        public var title: String?
-        public var highlightedTraces: [LangSmith.HighlightedRun]?
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+    public struct RunClusteringJobPydantic: Hashable, Sendable, JSON.Coded {
+        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var name: String
+        public var status: String
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var endTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var metadata: JSON?
+        public var shape: [String: Int64]?
+        public var error: String?
+        public var configId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(keyPoints: [String]? = nil, title: String? = nil, highlightedTraces: [LangSmith.HighlightedRun]? = nil, createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) {
-            self.keyPoints = keyPoints
-            self.title = title
-            self.highlightedTraces = highlightedTraces
+        public init(
+            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            name: String,
+            status: String,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            endTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            metadata: JSON? = nil,
+            shape: [String: Int64]? = nil,
+            error: String? = nil,
+            configId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
+        ) {
+            self.id = id
+            self.name = name
+            self.status = status
             self.createdAt = createdAt
+            self.startTime = startTime
+            self.endTime = endTime
+            self.metadata = metadata
+            self.shape = shape
+            self.error = error
+            self.configId = configId
         }
     }
 }

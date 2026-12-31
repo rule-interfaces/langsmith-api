@@ -1,37 +1,41 @@
-public import Coder
-public import IETF_RFC_3986
-public import IETF_RFC_9562
 public import JSON
-import JSON_IETF_RFC_3986
-import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PromptWebhookBase: Hashable, Sendable, JSON.Coded {
-        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var headers: JSON?
-        public var includePrompts: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]?
-        public var excludePrompts: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]?
-        public var triggers: [LangSmith.PromptWebhookBase.Triggers]?
+    public struct PromptWebhookPayload: Hashable, Sendable, JSON.Coded {
+        public var promptId: String
+        public var promptName: String
+        public var manifest: JSON
+        public var commitHash: String
+        public var createdAt: String
+        public var createdBy: String
+        public var event: LangSmith.PromptWebhookPayload.Event
+        public var tagName: String?
 
         public init(
-            url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            headers: JSON? = nil,
-            includePrompts: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]? = nil,
-            excludePrompts: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]? = nil,
-            triggers: [LangSmith.PromptWebhookBase.Triggers]? = nil
+            promptId: String,
+            promptName: String,
+            manifest: JSON,
+            commitHash: String,
+            createdAt: String,
+            createdBy: String,
+            event: LangSmith.PromptWebhookPayload.Event,
+            tagName: String? = nil
         ) {
-            self.url = url
-            self.headers = headers
-            self.includePrompts = includePrompts
-            self.excludePrompts = excludePrompts
-            self.triggers = triggers
+            self.promptId = promptId
+            self.promptName = promptName
+            self.manifest = manifest
+            self.commitHash = commitHash
+            self.createdAt = createdAt
+            self.createdBy = createdBy
+            self.event = event
+            self.tagName = tagName
         }
     }
 }
 
-extension LangSmith.PromptWebhookBase.Triggers {
+extension LangSmith.PromptWebhookPayload.Event {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -54,8 +58,8 @@ extension LangSmith.PromptWebhookBase.Triggers {
     }
 }
 
-extension LangSmith.PromptWebhookBase {
-    public enum Triggers: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+extension LangSmith.PromptWebhookPayload {
+    public enum Event: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case commit
         case tagCreate
         case tagUpdate

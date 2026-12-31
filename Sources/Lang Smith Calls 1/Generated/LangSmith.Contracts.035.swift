@@ -471,7 +471,7 @@ extension LangSmithContracts.API.V2.Sandboxes.Boxes {
 }
 
 extension LangSmithContracts.API.V2.Sandboxes.Boxes.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var location: String?
 
         public init(location: String? = nil) {
@@ -481,7 +481,7 @@ extension LangSmithContracts.API.V2.Sandboxes.Boxes.Reply {
 }
 
 extension LangSmithContracts.API.V2.Sandboxes.Boxes.Reply {
-    public struct SnapshotHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct SnapshotHeaders: Hashable, HTTP.Header.Record {
         public var location: String?
 
         public init(location: String? = nil) {
@@ -491,7 +491,7 @@ extension LangSmithContracts.API.V2.Sandboxes.Boxes.Reply {
 }
 
 extension LangSmithContracts.API.V2.Sandboxes.Boxes.Reply {
-    public struct StartHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct StartHeaders: Hashable, HTTP.Header.Record {
         public var location: String?
 
         public init(location: String? = nil) {

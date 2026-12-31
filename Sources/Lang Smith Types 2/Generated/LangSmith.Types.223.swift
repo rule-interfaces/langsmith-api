@@ -4,15 +4,13 @@ public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SandboxapiGCSMountSpec: Hashable, Sendable, JSON.Coded {
-        public var bucket: String
-        public var location: String?
-        public var prefix: String?
+    public struct SandboxapiMountCacheSpec: Hashable, Sendable, JSON.Coded {
+        public var maxSizeBytes: Int64?
+        public var writebackSeconds: Int64?
 
-        public init(bucket: String, location: String? = nil, prefix: String? = nil) {
-            self.bucket = bucket
-            self.location = location
-            self.prefix = prefix
+        public init(maxSizeBytes: Int64? = nil, writebackSeconds: Int64? = nil) {
+            self.maxSizeBytes = maxSizeBytes
+            self.writebackSeconds = writebackSeconds
         }
     }
 }

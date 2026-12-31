@@ -1,55 +1,29 @@
 public import JSON
-public import JSON_Macros
 public import Lang_Smith_Types_1
 
 extension LangSmith {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct RulesAlert: Hashable, Sendable, JSON.Coded {
-        public var routingKey: String
-        public var severity: LangSmith.RulesAlert.Severity?
-        public var summary: String?
-        public var type: String?
-
-        public init(routingKey: String, severity: LangSmith.RulesAlert.Severity? = nil, summary: String? = nil, type: String? = nil) {
-            self.routingKey = routingKey
-            self.severity = severity
-            self.summary = summary
-            self.type = type
-        }
+    public enum DirectoryDirectorySelector: Hashable, Sendable, JSON.Coded {
+        indirect case directoryLatestSelector(LangSmith.DirectoryLatestSelector)
+        indirect case directoryCommitSelector(LangSmith.DirectoryCommitSelector)
+        case other(JSON)
     }
 }
 
-extension LangSmith.RulesAlert.Severity {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "CRITICAL": .critical
-            case "WARNING": .warning
-            case "ERROR": .error
-            case "INFO": .info
-            default: .other(rawValue)
+extension LangSmith.DirectoryDirectorySelector {
+    public static var coder: LangSmith.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("COMMIT") { return .directoryCommitSelector(try LangSmith.DirectoryCommitSelector.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("LATEST") { return .directoryLatestSelector(try LangSmith.DirectoryLatestSelector.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .directoryLatestSelector(let value): try LangSmith.DirectoryLatestSelector.coder.json(value)
+                case .directoryCommitSelector(let value): try LangSmith.DirectoryCommitSelector.coder.json(value)
+                case .other(let value): value
+                }
             }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .critical: "CRITICAL"
-        case .warning: "WARNING"
-        case .error: "ERROR"
-        case .info: "INFO"
-        case .other(let value): value
-        }
-    }
-}
-
-extension LangSmith.RulesAlert {
-    public enum Severity: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case critical
-        case warning
-        case error
-        case info
-        case other(String)
+        )
     }
 }

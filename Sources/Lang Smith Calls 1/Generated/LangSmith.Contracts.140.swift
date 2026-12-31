@@ -1,7 +1,6 @@
 public import Coder
 public import IETF_RFC_9562
 public import Lang_Smith_Contracts_1
-public import Lang_Smith_Types
 public import Lang_Smith_Types_2
 
 extension LangSmith.Path.V1.Orgs {

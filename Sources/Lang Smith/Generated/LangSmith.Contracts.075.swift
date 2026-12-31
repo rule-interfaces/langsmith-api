@@ -1,36 +1,54 @@
 public import Coder
+public import IETF_RFC_3339
 public import IETF_RFC_9562
 public import Lang_Smith_Calls_1
-import Lang_Smith_Contracts_1
-public import Lang_Smith_Types
+public import Lang_Smith_Contracts_1
 public import Lang_Smith_Types_1
-public import Lang_Smith_Types_2
 
-extension LangSmith.Path.V1.Session.Insights {
-    public struct Configs: Sendable {
+extension LangSmith.Path.V1.Session {
+    public struct Views: Sendable {
         package let contract: LangSmithContracts.API
         package let sessionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension LangSmith.Path.V1.Session.Insights {
-    public var configs: LangSmith.Path.V1.Session.Insights.Configs { .init(contract: contract, sessionId: sessionId) }
+extension LangSmith.Path.V1.Session {
+    public var views: LangSmith.Path.V1.Session.Views { .init(contract: contract, sessionId: sessionId) }
 }
 
-extension LangSmith.Path.V1.Session.Insights.Configs {
-    public func get(includePrebuilts: Bool? = nil) async throws(LangSmith.Failure) -> LangSmith.GetClusteringJobConfigsResponse {
-        try await self.contract.v1.sessions.insights.configs.get(sessionId: self.sessionId, LangSmithContracts1.V1.Sessions.Insights.Configs.Request.GetQuery(includePrebuilts: includePrebuilts))
+extension LangSmith.Path.V1.Session.Views {
+    public func list(type: LangSmithContracts1.V1.Sessions.Views.Request.ListQuery.TypeValue? = nil) async throws(LangSmith.Failure) -> [LangSmith.FilterView] {
+        try await self.contract.v1.sessions.views.list(sessionId: self.sessionId, LangSmithContracts1.V1.Sessions.Views.Request.ListQuery(type: type))
     }
 
     public func create(
-        name: String,
-        config: LangSmith.CreateRunClusteringJobRequest,
+        displayName: String,
         description: String? = nil,
-        scheduleCron: String? = nil
-    ) async throws(LangSmith.Failure) -> LangSmith.CreateClusteringJobConfigResponse {
-        try await self.contract.v1.sessions.insights.configs.create(
+        duration: String? = nil,
+        endTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        filterString: String? = nil,
+        startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        syntaxVersion: Int64? = nil,
+        threadFilterString: String? = nil,
+        traceFilterString: String? = nil,
+        treeFilterString: String? = nil,
+        type: LangSmithContracts1.V1.Sessions.Views.Request.Create.TypeValue? = nil
+    ) async throws(LangSmith.Failure) -> LangSmith.FilterView {
+        try await self.contract.v1.sessions.views.create(
             sessionId: self.sessionId,
-            LangSmithContracts1.V1.Sessions.Insights.Configs.Request.Create(name: name, config: config, description: description, scheduleCron: scheduleCron)
+            LangSmithContracts1.V1.Sessions.Views.Request.Create(
+                displayName: displayName,
+                description: description,
+                duration: duration,
+                endTime: endTime,
+                filterString: filterString,
+                startTime: startTime,
+                syntaxVersion: syntaxVersion,
+                threadFilterString: threadFilterString,
+                traceFilterString: traceFilterString,
+                treeFilterString: treeFilterString,
+                type: type
+            )
         )
     }
 }

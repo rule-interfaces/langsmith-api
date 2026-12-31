@@ -4,13 +4,13 @@ public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnnotationqueuesAnnotationQueueItemReviewAnswer: Hashable, Sendable, JSON.Coded {
-        public var answer: LangSmith.AgreementAnswer?
-        public var lsUserId: String?
+    public struct TagCount: Hashable, Sendable, JSON.Coded {
+        public var tag: String
+        public var count: Int64
 
-        public init(answer: LangSmith.AgreementAnswer? = nil, lsUserId: String? = nil) {
-            self.answer = answer
-            self.lsUserId = lsUserId
+        public init(tag: String, count: Int64) {
+            self.tag = tag
+            self.count = count
         }
     }
 }

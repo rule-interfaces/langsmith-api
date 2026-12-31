@@ -1,21 +1,22 @@
 public import JSON
 public import JSON_Macros
 public import Lang_Smith_Types_1
-public import Lang_Smith_Types_2
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SandboxesRegistryListResponse: Hashable, Sendable, JSON.Coded {
-        public var items: [LangSmith.SandboxesRegistryResponse]?
-        public var nextCursor: String?
-        public var offset: Int64?
-        public var registries: [LangSmith.SandboxesRegistryResponse]?
+    public struct SandboxesBrowserResponse: Hashable, Sendable, JSON.Coded {
+        public var attachments: [LangSmith.SandboxesBrowserAttachment]?
+        public var hidpi: Bool?
+        public var id: String?
+        public var name: String?
+        public var status: String?
 
-        public init(items: [LangSmith.SandboxesRegistryResponse]? = nil, nextCursor: String? = nil, offset: Int64? = nil, registries: [LangSmith.SandboxesRegistryResponse]? = nil) {
-            self.items = items
-            self.nextCursor = nextCursor
-            self.offset = offset
-            self.registries = registries
+        public init(attachments: [LangSmith.SandboxesBrowserAttachment]? = nil, hidpi: Bool? = nil, id: String? = nil, name: String? = nil, status: String? = nil) {
+            self.attachments = attachments
+            self.hidpi = hidpi
+            self.id = id
+            self.name = name
+            self.status = status
         }
     }
 }

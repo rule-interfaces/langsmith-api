@@ -15,6 +15,8 @@ extension LangSmith {
         public var feedbackKey: String
         public var expiresIn: LangSmith.TimedeltaInput?
         public var expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var sessionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
+        public var startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var feedbackConfig: LangSmith.FeedbackConfig?
 
         public init(
@@ -22,12 +24,16 @@ extension LangSmith {
             feedbackKey: String,
             expiresIn: LangSmith.TimedeltaInput? = nil,
             expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            sessionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             feedbackConfig: LangSmith.FeedbackConfig? = nil
         ) {
             self.runId = runId
             self.feedbackKey = feedbackKey
             self.expiresIn = expiresIn
             self.expiresAt = expiresAt
+            self.sessionId = sessionId
+            self.startTime = startTime
             self.feedbackConfig = feedbackConfig
         }
     }

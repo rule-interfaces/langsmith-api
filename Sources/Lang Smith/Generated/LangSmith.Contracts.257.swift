@@ -1,11 +1,11 @@
 public import Lang_Smith_Calls_1
 
-extension LangSmith.Path {
-    public struct Oauth: Sendable {
+extension LangSmith.Path.Oauth {
+    public struct Client: Sendable {
         package let contract: LangSmithContracts.API
     }
 }
 
-extension LangSmith.Path {
-    public var oauth: LangSmith.Path.Oauth { .init(contract: contract) }
+extension LangSmith.Path.Oauth {
+    public var client: LangSmith.Path.Oauth.Client { .init(contract: contract) }
 }

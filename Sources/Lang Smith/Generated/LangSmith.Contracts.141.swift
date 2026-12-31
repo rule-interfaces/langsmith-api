@@ -1,21 +1,32 @@
 public import Coder
 public import IETF_RFC_9562
-public import JSON
 public import Lang_Smith_Calls_1
-import Lang_Smith_Contracts_3
-public import Lang_Smith_Types
+public import Lang_Smith_Contracts_3
 
 extension LangSmith.Path.V1 {
-    public struct UsageLimit: Sendable {
+    public struct Agent: Sendable {
         package let contract: LangSmithContracts.API
-        package let usageLimitId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        package let agentId: String
     }
 }
 
 extension LangSmith.Path.V1 {
-    public func usageLimit(_ usageLimitId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> LangSmith.Path.V1.UsageLimit { .init(contract: contract, usageLimitId: usageLimitId) }
+    public func agent(_ agentId: String) -> LangSmith.Path.V1.Agent { .init(contract: contract, agentId: agentId) }
 }
 
-extension LangSmith.Path.V1.UsageLimit {
-    public func delete() async throws(LangSmith.Failure) -> JSON { try await self.contract.v1.usageLimits.delete(usageLimitId: self.usageLimitId) }
+extension LangSmith.Path.V1.Agent {
+    public func get(include: String? = nil) async throws(LangSmith.Failure) -> LangSmith.AgentplatformAgent {
+        try await self.contract.v1.agents.get(agentId: self.agentId, LangSmithContracts3.V1.Agents.Request.GetQuery(include: include))
+    }
+
+    public func update(
+        agentType: LangSmithContracts3.V1.Agents.Request.Update.AgentType? = nil,
+        name: String? = nil,
+        ownerId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        sourceType: LangSmithContracts3.V1.Agents.Request.Update.SourceType? = nil
+    ) async throws(LangSmith.Failure) -> LangSmith.AgentplatformAgent {
+        try await self.contract.v1.agents.update(agentId: self.agentId, LangSmithContracts3.V1.Agents.Request.Update(agentType: agentType, name: name, ownerId: ownerId, sourceType: sourceType))
+    }
+
+    public func delete() async throws(LangSmith.Failure) { try await self.contract.v1.agents.delete(agentId: self.agentId) }
 }

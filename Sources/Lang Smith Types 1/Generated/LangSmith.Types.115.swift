@@ -3,23 +3,28 @@ public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OauthUserinfoResponse: Hashable, Sendable, JSON.Coded {
-        public var email: String?
-        public var emailVerified: Bool?
-        public var lsOrgId: String?
-        public var lsOrgName: String?
-        public var name: String?
-        public var picture: String?
-        public var sub: String?
+    public struct InfoBatchIngestConfig: Hashable, Sendable, JSON.Coded {
+        public var scaleDownNemptyTrigger: Int64?
+        public var scaleUpNthreadsLimit: Int64?
+        public var scaleUpQsizeTrigger: Int64?
+        public var sizeLimit: Int64?
+        public var sizeLimitBytes: Int64?
+        public var useMultipartEndpoint: Bool?
 
-        public init(email: String? = nil, emailVerified: Bool? = nil, lsOrgId: String? = nil, lsOrgName: String? = nil, name: String? = nil, picture: String? = nil, sub: String? = nil) {
-            self.email = email
-            self.emailVerified = emailVerified
-            self.lsOrgId = lsOrgId
-            self.lsOrgName = lsOrgName
-            self.name = name
-            self.picture = picture
-            self.sub = sub
+        public init(
+            scaleDownNemptyTrigger: Int64? = nil,
+            scaleUpNthreadsLimit: Int64? = nil,
+            scaleUpQsizeTrigger: Int64? = nil,
+            sizeLimit: Int64? = nil,
+            sizeLimitBytes: Int64? = nil,
+            useMultipartEndpoint: Bool? = nil
+        ) {
+            self.scaleDownNemptyTrigger = scaleDownNemptyTrigger
+            self.scaleUpNthreadsLimit = scaleUpNthreadsLimit
+            self.scaleUpQsizeTrigger = scaleUpQsizeTrigger
+            self.sizeLimit = sizeLimit
+            self.sizeLimitBytes = sizeLimitBytes
+            self.useMultipartEndpoint = useMultipartEndpoint
         }
     }
 }

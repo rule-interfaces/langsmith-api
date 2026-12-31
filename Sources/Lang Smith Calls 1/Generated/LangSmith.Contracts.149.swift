@@ -3,7 +3,6 @@ public import IETF_RFC_3339
 public import IETF_RFC_9562
 public import JSON
 public import Lang_Smith_Contracts_1
-public import Lang_Smith_Types
 
 extension LangSmith.Path.V1.Orgs.Current.Billing.GranularUsage {
     public struct Export: Sendable {

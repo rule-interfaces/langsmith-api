@@ -44,7 +44,7 @@ extension LangSmithContracts.API.V2.Sandboxes.Tunnel {
 }
 
 extension LangSmithContracts.API.V2.Sandboxes.Tunnel.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var xSandboxPort: Int64?
 
         public init(xSandboxPort: Int64? = nil) {

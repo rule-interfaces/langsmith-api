@@ -4,13 +4,17 @@ public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SandboxesSandboxMountConfig: Hashable, Sendable, JSON.Coded {
-        public var auth: LangSmith.SandboxesSandboxMountAuthConfig?
-        public var mounts: [LangSmith.SandboxapiMountSpec]?
+    public struct SandboxesSandboxListResponse: Hashable, Sendable, JSON.Coded {
+        public var items: [LangSmith.SandboxesSandboxResponse]?
+        public var nextCursor: String?
+        public var offset: Int64?
+        public var sandboxes: [LangSmith.SandboxesSandboxResponse]?
 
-        public init(auth: LangSmith.SandboxesSandboxMountAuthConfig? = nil, mounts: [LangSmith.SandboxapiMountSpec]? = nil) {
-            self.auth = auth
-            self.mounts = mounts
+        public init(items: [LangSmith.SandboxesSandboxResponse]? = nil, nextCursor: String? = nil, offset: Int64? = nil, sandboxes: [LangSmith.SandboxesSandboxResponse]? = nil) {
+            self.items = items
+            self.nextCursor = nextCursor
+            self.offset = offset
+            self.sandboxes = sandboxes
         }
     }
 }

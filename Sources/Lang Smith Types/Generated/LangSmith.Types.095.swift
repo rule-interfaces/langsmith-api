@@ -4,13 +4,11 @@ public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ThreadsQueryThreadTracesResponseBody: Hashable, Sendable, JSON.Coded {
-        public var items: [LangSmith.ThreadsThreadTraceListItem]?
-        public var nextCursor: String?
+    public struct ThreadsPublicSharedThreadTraceRunsResponseBody: Hashable, Sendable, JSON.Coded {
+        public var items: [LangSmith.QueryRunResponse]
 
-        public init(items: [LangSmith.ThreadsThreadTraceListItem]? = nil, nextCursor: String? = nil) {
+        public init(items: [LangSmith.QueryRunResponse]) {
             self.items = items
-            self.nextCursor = nextCursor
         }
     }
 }

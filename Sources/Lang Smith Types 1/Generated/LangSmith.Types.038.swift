@@ -1,24 +1,32 @@
-public import Coder
-public import IETF_RFC_3339
-public import IETF_RFC_9562
+import Coder_Macros
 public import JSON
-import JSON_IETF_RFC_3339
-import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FeedbackIngestToken: Hashable, Sendable, JSON.Coded {
-        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var url: String
-        public var expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var feedbackKey: String
+    public struct AppFeedbackSource: Hashable, Sendable, JSON.Coded {
+        @Absent(LangSmith.AppFeedbackSource.TypeValue.app)
+        public let type: LangSmith.AppFeedbackSource.TypeValue
+        public var metadata: JSON?
 
-        public init(id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, url: String, expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, feedbackKey: String) {
-            self.id = id
-            self.url = url
-            self.expiresAt = expiresAt
-            self.feedbackKey = feedbackKey
+        public init(metadata: JSON? = nil) {
+            self.metadata = metadata
+            self.type = .app
         }
+
+        private init(type: LangSmith.AppFeedbackSource.TypeValue, metadata: JSON?) {
+            self.type = type
+            self.metadata = metadata
+        }
+    }
+}
+
+extension LangSmith.AppFeedbackSource.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension LangSmith.AppFeedbackSource {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case app
     }
 }

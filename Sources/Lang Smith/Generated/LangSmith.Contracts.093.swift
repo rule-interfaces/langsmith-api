@@ -1,23 +1,22 @@
 public import Coder
+public import IETF_RFC_3339
 public import IETF_RFC_9562
 public import Lang_Smith_Calls_1
-public import Lang_Smith_Contracts_2
-public import Lang_Smith_Types
-public import Lang_Smith_Types_1
+import Lang_Smith_Contracts_2
 
 extension LangSmith.Path.V1.Dataset {
-    public struct Tags: Sendable {
+    public struct Csv: Sendable {
         package let contract: LangSmithContracts.API
         package let datasetId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
 extension LangSmith.Path.V1.Dataset {
-    public var tags: LangSmith.Path.V1.Dataset.Tags { .init(contract: contract, datasetId: datasetId) }
+    public var csv: LangSmith.Path.V1.Dataset.Csv { .init(contract: contract, datasetId: datasetId) }
 }
 
-extension LangSmith.Path.V1.Dataset.Tags {
-    public func replace(asOf: LangSmithContracts2.V1.Datasets.Tags.Request.Replace.AsOf, tag: String) async throws(LangSmith.Failure) -> LangSmith.DatasetVersion {
-        try await self.contract.v1.datasets.tags.replace(datasetId: self.datasetId, LangSmithContracts2.V1.Datasets.Tags.Request.Replace(asOf: asOf, tag: tag))
+extension LangSmith.Path.V1.Dataset.Csv {
+    public func get(asOf: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) async throws(LangSmith.Failure) -> String {
+        try await self.contract.v1.datasets.csv.get(datasetId: self.datasetId, LangSmithContracts2.V1.Datasets.Csv.Request.GetQuery(asOf: asOf))
     }
 }

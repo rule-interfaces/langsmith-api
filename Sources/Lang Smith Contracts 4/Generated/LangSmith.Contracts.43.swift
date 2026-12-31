@@ -99,7 +99,7 @@ extension LangSmithContracts4.V1.Platform.Orgs.Current.Members {
 }
 
 extension LangSmithContracts4.V1.Platform.Orgs.Current.Members.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var xMembersAnonymityRestricted: String?
         public var xMembersListAllWorkspaces: String?
         public var xPaginationTotal: String?

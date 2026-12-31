@@ -1,20 +1,15 @@
 public import Lang_Smith_Calls_1
-public import Lang_Smith_Types
 
-extension LangSmith.Path.Oauth.Device {
-    public struct Authorize: Sendable {
+extension LangSmith.Path.Oauth {
+    public struct Revoke: Sendable {
         package let contract: LangSmithContracts.API
     }
 }
 
-extension LangSmith.Path.Oauth.Device {
-    public var authorize: LangSmith.Path.Oauth.Device.Authorize { .init(contract: contract) }
+extension LangSmith.Path.Oauth {
+    public var revoke: LangSmith.Path.Oauth.Revoke { .init(contract: contract) }
 }
 
-extension LangSmith.Path.Oauth.Device.Authorize {
-    public func create(organizationId: String, userCode: String, workspaceId: String? = nil) async throws(LangSmith.Failure) -> [String: String] {
-        try await self.contract.oauth.device.authorize.create(
-            LangSmithContracts.API.Oauth.Device.Authorize.Request.Create(organizationId: organizationId, userCode: userCode, workspaceId: workspaceId)
-        )
-    }
+extension LangSmith.Path.Oauth.Revoke {
+    public func callAsFunction(token: String) async throws(LangSmith.Failure) { try await self.contract.oauth.revoke(LangSmithContracts.API.Oauth.Revoke.RequestValues.CallAsFunction(token: token)) }
 }

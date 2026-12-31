@@ -4,13 +4,13 @@ public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SandboxesSandboxAWSMountRoleAuthConfig: Hashable, Sendable, JSON.Coded {
-        public var roleArn: String
-        public var subjectScope: String?
+    public struct DashboardLayoutRow: Hashable, Sendable, JSON.Coded {
+        public var heightUnits: Int64
+        public var items: [LangSmith.DashboardLayoutItem]
 
-        public init(roleArn: String, subjectScope: String? = nil) {
-            self.roleArn = roleArn
-            self.subjectScope = subjectScope
+        public init(heightUnits: Int64, items: [LangSmith.DashboardLayoutItem]) {
+            self.heightUnits = heightUnits
+            self.items = items
         }
     }
 }

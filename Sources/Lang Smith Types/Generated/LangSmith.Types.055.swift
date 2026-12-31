@@ -4,11 +4,13 @@ public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EvaluatorsCreateEvaluatorResponse: Hashable, Sendable, JSON.Coded {
-        public var evaluator: LangSmith.EvaluatorsEvaluator?
+    public struct EvaluatorsListEvaluatorsResponse: Hashable, Sendable, JSON.Coded {
+        public var evaluators: [LangSmith.EvaluatorsEvaluator]?
+        public var total: Int64?
 
-        public init(evaluator: LangSmith.EvaluatorsEvaluator? = nil) {
-            self.evaluator = evaluator
+        public init(evaluators: [LangSmith.EvaluatorsEvaluator]? = nil, total: Int64? = nil) {
+            self.evaluators = evaluators
+            self.total = total
         }
     }
 }

@@ -1,42 +1,48 @@
+public import Coder
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CustomChartGroupByComplex: Hashable, Sendable, JSON.Coded {
-        public var attribute: LangSmith.CustomChartGroupByComplex.Attribute
-        public var path: String
+    public struct CustomChartFilterByTracingProject: Hashable, Sendable, JSON.Coded {
+        public let sourceType: LangSmith.CustomChartFilterByTracingProject.SourceType
+        public var projectIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]
+        public var runFilter: String?
+        public var traceFilter: String?
+        public var treeFilter: String?
 
-        public init(attribute: LangSmith.CustomChartGroupByComplex.Attribute, path: String) {
-            self.attribute = attribute
-            self.path = path
+        public init(projectIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>], runFilter: String? = nil, traceFilter: String? = nil, treeFilter: String? = nil) {
+            self.projectIds = projectIds
+            self.runFilter = runFilter
+            self.traceFilter = traceFilter
+            self.treeFilter = treeFilter
+            self.sourceType = .tracingProject
+        }
+
+        private init(
+            sourceType: LangSmith.CustomChartFilterByTracingProject.SourceType,
+            projectIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>],
+            runFilter: String?,
+            traceFilter: String?,
+            treeFilter: String?
+        ) {
+            self.sourceType = sourceType
+            self.projectIds = projectIds
+            self.runFilter = runFilter
+            self.traceFilter = traceFilter
+            self.treeFilter = treeFilter
         }
     }
 }
 
-extension LangSmith.CustomChartGroupByComplex.Attribute {
-    public static var coder: LangSmith.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString && [.string("metadata")].contains(json) { return .metadata(try String.coder.parse(json: json)) }
-                if json.isString && [.string("feedback_label")].contains(json) { return .feedbackLabel(try String.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .metadata(let value): try String.coder.json(value)
-                case .feedbackLabel(let value): try String.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
+extension LangSmith.CustomChartFilterByTracingProject.SourceType {
+    public var description: String { rawValue }
 }
 
-extension LangSmith.CustomChartGroupByComplex {
-    public enum Attribute: Hashable, Sendable, JSON.Coded {
-        indirect case metadata(String)
-        indirect case feedbackLabel(String)
-        case other(JSON)
+extension LangSmith.CustomChartFilterByTracingProject {
+    public enum SourceType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case tracingProject = "tracing_project"
     }
 }

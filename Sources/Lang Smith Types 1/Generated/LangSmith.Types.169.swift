@@ -3,13 +3,13 @@ public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IntegrationsIntegrationOverride: Hashable, Sendable, JSON.Coded {
-        public var integrationKey: String?
-        public var isEnabled: Bool?
+    public struct AgentsAgentDisplay: Hashable, Sendable, JSON.Coded {
+        public var icon: String?
+        public var iconColor: String?
 
-        public init(integrationKey: String? = nil, isEnabled: Bool? = nil) {
-            self.integrationKey = integrationKey
-            self.isEnabled = isEnabled
+        public init(icon: String? = nil, iconColor: String? = nil) {
+            self.icon = icon
+            self.iconColor = iconColor
         }
     }
 }

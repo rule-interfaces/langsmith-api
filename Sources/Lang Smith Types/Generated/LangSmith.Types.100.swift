@@ -4,14 +4,16 @@ public import Lang_Smith_Types_1
 public import Lang_Smith_Types_2
 
 extension LangSmith {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct SandboxesBatchDeleteResponse: Hashable, Sendable, JSON.Coded {
-        public var deleted: [String]?
-        public var skipped: [LangSmith.SandboxesBatchDeleteSkipped]?
+    @Coded(keys: .snake)
+    public struct RunsanalyticsQueryUsersResponse: Hashable, Sendable, JSON.Coded {
+        public var isPartial: Bool
+        public var items: [LangSmith.RunsanalyticsProjectUser]
+        public var nextCursor: String?
 
-        public init(deleted: [String]? = nil, skipped: [LangSmith.SandboxesBatchDeleteSkipped]? = nil) {
-            self.deleted = deleted
-            self.skipped = skipped
+        public init(isPartial: Bool, items: [LangSmith.RunsanalyticsProjectUser], nextCursor: String? = nil) {
+            self.isPartial = isPartial
+            self.items = items
+            self.nextCursor = nextCursor
         }
     }
 }

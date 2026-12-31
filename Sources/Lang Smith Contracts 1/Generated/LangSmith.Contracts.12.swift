@@ -356,7 +356,7 @@ extension LangSmithContracts1.V1.Sessions {
 }
 
 extension LangSmithContracts1.V1.Sessions.Reply {
-    public struct DeleteSessionIdHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteSessionIdHeaders: Hashable, HTTP.Header.Record {
         public var location: String?
 
         public init(location: String? = nil) {

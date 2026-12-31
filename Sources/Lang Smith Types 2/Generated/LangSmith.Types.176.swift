@@ -4,40 +4,63 @@ public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TenantsTenant: Hashable, Sendable, JSON.Coded {
-        public var createdAt: String?
-        public var dataPlaneName: String?
-        public var dataPlaneRegion: String?
-        public var dataPlaneUrl: String?
+    public struct AgentsAgentRegistry: Hashable, Sendable, JSON.Coded {
+        public var environments: [LangSmith.AgentsAgentRegistryEnvironment]?
         public var id: String?
-        public var isPersonal: Bool?
         public var name: String?
-        public var organizationId: String?
-        public var permissions: [String]?
-        public var tenantHandle: String?
+        public var sourceType: LangSmith.AgentsAgentRegistry.SourceType?
+        public var tagKeyId: String?
+        public var tagValueId: String?
 
         public init(
-            createdAt: String? = nil,
-            dataPlaneName: String? = nil,
-            dataPlaneRegion: String? = nil,
-            dataPlaneUrl: String? = nil,
+            environments: [LangSmith.AgentsAgentRegistryEnvironment]? = nil,
             id: String? = nil,
-            isPersonal: Bool? = nil,
             name: String? = nil,
-            organizationId: String? = nil,
-            permissions: [String]? = nil,
-            tenantHandle: String? = nil
+            sourceType: LangSmith.AgentsAgentRegistry.SourceType? = nil,
+            tagKeyId: String? = nil,
+            tagValueId: String? = nil
         ) {
-            self.createdAt = createdAt
-            self.dataPlaneName = dataPlaneName
-            self.dataPlaneRegion = dataPlaneRegion
-            self.dataPlaneUrl = dataPlaneUrl
+            self.environments = environments
             self.id = id
-            self.isPersonal = isPersonal
             self.name = name
-            self.organizationId = organizationId
-            self.permissions = permissions
-            self.tenantHandle = tenantHandle
+            self.sourceType = sourceType
+            self.tagKeyId = tagKeyId
+            self.tagValueId = tagValueId
         }
+    }
+}
+
+extension LangSmith.AgentsAgentRegistry.SourceType {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "lsd": .lsd
+            case "mda": .mda
+            case "external": .external
+            case "fleet": .fleet
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .lsd: "lsd"
+        case .mda: "mda"
+        case .external: "external"
+        case .fleet: "fleet"
+        case .other(let value): value
+        }
+    }
+}
+
+extension LangSmith.AgentsAgentRegistry {
+    public enum SourceType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case lsd
+        case mda
+        case external
+        case fleet
+        case other(String)
     }
 }

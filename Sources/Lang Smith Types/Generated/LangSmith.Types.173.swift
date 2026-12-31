@@ -1,15 +1,16 @@
 public import JSON
 public import JSON_Macros
 public import Lang_Smith_Types_1
-public import Lang_Smith_Types_2
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DashboardBreakpointLayoutInput: Hashable, Sendable, JSON.Coded {
-        public var rows: [LangSmith.DashboardLayoutRow]
+    public struct DashboardLayoutBreakpointsOutput: Hashable, Sendable, JSON.Coded {
+        public var sm: LangSmith.DashboardBreakpointLayoutOutput
+        public var md: LangSmith.DashboardBreakpointLayoutOutput
 
-        public init(rows: [LangSmith.DashboardLayoutRow]) {
-            self.rows = rows
+        public init(sm: LangSmith.DashboardBreakpointLayoutOutput, md: LangSmith.DashboardBreakpointLayoutOutput) {
+            self.sm = sm
+            self.md = md
         }
     }
 }

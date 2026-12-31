@@ -1,149 +1,79 @@
+public import Coder
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 public import Lang_Smith_Types_1
-public import Lang_Smith_Types_2
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DataPlanesCreateDataPlaneRequestAws: Hashable, Sendable, JSON.Coded {
-        public var name: String
-        public var region: String
-        public var roleArn: String
-        public var additionalTags: [LangSmith.AwsResourceTag]?
-        public var byoiam: LangSmith.DataPlanesCreateDataPlaneBYOIAMSettings?
-        public var byovpc: LangSmith.DataPlanesDataPlaneBYOVPCSettings?
-        public var customDomain: LangSmith.DataPlanesCreateDataPlaneCustomDomainAws?
-        public var customerManagedKeys: LangSmith.DataPlanesCreateDataPlaneCMKSettings?
-        public var eksApiPrivatelinkDisabled: Bool?
-        public var ingress: LangSmith.DataPlanesDataPlaneIngressSettings?
-        public var isSandboxesEnabled: Bool?
-        public var loadBalancerType: LangSmith.DataPlanesCreateDataPlaneRequestAws.LoadBalancerType?
-        public var publicLoadBalancer: Bool?
-        public var tier: LangSmith.DataPlanesCreateDataPlaneRequestAws.Tier?
-        public var traceStorage: LangSmith.DataPlanesCreateDataPlaneRequestAws.TraceStorage?
-        public var vpcCidr: String?
+    public struct ThreadsThreadStatsBucket: Hashable, Sendable, JSON.Coded {
+        public var bucketStartTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var completionCost: Double?
+        public var completionCostDetails: [String: Double]?
+        public var completionTokenDetails: [String: Int64]?
+        public var completionTokens: Int64?
+        public var errorRate: Double?
+        public var firstTokenP50Seconds: Double?
+        public var firstTokenP99Seconds: Double?
+        public var latencyP50Seconds: Double?
+        public var latencyP99Seconds: Double?
+        public var medianTokens: Int64?
+        public var promptCost: Double?
+        public var promptCostDetails: [String: Double]?
+        public var promptTokenDetails: [String: Int64]?
+        public var promptTokens: Int64?
+        public var streamingRate: Double?
+        public var threadCount: Int64?
+        public var threadFeedbackStats: [String: LangSmith.QueryRunFeedbackStat]?
+        public var totalCost: Double?
+        public var totalTokens: Int64?
+        public var traceCount: Int64?
 
         public init(
-            name: String,
-            region: String,
-            roleArn: String,
-            additionalTags: [LangSmith.AwsResourceTag]? = nil,
-            byoiam: LangSmith.DataPlanesCreateDataPlaneBYOIAMSettings? = nil,
-            byovpc: LangSmith.DataPlanesDataPlaneBYOVPCSettings? = nil,
-            customDomain: LangSmith.DataPlanesCreateDataPlaneCustomDomainAws? = nil,
-            customerManagedKeys: LangSmith.DataPlanesCreateDataPlaneCMKSettings? = nil,
-            eksApiPrivatelinkDisabled: Bool? = nil,
-            ingress: LangSmith.DataPlanesDataPlaneIngressSettings? = nil,
-            isSandboxesEnabled: Bool? = nil,
-            loadBalancerType: LangSmith.DataPlanesCreateDataPlaneRequestAws.LoadBalancerType? = nil,
-            publicLoadBalancer: Bool? = nil,
-            tier: LangSmith.DataPlanesCreateDataPlaneRequestAws.Tier? = nil,
-            traceStorage: LangSmith.DataPlanesCreateDataPlaneRequestAws.TraceStorage? = nil,
-            vpcCidr: String? = nil
+            bucketStartTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            completionCost: Double? = nil,
+            completionCostDetails: [String: Double]? = nil,
+            completionTokenDetails: [String: Int64]? = nil,
+            completionTokens: Int64? = nil,
+            errorRate: Double? = nil,
+            firstTokenP50Seconds: Double? = nil,
+            firstTokenP99Seconds: Double? = nil,
+            latencyP50Seconds: Double? = nil,
+            latencyP99Seconds: Double? = nil,
+            medianTokens: Int64? = nil,
+            promptCost: Double? = nil,
+            promptCostDetails: [String: Double]? = nil,
+            promptTokenDetails: [String: Int64]? = nil,
+            promptTokens: Int64? = nil,
+            streamingRate: Double? = nil,
+            threadCount: Int64? = nil,
+            threadFeedbackStats: [String: LangSmith.QueryRunFeedbackStat]? = nil,
+            totalCost: Double? = nil,
+            totalTokens: Int64? = nil,
+            traceCount: Int64? = nil
         ) {
-            self.name = name
-            self.region = region
-            self.roleArn = roleArn
-            self.additionalTags = additionalTags
-            self.byoiam = byoiam
-            self.byovpc = byovpc
-            self.customDomain = customDomain
-            self.customerManagedKeys = customerManagedKeys
-            self.eksApiPrivatelinkDisabled = eksApiPrivatelinkDisabled
-            self.ingress = ingress
-            self.isSandboxesEnabled = isSandboxesEnabled
-            self.loadBalancerType = loadBalancerType
-            self.publicLoadBalancer = publicLoadBalancer
-            self.tier = tier
-            self.traceStorage = traceStorage
-            self.vpcCidr = vpcCidr
+            self.bucketStartTime = bucketStartTime
+            self.completionCost = completionCost
+            self.completionCostDetails = completionCostDetails
+            self.completionTokenDetails = completionTokenDetails
+            self.completionTokens = completionTokens
+            self.errorRate = errorRate
+            self.firstTokenP50Seconds = firstTokenP50Seconds
+            self.firstTokenP99Seconds = firstTokenP99Seconds
+            self.latencyP50Seconds = latencyP50Seconds
+            self.latencyP99Seconds = latencyP99Seconds
+            self.medianTokens = medianTokens
+            self.promptCost = promptCost
+            self.promptCostDetails = promptCostDetails
+            self.promptTokenDetails = promptTokenDetails
+            self.promptTokens = promptTokens
+            self.streamingRate = streamingRate
+            self.threadCount = threadCount
+            self.threadFeedbackStats = threadFeedbackStats
+            self.totalCost = totalCost
+            self.totalTokens = totalTokens
+            self.traceCount = traceCount
         }
-    }
-}
-
-extension LangSmith.DataPlanesCreateDataPlaneRequestAws.LoadBalancerType {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "NLB": .nlb
-            case "ALB": .alb
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .nlb: "NLB"
-        case .alb: "ALB"
-        case .other(let value): value
-        }
-    }
-}
-
-extension LangSmith.DataPlanesCreateDataPlaneRequestAws.Tier {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "PROD": .prod
-            case "DEV": .dev
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .prod: "PROD"
-        case .dev: "DEV"
-        case .other(let value): value
-        }
-    }
-}
-
-extension LangSmith.DataPlanesCreateDataPlaneRequestAws.TraceStorage {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "CLICKHOUSE": .clickhouse
-            case "SMITHDB": .smithdb
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .clickhouse: "CLICKHOUSE"
-        case .smithdb: "SMITHDB"
-        case .other(let value): value
-        }
-    }
-}
-
-extension LangSmith.DataPlanesCreateDataPlaneRequestAws {
-    public enum LoadBalancerType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case nlb
-        case alb
-        case other(String)
-    }
-}
-
-extension LangSmith.DataPlanesCreateDataPlaneRequestAws {
-    public enum Tier: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case prod
-        case dev
-        case other(String)
-    }
-}
-
-extension LangSmith.DataPlanesCreateDataPlaneRequestAws {
-    public enum TraceStorage: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case clickhouse
-        case smithdb
-        case other(String)
     }
 }

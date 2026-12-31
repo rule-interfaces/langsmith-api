@@ -7,39 +7,39 @@ public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CustomChartResponse: Hashable, Sendable, JSON.Coded {
-        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+    public struct CustomChartCreate: Hashable, Sendable, JSON.Coded {
         public var title: String
-        public var index: Int64
-        public var chartType: LangSmith.CustomChartResponse.ChartType
-        public var sectionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var chartType: LangSmith.CustomChartCreate.ChartType
+        public var series: [LangSmith.CustomChartSeriesCreate]
         public var description: String?
+        public var index: Int64?
+        public var sectionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var metadata: JSON?
-        public var series: [LangSmith.CustomChartSeriesOutput]?
+        public var commonFilters: LangSmith.CustomChartSeriesFilters?
 
         public init(
-            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
             title: String,
-            index: Int64,
-            chartType: LangSmith.CustomChartResponse.ChartType,
-            sectionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            chartType: LangSmith.CustomChartCreate.ChartType,
+            series: [LangSmith.CustomChartSeriesCreate],
             description: String? = nil,
+            index: Int64? = nil,
+            sectionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             metadata: JSON? = nil,
-            series: [LangSmith.CustomChartSeriesOutput]? = nil
+            commonFilters: LangSmith.CustomChartSeriesFilters? = nil
         ) {
-            self.id = id
             self.title = title
-            self.index = index
             self.chartType = chartType
-            self.sectionId = sectionId
-            self.description = description
-            self.metadata = metadata
             self.series = series
+            self.description = description
+            self.index = index
+            self.sectionId = sectionId
+            self.metadata = metadata
+            self.commonFilters = commonFilters
         }
     }
 }
 
-extension LangSmith.CustomChartResponse.ChartType {
+extension LangSmith.CustomChartCreate.ChartType {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -68,7 +68,7 @@ extension LangSmith.CustomChartResponse.ChartType {
     }
 }
 
-extension LangSmith.CustomChartResponse {
+extension LangSmith.CustomChartCreate {
     public enum ChartType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case line
         case bar

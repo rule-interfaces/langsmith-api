@@ -2,7 +2,6 @@ public import Coder
 public import IETF_RFC_3339
 public import IETF_RFC_9562
 public import Lang_Smith_Contracts_1
-public import Lang_Smith_Types
 
 extension LangSmith.Path.V1 {
     public struct AuditLogs: Sendable {

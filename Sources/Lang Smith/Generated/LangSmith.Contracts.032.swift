@@ -1,31 +1,36 @@
-public import Coder
-public import IETF_RFC_9562
+public import JSON
 public import Lang_Smith_Calls_1
 import Lang_Smith_Contracts_4
-public import Lang_Smith_Types
 public import Lang_Smith_Types_1
 public import Lang_Smith_Types_2
 
-extension LangSmith.Path.V1.Platform.Dataset {
-    public struct ExperimentViewOverrides: Sendable {
+extension LangSmith.Path.V1.Platform {
+    public struct Evaluator: Sendable {
         package let contract: LangSmithContracts.API
-        package let datasetId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        package let evaluatorId: String
     }
 }
 
-extension LangSmith.Path.V1.Platform.Dataset {
-    public var experimentViewOverrides: LangSmith.Path.V1.Platform.Dataset.ExperimentViewOverrides { .init(contract: contract, datasetId: datasetId) }
+extension LangSmith.Path.V1.Platform {
+    public func evaluator(_ evaluatorId: String) -> LangSmith.Path.V1.Platform.Evaluator { .init(contract: contract, evaluatorId: evaluatorId) }
 }
 
-extension LangSmith.Path.V1.Platform.Dataset.ExperimentViewOverrides {
-    public func list() async throws(LangSmith.Failure) -> [LangSmith.ExperimentViewOverridesExperimentViewOverride] {
-        try await self.contract.v1.platform.datasets.experimentViewOverrides.list(datasetId: self.datasetId)
-    }
+extension LangSmith.Path.V1.Platform.Evaluator {
+    public func get() async throws(LangSmith.Failure) -> LangSmith.EvaluatorsEvaluator { try await self.contract.v1.platform.evaluators.get(evaluatorId: self.evaluatorId) }
 
-    public func create(columnOverrides: [LangSmith.ExperimentViewOverridesColumnOverride]) async throws(LangSmith.Failure) -> LangSmith.ExperimentViewOverridesExperimentViewOverride {
-        try await self.contract.v1.platform.datasets.experimentViewOverrides.create(
-            datasetId: self.datasetId,
-            LangSmithContracts4.V1.Platform.Datasets.ExperimentViewOverrides.Request.Create(columnOverrides: columnOverrides)
+    public func update(
+        codeEvaluator: LangSmith.EvaluatorsUpdateCodeEvaluatorRequest? = nil,
+        llmEvaluator: LangSmith.EvaluatorsUpdateLLMEvaluatorRequest? = nil,
+        metadata: JSON? = nil,
+        name: String? = nil
+    ) async throws(LangSmith.Failure) -> LangSmith.EvaluatorsUpdateEvaluatorResponse {
+        try await self.contract.v1.platform.evaluators.update(
+            evaluatorId: self.evaluatorId,
+            LangSmithContracts4.V1.Platform.Evaluators.Request.Update(codeEvaluator: codeEvaluator, llmEvaluator: llmEvaluator, metadata: metadata, name: name)
         )
+    }
+
+    public func delete(deleteRunRules: Bool? = nil) async throws(LangSmith.Failure) {
+        try await self.contract.v1.platform.evaluators.delete(evaluatorId: self.evaluatorId, LangSmithContracts4.V1.Platform.Evaluators.Request.DeleteEvaluatorIdQuery(deleteRunRules: deleteRunRules))
     }
 }

@@ -3,46 +3,34 @@ public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AgentGithubRepoInput: Hashable, Sendable, JSON.Coded {
-        public var baseBranch: String?
-        public var provider: LangSmith.AgentGithubRepoInput.Provider?
-        public var repoUrl: String?
-        public var subdir: String?
+    public struct AgentLinearIntegrationPatch: Hashable, Sendable, JSON.Coded {
+        public var enabled: Bool?
+        public var projectId: String?
+        public var projectName: String?
+        public var teamId: String?
+        public var teamKey: String?
+        public var teamName: String?
+        public var workspaceId: String?
+        public var workspaceName: String?
 
-        public init(baseBranch: String? = nil, provider: LangSmith.AgentGithubRepoInput.Provider? = nil, repoUrl: String? = nil, subdir: String? = nil) {
-            self.baseBranch = baseBranch
-            self.provider = provider
-            self.repoUrl = repoUrl
-            self.subdir = subdir
+        public init(
+            enabled: Bool? = nil,
+            projectId: String? = nil,
+            projectName: String? = nil,
+            teamId: String? = nil,
+            teamKey: String? = nil,
+            teamName: String? = nil,
+            workspaceId: String? = nil,
+            workspaceName: String? = nil
+        ) {
+            self.enabled = enabled
+            self.projectId = projectId
+            self.projectName = projectName
+            self.teamId = teamId
+            self.teamKey = teamKey
+            self.teamName = teamName
+            self.workspaceId = workspaceId
+            self.workspaceName = workspaceName
         }
-    }
-}
-
-extension LangSmith.AgentGithubRepoInput.Provider {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "github": .github
-            case "gitlab": .gitlab
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .github: "github"
-        case .gitlab: "gitlab"
-        case .other(let value): value
-        }
-    }
-}
-
-extension LangSmith.AgentGithubRepoInput {
-    public enum Provider: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case github
-        case gitlab
-        case other(String)
     }
 }

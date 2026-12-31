@@ -1,7 +1,6 @@
 public import HTTP
 public import HTTP_Router_Reply
 public import Lang_Smith_Contracts_3
-public import Lang_Smith_Types
 
 extension LangSmith.Path.V1 {
     public struct Agents: Sendable {

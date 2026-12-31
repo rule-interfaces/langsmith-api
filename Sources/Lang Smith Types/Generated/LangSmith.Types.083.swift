@@ -5,11 +5,11 @@ public import Lang_Smith_Types_2
 
 extension LangSmith {
     @Coded(keys: .snake)
-    public struct UsersListResponse: Hashable, Sendable, JSON.Coded {
-        public var items: [LangSmith.UsersUser]
+    public struct UsageUserUsagePage: Hashable, Sendable, JSON.Coded {
+        public var items: [LangSmith.UsagePublicUserUsage]
         public var nextCursor: String?
 
-        public init(items: [LangSmith.UsersUser], nextCursor: String? = nil) {
+        public init(items: [LangSmith.UsagePublicUserUsage], nextCursor: String? = nil) {
             self.items = items
             self.nextCursor = nextCursor
         }

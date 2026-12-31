@@ -1,42 +1,33 @@
+public import Coder
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EvaluatorsLLMEvaluator: Hashable, Sendable, JSON.Coded {
-        public var annotationQueueId: String?
-        public var commitHashOrTag: String?
-        public var correctionsDatasetId: String?
-        public var evaluatorId: String?
-        public var numFewShotExamples: Int64?
-        public var playgroundSettingsId: String?
-        public var promptId: String?
-        public var promptRepoHandle: String?
-        public var useCorrectionsDataset: Bool?
-        public var variableMapping: JSON?
+    public struct GatewayPoliciesSpendUsage: Hashable, Sendable, JSON.Coded {
+        public var endTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var providers: [String]?
+        public var scope: String?
+        public var spendUsd: Double?
+        public var startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var window: String?
 
         public init(
-            annotationQueueId: String? = nil,
-            commitHashOrTag: String? = nil,
-            correctionsDatasetId: String? = nil,
-            evaluatorId: String? = nil,
-            numFewShotExamples: Int64? = nil,
-            playgroundSettingsId: String? = nil,
-            promptId: String? = nil,
-            promptRepoHandle: String? = nil,
-            useCorrectionsDataset: Bool? = nil,
-            variableMapping: JSON? = nil
+            endTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            providers: [String]? = nil,
+            scope: String? = nil,
+            spendUsd: Double? = nil,
+            startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            window: String? = nil
         ) {
-            self.annotationQueueId = annotationQueueId
-            self.commitHashOrTag = commitHashOrTag
-            self.correctionsDatasetId = correctionsDatasetId
-            self.evaluatorId = evaluatorId
-            self.numFewShotExamples = numFewShotExamples
-            self.playgroundSettingsId = playgroundSettingsId
-            self.promptId = promptId
-            self.promptRepoHandle = promptRepoHandle
-            self.useCorrectionsDataset = useCorrectionsDataset
-            self.variableMapping = variableMapping
+            self.endTime = endTime
+            self.providers = providers
+            self.scope = scope
+            self.spendUsd = spendUsd
+            self.startTime = startTime
+            self.window = window
         }
     }
 }

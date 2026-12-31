@@ -1,5 +1,4 @@
 public import Lang_Smith_Contracts_1
-public import Lang_Smith_Types
 
 extension LangSmith.Path.V1.Workspaces.Current {
     public struct Tags: Sendable {

@@ -4,7 +4,6 @@ public import HTTP_Router_Reply
 public import IETF_RFC_3339
 public import IETF_RFC_9562
 public import Lang_Smith_Contracts_1
-public import Lang_Smith_Types
 public import Lang_Smith_Types_1
 
 extension LangSmith.Path.V1.Orgs.Current {

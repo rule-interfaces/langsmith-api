@@ -1,22 +1,16 @@
 public import Lang_Smith_Calls_1
-public import Lang_Smith_Types
+public import Lang_Smith_Types_1
 
-extension LangSmith.Path.Orgs.Current {
-    public struct DataPlanes: Sendable {
+extension LangSmith.Path {
+    public struct Userinfo: Sendable {
         package let contract: LangSmithContracts.API
     }
 }
 
-extension LangSmith.Path.Orgs.Current {
-    public var dataPlanes: LangSmith.Path.Orgs.Current.DataPlanes { .init(contract: contract) }
+extension LangSmith.Path {
+    public var userinfo: LangSmith.Path.Userinfo { .init(contract: contract) }
 }
 
-extension LangSmith.Path.Orgs.Current.DataPlanes {
-    public func get(view: LangSmithContracts.API.Orgs.Current.DataPlanes.Request.GetQuery.View? = nil) async throws(LangSmith.Failure) -> LangSmith.DataPlanesListPublicDataPlanesResponse {
-        try await self.contract.orgs.current.dataPlanes.get(LangSmithContracts.API.Orgs.Current.DataPlanes.Request.GetQuery(view: view))
-    }
-
-    public func create(_ request: LangSmith.DataPlanesCreateDataPlaneRequest) async throws(LangSmith.Failure) -> LangSmith.DataPlanesPublicDataPlane {
-        try await self.contract.orgs.current.dataPlanes.create(request)
-    }
+extension LangSmith.Path.Userinfo {
+    public func get() async throws(LangSmith.Failure) -> LangSmith.OauthUserinfoResponse { try await self.contract.userinfo.get() }
 }

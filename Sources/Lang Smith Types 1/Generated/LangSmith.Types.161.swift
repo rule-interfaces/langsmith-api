@@ -3,13 +3,48 @@ public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct McpVendorsVendorTool: Hashable, Sendable, JSON.Coded {
+    public struct McpVendorsMcpVendor: Hashable, Sendable, JSON.Coded {
         public var description: String?
+        public var icon: String?
         public var name: String?
+        public var status: LangSmith.McpVendorsMcpVendor.Status?
+        public var vendorId: String?
 
-        public init(description: String? = nil, name: String? = nil) {
+        public init(description: String? = nil, icon: String? = nil, name: String? = nil, status: LangSmith.McpVendorsMcpVendor.Status? = nil, vendorId: String? = nil) {
             self.description = description
+            self.icon = icon
             self.name = name
+            self.status = status
+            self.vendorId = vendorId
         }
+    }
+}
+
+extension LangSmith.McpVendorsMcpVendor.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "enabled": .enabled
+            case "disabled": .disabled
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .enabled: "enabled"
+        case .disabled: "disabled"
+        case .other(let value): value
+        }
+    }
+}
+
+extension LangSmith.McpVendorsMcpVendor {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case enabled
+        case disabled
+        case other(String)
     }
 }

@@ -6,36 +6,46 @@ public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CustomTextBlockCreate: Hashable, Sendable, JSON.Coded {
-        public let chartType: LangSmith.CustomTextBlockCreate.ChartType
-        public var sectionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+    public struct CustomTextBlockResponse: Hashable, Sendable, JSON.Coded {
+        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public let chartType: LangSmith.CustomTextBlockResponse.ChartType
         public var markdown: String
-        public var index: Int64?
+        public var index: Int64
+        public var sectionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
         public var metadata: JSON?
 
-        public init(sectionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, markdown: String, index: Int64? = nil, metadata: JSON? = nil) {
-            self.sectionId = sectionId
+        public init(id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, markdown: String, index: Int64, sectionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, metadata: JSON? = nil) {
+            self.id = id
             self.markdown = markdown
             self.index = index
+            self.sectionId = sectionId
             self.metadata = metadata
             self.chartType = .text
         }
 
-        private init(chartType: LangSmith.CustomTextBlockCreate.ChartType, sectionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, markdown: String, index: Int64?, metadata: JSON?) {
+        private init(
+            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            chartType: LangSmith.CustomTextBlockResponse.ChartType,
+            markdown: String,
+            index: Int64,
+            sectionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            metadata: JSON?
+        ) {
+            self.id = id
             self.chartType = chartType
-            self.sectionId = sectionId
             self.markdown = markdown
             self.index = index
+            self.sectionId = sectionId
             self.metadata = metadata
         }
     }
 }
 
-extension LangSmith.CustomTextBlockCreate.ChartType {
+extension LangSmith.CustomTextBlockResponse.ChartType {
     public var description: String { rawValue }
 }
 
-extension LangSmith.CustomTextBlockCreate {
+extension LangSmith.CustomTextBlockResponse {
     public enum ChartType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case text
     }

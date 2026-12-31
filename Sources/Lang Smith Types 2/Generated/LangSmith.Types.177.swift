@@ -4,13 +4,13 @@ public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SecretsSecretItem: Hashable, Sendable, JSON.Coded {
-        public var name: String?
-        public var set: Bool?
+    public struct AgentsToolsConfig: Hashable, Sendable, JSON.Coded {
+        public var interruptConfig: JSON?
+        public var tools: [LangSmith.AgentsToolSpec]?
 
-        public init(name: String? = nil, set: Bool? = nil) {
-            self.name = name
-            self.set = set
+        public init(interruptConfig: JSON? = nil, tools: [LangSmith.AgentsToolSpec]? = nil) {
+            self.interruptConfig = interruptConfig
+            self.tools = tools
         }
     }
 }

@@ -6,47 +6,17 @@ public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CustomTextBlockResponse: Hashable, Sendable, JSON.Coded {
-        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public let chartType: LangSmith.CustomTextBlockResponse.ChartType
-        public var markdown: String
-        public var index: Int64
-        public var sectionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var metadata: JSON?
+    public struct CustomChartSeriesFilters: Hashable, Sendable, JSON.Coded {
+        public var filter: String?
+        public var traceFilter: String?
+        public var treeFilter: String?
+        public var session: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]?
 
-        public init(id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, markdown: String, index: Int64, sectionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, metadata: JSON? = nil) {
-            self.id = id
-            self.markdown = markdown
-            self.index = index
-            self.sectionId = sectionId
-            self.metadata = metadata
-            self.chartType = .text
+        public init(filter: String? = nil, traceFilter: String? = nil, treeFilter: String? = nil, session: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]? = nil) {
+            self.filter = filter
+            self.traceFilter = traceFilter
+            self.treeFilter = treeFilter
+            self.session = session
         }
-
-        private init(
-            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            chartType: LangSmith.CustomTextBlockResponse.ChartType,
-            markdown: String,
-            index: Int64,
-            sectionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            metadata: JSON?
-        ) {
-            self.id = id
-            self.chartType = chartType
-            self.markdown = markdown
-            self.index = index
-            self.sectionId = sectionId
-            self.metadata = metadata
-        }
-    }
-}
-
-extension LangSmith.CustomTextBlockResponse.ChartType {
-    public var description: String { rawValue }
-}
-
-extension LangSmith.CustomTextBlockResponse {
-    public enum ChartType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case text
     }
 }

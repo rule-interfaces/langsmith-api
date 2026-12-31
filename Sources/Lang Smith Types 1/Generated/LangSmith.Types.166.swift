@@ -3,17 +3,13 @@ public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OrgsWorkspaceMembership: Hashable, Sendable, JSON.Coded {
-        public var roleId: String?
-        public var roleName: String?
-        public var workspaceId: String?
-        public var workspaceName: String?
+    public struct IssuesViewedIssue: Hashable, Sendable, JSON.Coded {
+        public var issueId: String?
+        public var viewedAt: String?
 
-        public init(roleId: String? = nil, roleName: String? = nil, workspaceId: String? = nil, workspaceName: String? = nil) {
-            self.roleId = roleId
-            self.roleName = roleName
-            self.workspaceId = workspaceId
-            self.workspaceName = workspaceName
+        public init(issueId: String? = nil, viewedAt: String? = nil) {
+            self.issueId = issueId
+            self.viewedAt = viewedAt
         }
     }
 }

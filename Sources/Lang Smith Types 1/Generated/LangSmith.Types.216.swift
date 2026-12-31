@@ -3,13 +3,13 @@ public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AwsResourceTag: Hashable, Sendable, JSON.Coded {
-        public var key: String
-        public var value: String?
+    public struct DataPlanesCreateDataPlaneCustomDomainAws: Hashable, Sendable, JSON.Coded {
+        public var certificateArn: String
+        public var hostname: String
 
-        public init(key: String, value: String? = nil) {
-            self.key = key
-            self.value = value
+        public init(certificateArn: String, hostname: String) {
+            self.certificateArn = certificateArn
+            self.hostname = hostname
         }
     }
 }

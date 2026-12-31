@@ -1,32 +1,41 @@
+public import Coder
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_9562
+public import JSON_Macros
 public import Lang_Smith_Types_1
+public import Lang_Smith_Types_2
 
 extension LangSmith {
-    public enum DirectoryDirectoryEntryOutput: Hashable, Sendable, JSON.Coded {
-        indirect case directoryFileEntry(LangSmith.DirectoryFileEntry)
-        indirect case directoryAgentEntryOutput(LangSmith.DirectoryAgentEntryOutput)
-        indirect case directorySkillEntryOutput(LangSmith.DirectorySkillEntryOutput)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct DirectorySkillEntryInput: Hashable, Sendable, JSON.Coded {
+        public let type: LangSmith.DirectorySkillEntryInput.TypeValue
+        public var repoHandle: String
+        public var commitId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
+        public var selector: LangSmith.DirectoryDirectorySelector?
+
+        public init(repoHandle: String, commitId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, selector: LangSmith.DirectoryDirectorySelector? = nil) {
+            self.repoHandle = repoHandle
+            self.commitId = commitId
+            self.selector = selector
+            self.type = .skill
+        }
+
+        private init(type: LangSmith.DirectorySkillEntryInput.TypeValue, repoHandle: String, commitId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?, selector: LangSmith.DirectoryDirectorySelector?) {
+            self.type = type
+            self.repoHandle = repoHandle
+            self.commitId = commitId
+            self.selector = selector
+        }
     }
 }
 
-extension LangSmith.DirectoryDirectoryEntryOutput {
-    public static var coder: LangSmith.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("agent") { return .directoryAgentEntryOutput(try LangSmith.DirectoryAgentEntryOutput.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("skill") { return .directorySkillEntryOutput(try LangSmith.DirectorySkillEntryOutput.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("file") { return .directoryFileEntry(try LangSmith.DirectoryFileEntry.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .directoryFileEntry(let value): try LangSmith.DirectoryFileEntry.coder.json(value)
-                case .directoryAgentEntryOutput(let value): try LangSmith.DirectoryAgentEntryOutput.coder.json(value)
-                case .directorySkillEntryOutput(let value): try LangSmith.DirectorySkillEntryOutput.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+extension LangSmith.DirectorySkillEntryInput.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension LangSmith.DirectorySkillEntryInput {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case skill
     }
 }

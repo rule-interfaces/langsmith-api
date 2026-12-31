@@ -4,13 +4,13 @@ public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SandboxesAccessControl: Hashable, Sendable, JSON.Coded {
-        public var allowList: [String]?
-        public var denyList: [String]?
+    public struct SandboxesBatchDeleteSkipped: Hashable, Sendable, JSON.Coded {
+        public var name: String?
+        public var reason: String?
 
-        public init(allowList: [String]? = nil, denyList: [String]? = nil) {
-            self.allowList = allowList
-            self.denyList = denyList
+        public init(name: String? = nil, reason: String? = nil) {
+            self.name = name
+            self.reason = reason
         }
     }
 }

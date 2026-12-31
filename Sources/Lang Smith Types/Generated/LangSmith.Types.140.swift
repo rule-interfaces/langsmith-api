@@ -1,42 +1,27 @@
-public import Coder
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 public import Lang_Smith_Types_1
 public import Lang_Smith_Types_2
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BulkExportRunMetadata: Hashable, Sendable, JSON.Coded {
-        public var prefix: String
-        public var startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var endTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var executionBackend: LangSmith.BulkExportRunMetadata.ExecutionBackend?
-        public var result: LangSmith.BulkExportRunProgress?
+    public struct RubricItemConditions: Hashable, Sendable, JSON.Coded {
+        public var join: LangSmith.RubricItemConditions.Join
+        public var rules: [LangSmith.RubricItemConditionRule]
 
-        public init(
-            prefix: String,
-            startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            endTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            executionBackend: LangSmith.BulkExportRunMetadata.ExecutionBackend? = nil,
-            result: LangSmith.BulkExportRunProgress? = nil
-        ) {
-            self.prefix = prefix
-            self.startTime = startTime
-            self.endTime = endTime
-            self.executionBackend = executionBackend
-            self.result = result
+        public init(join: LangSmith.RubricItemConditions.Join, rules: [LangSmith.RubricItemConditionRule]) {
+            self.join = join
+            self.rules = rules
         }
     }
 }
 
-extension LangSmith.BulkExportRunMetadata.ExecutionBackend {
+extension LangSmith.RubricItemConditions.Join {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "clickhouse": .clickhouse
-            case "smithdb": .smithdb
+            case "all": .all
+            case "any": .any
             default: .other(rawValue)
             }
     }
@@ -45,17 +30,17 @@ extension LangSmith.BulkExportRunMetadata.ExecutionBackend {
 
     public var description: String {
         switch self {
-        case .clickhouse: "clickhouse"
-        case .smithdb: "smithdb"
+        case .all: "all"
+        case .any: "any"
         case .other(let value): value
         }
     }
 }
 
-extension LangSmith.BulkExportRunMetadata {
-    public enum ExecutionBackend: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case clickhouse
-        case smithdb
+extension LangSmith.RubricItemConditions {
+    public enum Join: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case all
+        case any
         case other(String)
     }
 }

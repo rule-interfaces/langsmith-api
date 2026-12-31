@@ -124,7 +124,7 @@ extension LangSmithContracts1.V1.Orgs.Current.TracingKeys {
 }
 
 extension LangSmithContracts1.V1.Orgs.Current.TracingKeys.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var location: String?
 
         public init(location: String? = nil) {

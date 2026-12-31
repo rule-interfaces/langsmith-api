@@ -1,71 +1,40 @@
 public import Coder
-public import IETF_RFC_3339
 public import IETF_RFC_9562
 public import JSON
-import JSON_IETF_RFC_3339
 import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TenantShareRunToken: Hashable, Sendable, JSON.Coded {
-        public let type: LangSmith.TenantShareRunToken.TypeValue
-        public var shareToken: String
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var runId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var runName: String?
-        public var runType: String?
-        public var sessionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var sessionName: String?
+    public struct RunCluster: Hashable, Sendable, JSON.Coded {
+        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var level: Int64
+        public var name: String
+        public var description: String
+        public var numRuns: Int64
+        public var parentId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
+        public var parentName: String?
+        public var stats: JSON?
 
         public init(
-            shareToken: String,
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            runId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            runName: String? = nil,
-            runType: String? = nil,
-            sessionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            sessionName: String? = nil
+            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            level: Int64,
+            name: String,
+            description: String,
+            numRuns: Int64,
+            parentId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            parentName: String? = nil,
+            stats: JSON? = nil
         ) {
-            self.shareToken = shareToken
-            self.createdAt = createdAt
-            self.runId = runId
-            self.runName = runName
-            self.runType = runType
-            self.sessionId = sessionId
-            self.sessionName = sessionName
-            self.type = .run
+            self.id = id
+            self.level = level
+            self.name = name
+            self.description = description
+            self.numRuns = numRuns
+            self.parentId = parentId
+            self.parentName = parentName
+            self.stats = stats
         }
-
-        private init(
-            type: LangSmith.TenantShareRunToken.TypeValue,
-            shareToken: String,
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            runId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            runName: String?,
-            runType: String?,
-            sessionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?,
-            sessionName: String?
-        ) {
-            self.type = type
-            self.shareToken = shareToken
-            self.createdAt = createdAt
-            self.runId = runId
-            self.runName = runName
-            self.runType = runType
-            self.sessionId = sessionId
-            self.sessionName = sessionName
-        }
-    }
-}
-
-extension LangSmith.TenantShareRunToken.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension LangSmith.TenantShareRunToken {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case run
     }
 }

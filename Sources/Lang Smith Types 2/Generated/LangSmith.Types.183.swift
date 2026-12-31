@@ -4,13 +4,13 @@ public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SandboxesBatchDeleteSkipped: Hashable, Sendable, JSON.Coded {
-        public var name: String?
-        public var reason: String?
+    public struct DatasetsExampleOutputCondition: Hashable, Sendable, JSON.Coded {
+        public var key: LangSmith.DatasetsExampleFilterKeyCondition?
+        public var value: LangSmith.DatasetsExampleFilterValueCondition?
 
-        public init(name: String? = nil, reason: String? = nil) {
-            self.name = name
-            self.reason = reason
+        public init(key: LangSmith.DatasetsExampleFilterKeyCondition? = nil, value: LangSmith.DatasetsExampleFilterValueCondition? = nil) {
+            self.key = key
+            self.value = value
         }
     }
 }

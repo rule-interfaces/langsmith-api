@@ -1,32 +1,29 @@
-import Coder_Macros
+public import Coder
+public import IETF_RFC_3339
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_3339
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AutoEvalFeedbackSource: Hashable, Sendable, JSON.Coded {
-        @Absent(LangSmith.AutoEvalFeedbackSource.TypeValue.autoEval)
-        public let type: LangSmith.AutoEvalFeedbackSource.TypeValue
-        public var metadata: JSON?
+    public struct AddRunToQueueByKeyRequest: Hashable, Sendable, JSON.Coded {
+        public var runId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var sessionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var sourceProposedExampleId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(metadata: JSON? = nil) {
-            self.metadata = metadata
-            self.type = .autoEval
+        public init(
+            runId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            sessionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            sourceProposedExampleId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
+        ) {
+            self.runId = runId
+            self.sessionId = sessionId
+            self.startTime = startTime
+            self.sourceProposedExampleId = sourceProposedExampleId
         }
-
-        private init(type: LangSmith.AutoEvalFeedbackSource.TypeValue, metadata: JSON?) {
-            self.type = type
-            self.metadata = metadata
-        }
-    }
-}
-
-extension LangSmith.AutoEvalFeedbackSource.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension LangSmith.AutoEvalFeedbackSource {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case autoEval = "auto_eval"
     }
 }

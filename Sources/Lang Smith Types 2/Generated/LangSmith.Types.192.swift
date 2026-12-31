@@ -4,17 +4,17 @@ public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SandboxapiNetworkDecision: Hashable, Sendable, JSON.Coded {
-        public var layer: String?
-        public var reason: String?
-        public var revision: String?
-        public var verdict: String?
+    public struct SandboxesVolumeAttachmentResponse: Hashable, Sendable, JSON.Coded {
+        public var mountPath: String?
+        public var readOnly: Bool?
+        public var sandboxId: String?
+        public var sandboxName: String?
 
-        public init(layer: String? = nil, reason: String? = nil, revision: String? = nil, verdict: String? = nil) {
-            self.layer = layer
-            self.reason = reason
-            self.revision = revision
-            self.verdict = verdict
+        public init(mountPath: String? = nil, readOnly: Bool? = nil, sandboxId: String? = nil, sandboxName: String? = nil) {
+            self.mountPath = mountPath
+            self.readOnly = readOnly
+            self.sandboxId = sandboxId
+            self.sandboxName = sandboxName
         }
     }
 }

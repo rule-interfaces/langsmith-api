@@ -115,7 +115,7 @@ extension LangSmithContracts1.V1.Orgs {
 }
 
 extension LangSmithContracts1.V1.Orgs.Reply {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var location: String?
 
         public init(location: String? = nil) {

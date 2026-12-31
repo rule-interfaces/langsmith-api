@@ -4,14 +4,14 @@ public import Lang_Smith_Types_1
 public import Lang_Smith_Types_2
 
 extension LangSmith {
-    @Coded(keys: .snake)
-    public struct SandboxesServiceURLGrantListResponse: Hashable, Sendable, JSON.Coded {
-        public var items: [LangSmith.SandboxesServiceURLGrantResponse]
-        public var nextCursor: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct SandboxesBatchDeleteResponse: Hashable, Sendable, JSON.Coded {
+        public var deleted: [String]?
+        public var skipped: [LangSmith.SandboxesBatchDeleteSkipped]?
 
-        public init(items: [LangSmith.SandboxesServiceURLGrantResponse], nextCursor: String? = nil) {
-            self.items = items
-            self.nextCursor = nextCursor
+        public init(deleted: [String]? = nil, skipped: [LangSmith.SandboxesBatchDeleteSkipped]? = nil) {
+            self.deleted = deleted
+            self.skipped = skipped
         }
     }
 }

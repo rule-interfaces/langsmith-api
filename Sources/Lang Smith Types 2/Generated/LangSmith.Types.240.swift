@@ -4,15 +4,15 @@ public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RunsanalyticsMetricParams: Hashable, Sendable, JSON.Coded {
-        public var bucketCount: Int64?
-        public var feedbackKey: String?
-        public var p: Double?
+    public struct SandboxesProxyAWSRoleConfig: Hashable, Sendable, JSON.Coded {
+        public var roleArn: String
+        public var subjectScope: String?
+        public var sessionTags: [String: String]?
 
-        public init(bucketCount: Int64? = nil, feedbackKey: String? = nil, p: Double? = nil) {
-            self.bucketCount = bucketCount
-            self.feedbackKey = feedbackKey
-            self.p = p
+        public init(roleArn: String, subjectScope: String? = nil, sessionTags: [String: String]? = nil) {
+            self.roleArn = roleArn
+            self.subjectScope = subjectScope
+            self.sessionTags = sessionTags
         }
     }
 }

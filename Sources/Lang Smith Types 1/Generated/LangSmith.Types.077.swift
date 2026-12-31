@@ -1,29 +1,46 @@
+public import Coder
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnnotationqueuesCreateAnnotationQueueItemStatusResponse: Hashable, Sendable, JSON.Coded {
-        public var isArchived: Bool?
-        public var overrideAddedAt: String?
-        public var queueItemId: String?
-        public var status: LangSmith.AnnotationqueuesCreateAnnotationQueueItemStatusResponse.Status?
+    public struct AnnotationqueuesAnnotationQueueItemInput: Hashable, Sendable, JSON.Coded {
+        public var itemType: LangSmith.AnnotationqueuesAnnotationQueueItemInput.ItemType?
+        public var projectId: String?
+        public var runId: String?
+        public var sessionId: String?
+        public var sourceProposedExampleId: String?
+        public var startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var threadId: String?
 
-        public init(isArchived: Bool? = nil, overrideAddedAt: String? = nil, queueItemId: String? = nil, status: LangSmith.AnnotationqueuesCreateAnnotationQueueItemStatusResponse.Status? = nil) {
-            self.isArchived = isArchived
-            self.overrideAddedAt = overrideAddedAt
-            self.queueItemId = queueItemId
-            self.status = status
+        public init(
+            itemType: LangSmith.AnnotationqueuesAnnotationQueueItemInput.ItemType? = nil,
+            projectId: String? = nil,
+            runId: String? = nil,
+            sessionId: String? = nil,
+            sourceProposedExampleId: String? = nil,
+            startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            threadId: String? = nil
+        ) {
+            self.itemType = itemType
+            self.projectId = projectId
+            self.runId = runId
+            self.sessionId = sessionId
+            self.sourceProposedExampleId = sourceProposedExampleId
+            self.startTime = startTime
+            self.threadId = threadId
         }
     }
 }
 
-extension LangSmith.AnnotationqueuesCreateAnnotationQueueItemStatusResponse.Status {
+extension LangSmith.AnnotationqueuesAnnotationQueueItemInput.ItemType {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "viewed": .viewed
-            case "completed": .completed
+            case "RUN": .run
+            case "THREAD": .thread
             default: .other(rawValue)
             }
     }
@@ -32,17 +49,17 @@ extension LangSmith.AnnotationqueuesCreateAnnotationQueueItemStatusResponse.Stat
 
     public var description: String {
         switch self {
-        case .viewed: "viewed"
-        case .completed: "completed"
+        case .run: "RUN"
+        case .thread: "THREAD"
         case .other(let value): value
         }
     }
 }
 
-extension LangSmith.AnnotationqueuesCreateAnnotationQueueItemStatusResponse {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case viewed
-        case completed
+extension LangSmith.AnnotationqueuesAnnotationQueueItemInput {
+    public enum ItemType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case run
+        case thread
         case other(String)
     }
 }

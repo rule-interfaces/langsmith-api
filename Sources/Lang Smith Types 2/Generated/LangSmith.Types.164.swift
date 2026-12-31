@@ -4,49 +4,52 @@ public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EvaluatorsEvaluatorRunRule: Hashable, Sendable, JSON.Coded {
-        public var correctionsDatasetId: String?
+    public struct EvaluatorsSpendGroup: Hashable, Sendable, JSON.Coded {
         public var datasetId: String?
         public var datasetName: String?
-        public var feedbackKeyFallback: String?
-        public var groupBy: String?
-        public var id: String?
-        public var numFewShotExamples: Int64?
+        public var days: [LangSmith.EvaluatorsSpendDay]?
+        public var evaluatorId: String?
+        public var evaluatorName: String?
+        public var prevTotalSpendUsd: Double?
+        public var prevTotalTraceCount: Int64?
+        public var runRuleId: String?
+        public var runRuleName: String?
         public var sessionId: String?
         public var sessionName: String?
         public var spendLimit: LangSmith.EvaluatorsSpendLimit?
-        public var spendUsd: Double?
-        public var traceCount: Int64?
-        public var useCorrectionsDataset: Bool?
+        public var totalSpendUsd: Double?
+        public var totalTraceCount: Int64?
 
         public init(
-            correctionsDatasetId: String? = nil,
             datasetId: String? = nil,
             datasetName: String? = nil,
-            feedbackKeyFallback: String? = nil,
-            groupBy: String? = nil,
-            id: String? = nil,
-            numFewShotExamples: Int64? = nil,
+            days: [LangSmith.EvaluatorsSpendDay]? = nil,
+            evaluatorId: String? = nil,
+            evaluatorName: String? = nil,
+            prevTotalSpendUsd: Double? = nil,
+            prevTotalTraceCount: Int64? = nil,
+            runRuleId: String? = nil,
+            runRuleName: String? = nil,
             sessionId: String? = nil,
             sessionName: String? = nil,
             spendLimit: LangSmith.EvaluatorsSpendLimit? = nil,
-            spendUsd: Double? = nil,
-            traceCount: Int64? = nil,
-            useCorrectionsDataset: Bool? = nil
+            totalSpendUsd: Double? = nil,
+            totalTraceCount: Int64? = nil
         ) {
-            self.correctionsDatasetId = correctionsDatasetId
             self.datasetId = datasetId
             self.datasetName = datasetName
-            self.feedbackKeyFallback = feedbackKeyFallback
-            self.groupBy = groupBy
-            self.id = id
-            self.numFewShotExamples = numFewShotExamples
+            self.days = days
+            self.evaluatorId = evaluatorId
+            self.evaluatorName = evaluatorName
+            self.prevTotalSpendUsd = prevTotalSpendUsd
+            self.prevTotalTraceCount = prevTotalTraceCount
+            self.runRuleId = runRuleId
+            self.runRuleName = runRuleName
             self.sessionId = sessionId
             self.sessionName = sessionName
             self.spendLimit = spendLimit
-            self.spendUsd = spendUsd
-            self.traceCount = traceCount
-            self.useCorrectionsDataset = useCorrectionsDataset
+            self.totalSpendUsd = totalSpendUsd
+            self.totalTraceCount = totalTraceCount
         }
     }
 }

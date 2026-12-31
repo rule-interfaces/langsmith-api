@@ -11,7 +11,7 @@ public import JSON
 import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import Lang_Smith_Types
-public import Lang_Smith_Types_1
+public import Lang_Smith_Types_2
 
 extension LangSmithContracts2.V1.Public.Datasets.Runs {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])

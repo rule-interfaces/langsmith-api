@@ -1,5 +1,6 @@
+public import Coder
+public import IETF_RFC_9562
 public import Lang_Smith_Contracts_3
-public import Lang_Smith_Types
 public import Lang_Smith_Types_1
 
 extension LangSmith.Path.V1.Charts.Section {
@@ -14,9 +15,13 @@ extension LangSmith.Path.V1.Charts.Section {
 
 extension LangSmith.Path.V1.Charts.Section.Clone {
     public func callAsFunction(
-        _ query: LangSmithContracts3.V1.Charts.Section.Clone.RequestValues.CallAsFunctionQuery,
-        _ request: LangSmithContracts3.V1.Charts.Section.Clone.RequestValues.CallAsFunction
+        accessScope: LangSmithContracts3.V1.Charts.Section.Clone.RequestValues.CallAsFunctionQuery.AccessScope? = nil,
+        sectionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        sessionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
     ) async throws(LangSmith.Failure) -> LangSmith.CustomChartsSectionResponse {
-        try await self.contract.v1.charts.section.clone(query, request)
+        try await self.contract.v1.charts.section.clone(
+            LangSmithContracts3.V1.Charts.Section.Clone.RequestValues.CallAsFunctionQuery(accessScope: accessScope),
+            LangSmithContracts3.V1.Charts.Section.Clone.RequestValues.CallAsFunction(sectionId: sectionId, sessionId: sessionId)
+        )
     }
 }

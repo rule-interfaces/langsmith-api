@@ -1,52 +1,54 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CustomChartFeedbackScoreMetricPercentile: Hashable, Sendable, JSON.Coded {
-        public let type: LangSmith.CustomChartFeedbackScoreMetricPercentile.TypeValue
-        public let field: LangSmith.CustomChartFeedbackScoreMetricPercentile.Field
-        public var params: LangSmith.CustomChartFeedbackScoreMetricPercentileParams
+    public struct CustomChartFeedbackCountMetric: Hashable, Sendable, JSON.Coded {
+        @Absent(LangSmith.CustomChartFeedbackCountMetric.TypeValue.count)
+        public let type: LangSmith.CustomChartFeedbackCountMetric.TypeValue
+        public let entity: LangSmith.CustomChartFeedbackCountMetric.Entity
+        public var params: LangSmith.CustomChartFeedbackCountMetricParams
         public var filter: String?
 
-        public init(params: LangSmith.CustomChartFeedbackScoreMetricPercentileParams, filter: String? = nil) {
+        public init(params: LangSmith.CustomChartFeedbackCountMetricParams, filter: String? = nil) {
             self.params = params
             self.filter = filter
-            self.type = .percentile
-            self.field = .feedbackScore
+            self.type = .count
+            self.entity = .feedback
         }
 
         private init(
-            type: LangSmith.CustomChartFeedbackScoreMetricPercentile.TypeValue,
-            field: LangSmith.CustomChartFeedbackScoreMetricPercentile.Field,
-            params: LangSmith.CustomChartFeedbackScoreMetricPercentileParams,
+            type: LangSmith.CustomChartFeedbackCountMetric.TypeValue,
+            entity: LangSmith.CustomChartFeedbackCountMetric.Entity,
+            params: LangSmith.CustomChartFeedbackCountMetricParams,
             filter: String?
         ) {
             self.type = type
-            self.field = field
+            self.entity = entity
             self.params = params
             self.filter = filter
         }
     }
 }
 
-extension LangSmith.CustomChartFeedbackScoreMetricPercentile.TypeValue {
+extension LangSmith.CustomChartFeedbackCountMetric.TypeValue {
     public var description: String { rawValue }
 }
 
-extension LangSmith.CustomChartFeedbackScoreMetricPercentile.Field {
+extension LangSmith.CustomChartFeedbackCountMetric.Entity {
     public var description: String { rawValue }
 }
 
-extension LangSmith.CustomChartFeedbackScoreMetricPercentile {
+extension LangSmith.CustomChartFeedbackCountMetric {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case percentile
+        case count
     }
 }
 
-extension LangSmith.CustomChartFeedbackScoreMetricPercentile {
-    public enum Field: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case feedbackScore = "feedback_score"
+extension LangSmith.CustomChartFeedbackCountMetric {
+    public enum Entity: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case feedback
     }
 }

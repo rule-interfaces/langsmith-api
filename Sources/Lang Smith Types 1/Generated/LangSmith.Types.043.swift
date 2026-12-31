@@ -8,21 +8,27 @@ public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AddRunToQueueByKeyRequest: Hashable, Sendable, JSON.Coded {
+    public struct AnnotationQueueRun: Hashable, Sendable, JSON.Coded {
         public var runId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var sessionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var queueId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var lastReviewedTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var addedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var sourceProposedExampleId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
             runId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            sessionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            queueId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            lastReviewedTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            addedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             sourceProposedExampleId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
         ) {
             self.runId = runId
-            self.sessionId = sessionId
-            self.startTime = startTime
+            self.queueId = queueId
+            self.id = id
+            self.lastReviewedTime = lastReviewedTime
+            self.addedAt = addedAt
             self.sourceProposedExampleId = sourceProposedExampleId
         }
     }

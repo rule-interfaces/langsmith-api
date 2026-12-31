@@ -1,11 +1,13 @@
 public import Lang_Smith_Calls_1
 
-extension LangSmith.Path.Workspaces {
-    public struct Current: Sendable {
+extension LangSmith.Path.Repo {
+    public struct Tags: Sendable {
         package let contract: LangSmithContracts.API
+        package let owner: String
+        package let repo: String
     }
 }
 
-extension LangSmith.Path.Workspaces {
-    public var current: LangSmith.Path.Workspaces.Current { .init(contract: contract) }
+extension LangSmith.Path.Repo {
+    public var tags: LangSmith.Path.Repo.Tags { .init(contract: contract, owner: owner, repo: repo) }
 }

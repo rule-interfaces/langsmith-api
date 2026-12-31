@@ -155,7 +155,7 @@ extension LangSmithContracts3.V1.PromptWebhooks {
 }
 
 extension LangSmithContracts3.V1.PromptWebhooks.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var location: String?
 
         public init(location: String? = nil) {

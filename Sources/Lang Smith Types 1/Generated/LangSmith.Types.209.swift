@@ -3,17 +3,17 @@ public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AgentsSharedUsers: Hashable, Sendable, JSON.Coded {
-        public var read: [String]?
-        public var run: [String]?
-        public var update: [String]?
-        public var write: [String]?
+    public struct AgentsToolSpec: Hashable, Sendable, JSON.Coded {
+        public var displayName: String?
+        public var mcpServerName: String?
+        public var mcpServerUrl: String?
+        public var name: String?
 
-        public init(read: [String]? = nil, run: [String]? = nil, update: [String]? = nil, write: [String]? = nil) {
-            self.read = read
-            self.run = run
-            self.update = update
-            self.write = write
+        public init(displayName: String? = nil, mcpServerName: String? = nil, mcpServerUrl: String? = nil, name: String? = nil) {
+            self.displayName = displayName
+            self.mcpServerName = mcpServerName
+            self.mcpServerUrl = mcpServerUrl
+            self.name = name
         }
     }
 }

@@ -1,7 +1,6 @@
 public import Coder
 public import IETF_RFC_9562
 public import Lang_Smith_Contracts_2
-public import Lang_Smith_Types
 
 extension LangSmith.Path.V1.Examples {
     public struct Count: Sendable {

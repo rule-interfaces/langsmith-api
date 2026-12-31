@@ -1,27 +1,23 @@
 public import Coder
 public import IETF_RFC_9562
 public import Lang_Smith_Calls_1
-public import Lang_Smith_Contracts_2
-public import Lang_Smith_Types
+import Lang_Smith_Contracts_2
+public import Lang_Smith_Types_2
 
-extension LangSmith.Path.V1.Dataset {
-    public struct Splits: Sendable {
+extension LangSmith.Path.V1.ShareToken {
+    public struct Run: Sendable {
         package let contract: LangSmithContracts.API
-        package let datasetId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        package let shareToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension LangSmith.Path.V1.Dataset {
-    public var splits: LangSmith.Path.V1.Dataset.Splits { .init(contract: contract, datasetId: datasetId) }
+extension LangSmith.Path.V1.ShareToken {
+    public var run: LangSmith.Path.V1.ShareToken.Run { .init(contract: contract, shareToken: shareToken) }
 }
 
-extension LangSmith.Path.V1.Dataset.Splits {
-    public func list(asOf: LangSmithContracts2.V1.Datasets.Splits.Request.ListQuery.AsOf? = nil) async throws(LangSmith.Failure) -> [String] {
-        try await self.contract.v1.datasets.splits.list(datasetId: self.datasetId, LangSmithContracts2.V1.Datasets.Splits.Request.ListQuery(asOf: asOf))
-    }
-
+extension LangSmith.Path.V1.ShareToken.Run {
     @available(*, deprecated, message: "The description marks this call as deprecated.")
-    public func replace(splitName: String, examples: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>], remove: Bool? = nil) async throws(LangSmith.Failure) -> [Coder::Coder.Text<IETF.RFC.`9562`.UUID>] {
-        try await self.contract.v1.datasets.splits.replace(datasetId: self.datasetId, LangSmithContracts2.V1.Datasets.Splits.Request.Replace(splitName: splitName, examples: examples, remove: remove))
+    public func get(excludeS3StoredAttributes: Bool? = nil) async throws(LangSmith.Failure) -> LangSmith.RunPublic {
+        try await self.contract.v1.`public`.run.get(shareToken: self.shareToken, LangSmithContracts2.V1.Public.Run.Request.GetShareTokenQuery(excludeS3StoredAttributes: excludeS3StoredAttributes))
     }
 }

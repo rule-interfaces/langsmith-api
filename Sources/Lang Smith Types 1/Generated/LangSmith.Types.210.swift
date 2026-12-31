@@ -1,39 +1,53 @@
+public import Coder
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AgentsAgentRegistryEnvironment: Hashable, Sendable, JSON.Coded {
-        public var agentId: String?
-        public var environment: LangSmith.AgentsAgentRegistryEnvironment.Environment?
-        public var id: String?
-        public var tracerSessionId: String?
-        public var tracerSessionName: String?
+    public struct QueryAISearchClarificationOption: Hashable, Sendable, JSON.Coded {
+        public var filter: String?
+        public var label: String?
+        public var maxStartTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var minStartTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var scope: LangSmith.QueryAISearchClarificationOption.Scope?
+        public var semFilter: String?
+        public var threadFilter: String?
+        public var traceFilter: String?
+        public var treeFilter: String?
 
         public init(
-            agentId: String? = nil,
-            environment: LangSmith.AgentsAgentRegistryEnvironment.Environment? = nil,
-            id: String? = nil,
-            tracerSessionId: String? = nil,
-            tracerSessionName: String? = nil
+            filter: String? = nil,
+            label: String? = nil,
+            maxStartTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            minStartTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            scope: LangSmith.QueryAISearchClarificationOption.Scope? = nil,
+            semFilter: String? = nil,
+            threadFilter: String? = nil,
+            traceFilter: String? = nil,
+            treeFilter: String? = nil
         ) {
-            self.agentId = agentId
-            self.environment = environment
-            self.id = id
-            self.tracerSessionId = tracerSessionId
-            self.tracerSessionName = tracerSessionName
+            self.filter = filter
+            self.label = label
+            self.maxStartTime = maxStartTime
+            self.minStartTime = minStartTime
+            self.scope = scope
+            self.semFilter = semFilter
+            self.threadFilter = threadFilter
+            self.traceFilter = traceFilter
+            self.treeFilter = treeFilter
         }
     }
 }
 
-extension LangSmith.AgentsAgentRegistryEnvironment.Environment {
+extension LangSmith.QueryAISearchClarificationOption.Scope {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "local": .local
-            case "development": .development
-            case "staging": .staging
-            case "production": .production
+            case "runs": .runs
+            case "traces": .traces
+            case "threads": .threads
             default: .other(rawValue)
             }
     }
@@ -42,21 +56,19 @@ extension LangSmith.AgentsAgentRegistryEnvironment.Environment {
 
     public var description: String {
         switch self {
-        case .local: "local"
-        case .development: "development"
-        case .staging: "staging"
-        case .production: "production"
+        case .runs: "runs"
+        case .traces: "traces"
+        case .threads: "threads"
         case .other(let value): value
         }
     }
 }
 
-extension LangSmith.AgentsAgentRegistryEnvironment {
-    public enum Environment: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case local
-        case development
-        case staging
-        case production
+extension LangSmith.QueryAISearchClarificationOption {
+    public enum Scope: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case runs
+        case traces
+        case threads
         case other(String)
     }
 }

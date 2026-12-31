@@ -1,22 +1,22 @@
 public import Lang_Smith_Calls_1
 import Lang_Smith_Contracts_4
-public import Lang_Smith_Types
 
-extension LangSmith.Path.V1.Platform {
-    public struct Issue: Sendable {
+extension LangSmith.Path.V1.Platform.Vendor {
+    public struct McpServers: Sendable {
         package let contract: LangSmithContracts.API
-        package let id: String
+        package let vendorSlug: String
     }
 }
 
-extension LangSmith.Path.V1.Platform {
-    public func issue(_ id: String) -> LangSmith.Path.V1.Platform.Issue { .init(contract: contract, id: id) }
+extension LangSmith.Path.V1.Platform.Vendor {
+    public var mcpServers: LangSmith.Path.V1.Platform.Vendor.McpServers { .init(contract: contract, vendorSlug: vendorSlug) }
 }
 
-extension LangSmith.Path.V1.Platform.Issue {
-    public func get(includeLinearContext: Bool? = nil) async throws(LangSmith.Failure) -> LangSmith.IssuesIssue {
-        try await self.contract.v1.platform.issues.get(id: self.id, LangSmithContracts4.V1.Platform.Issues.Request.GetQuery(includeLinearContext: includeLinearContext))
+extension LangSmith.Path.V1.Platform.Vendor.McpServers {
+    public func list(limit: Int64? = nil, offset: Int64? = nil) async throws(LangSmith.Failure) -> LangSmith.McpVendorsListMcpGatewaysResponse {
+        try await self.contract.v1.platform.mcpVendors.mcpServers.list(
+            vendorSlug: self.vendorSlug,
+            LangSmithContracts4.V1.Platform.McpVendors.McpServers.Request.ListQuery(limit: limit, offset: offset)
+        )
     }
-
-    public func views() async throws(LangSmith.Failure) { try await self.contract.v1.platform.issues.views(id: self.id) }
 }

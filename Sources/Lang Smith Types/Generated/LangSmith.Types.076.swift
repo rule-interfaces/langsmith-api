@@ -5,11 +5,11 @@ public import Lang_Smith_Types_2
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SecretsListResponse: Hashable, Sendable, JSON.Coded {
-        public var items: [LangSmith.SecretsSecretItem]?
+    public struct TenantsListTenantsResponse: Hashable, Sendable, JSON.Coded {
+        public var items: [LangSmith.TenantsTenant]?
         public var nextCursor: String?
 
-        public init(items: [LangSmith.SecretsSecretItem]? = nil, nextCursor: String? = nil) {
+        public init(items: [LangSmith.TenantsTenant]? = nil, nextCursor: String? = nil) {
             self.items = items
             self.nextCursor = nextCursor
         }

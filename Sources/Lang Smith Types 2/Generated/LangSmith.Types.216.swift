@@ -4,38 +4,25 @@ public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RulesCodeEvaluator: Hashable, Sendable, JSON.Coded {
-        public var code: String
-        public var requireAttachments: Bool
-        public var advancedFeaturesEnabled: Bool?
-        public var codeEvaluatorInput: LangSmith.RulesCodeEvaluator.CodeEvaluatorInput?
-        public var language: LangSmith.RulesCodeEvaluator.Language?
+    public struct ThreadsThreadMessagePreview: Hashable, Sendable, JSON.Coded {
+        public var content: String?
+        public var type: LangSmith.ThreadsThreadMessagePreview.TypeValue?
 
-        public init(
-            code: String,
-            requireAttachments: Bool,
-            advancedFeaturesEnabled: Bool? = nil,
-            codeEvaluatorInput: LangSmith.RulesCodeEvaluator.CodeEvaluatorInput? = nil,
-            language: LangSmith.RulesCodeEvaluator.Language? = nil
-        ) {
-            self.code = code
-            self.requireAttachments = requireAttachments
-            self.advancedFeaturesEnabled = advancedFeaturesEnabled
-            self.codeEvaluatorInput = codeEvaluatorInput
-            self.language = language
+        public init(content: String? = nil, type: LangSmith.ThreadsThreadMessagePreview.TypeValue? = nil) {
+            self.content = content
+            self.type = type
         }
     }
 }
 
-extension LangSmith.RulesCodeEvaluator.CodeEvaluatorInput {
+extension LangSmith.ThreadsThreadMessagePreview.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "THREAD": .thread
-            case "ALL_MESSAGES": .allMessages
-            case "HUMAN_AI_PAIRS": .humanAiPairs
-            case "FIRST_HUMAN_LAST_AI": .firstHumanLastAi
-            case "TRAJECTORY": .trajectory
+            case "human": .human
+            case "ai": .ai
+            case "system": .system
+            case "tool": .tool
             default: .other(rawValue)
             }
     }
@@ -44,52 +31,21 @@ extension LangSmith.RulesCodeEvaluator.CodeEvaluatorInput {
 
     public var description: String {
         switch self {
-        case .thread: "THREAD"
-        case .allMessages: "ALL_MESSAGES"
-        case .humanAiPairs: "HUMAN_AI_PAIRS"
-        case .firstHumanLastAi: "FIRST_HUMAN_LAST_AI"
-        case .trajectory: "TRAJECTORY"
+        case .human: "human"
+        case .ai: "ai"
+        case .system: "system"
+        case .tool: "tool"
         case .other(let value): value
         }
     }
 }
 
-extension LangSmith.RulesCodeEvaluator.Language {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "PYTHON": .python
-            case "JAVASCRIPT": .javascript
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .python: "PYTHON"
-        case .javascript: "JAVASCRIPT"
-        case .other(let value): value
-        }
-    }
-}
-
-extension LangSmith.RulesCodeEvaluator {
-    public enum CodeEvaluatorInput: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case thread
-        case allMessages
-        case humanAiPairs
-        case firstHumanLastAi
-        case trajectory
-        case other(String)
-    }
-}
-
-extension LangSmith.RulesCodeEvaluator {
-    public enum Language: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case python
-        case javascript
+extension LangSmith.ThreadsThreadMessagePreview {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case human
+        case ai
+        case system
+        case tool
         case other(String)
     }
 }

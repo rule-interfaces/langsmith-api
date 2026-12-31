@@ -2,13 +2,13 @@ public import Coder
 public import IETF_RFC_9562
 public import Lang_Smith_Calls_1
 
-extension LangSmith.Path.V1 {
-    public struct ShareToken: Sendable {
+extension LangSmith.Path.V1.ShareToken {
+    public struct Runs: Sendable {
         package let contract: LangSmithContracts.API
         package let shareToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension LangSmith.Path.V1 {
-    public func shareToken(_ shareToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> LangSmith.Path.V1.ShareToken { .init(contract: contract, shareToken: shareToken) }
+extension LangSmith.Path.V1.ShareToken {
+    public var runs: LangSmith.Path.V1.ShareToken.Runs { .init(contract: contract, shareToken: shareToken) }
 }

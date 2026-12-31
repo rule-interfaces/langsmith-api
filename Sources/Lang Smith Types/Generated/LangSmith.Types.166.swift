@@ -1,40 +1,65 @@
-public import IETF_RFC_4648
+public import Coder
+public import IETF_RFC_9562
 public import JSON
-import JSON_IETF_RFC_4648
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import Lang_Smith_Types_1
 public import Lang_Smith_Types_2
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SandboxapiCommandHistoryOutputChunk: Hashable, Sendable, JSON.Coded {
-        public var data: IETF.RFC.`4648`.Base64.Bytes?
-        public var dataOffsetBytes: Int64?
-        public var events: [LangSmith.SandboxapiCommandHistoryOutputEvent]?
-        public var isEof: Bool?
-        public var isTruncated: Bool?
-        public var nextOffsetBytes: Int64?
-        public var requestedOffsetBytes: Int64?
-        public var totalSizeBytes: Int64?
+    public struct SandboxesProxyRule: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        public var aws: LangSmith.SandboxesProxyAWSConfig?
+        public var azure: LangSmith.SandboxesProxyAzureConfig?
+        public var description: String?
+        public var enabled: Bool?
+        public var envVars: [String: String]?
+        public var gcp: LangSmith.SandboxesProxyGCPConfig?
+        public var headers: [LangSmith.SandboxesProxyHeader]?
+        public var matchHeaders: [String]?
+        public var matchHosts: [String]?
+        public var matchPaths: [String]?
+        public var matchPort: Int64?
+        public var matchScheme: String?
+        public var relayId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
+        public var rewrite: LangSmith.SandboxapiProxyRewriteConfig?
+        public var type: String?
 
         public init(
-            data: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            dataOffsetBytes: Int64? = nil,
-            events: [LangSmith.SandboxapiCommandHistoryOutputEvent]? = nil,
-            isEof: Bool? = nil,
-            isTruncated: Bool? = nil,
-            nextOffsetBytes: Int64? = nil,
-            requestedOffsetBytes: Int64? = nil,
-            totalSizeBytes: Int64? = nil
+            name: String,
+            aws: LangSmith.SandboxesProxyAWSConfig? = nil,
+            azure: LangSmith.SandboxesProxyAzureConfig? = nil,
+            description: String? = nil,
+            enabled: Bool? = nil,
+            envVars: [String: String]? = nil,
+            gcp: LangSmith.SandboxesProxyGCPConfig? = nil,
+            headers: [LangSmith.SandboxesProxyHeader]? = nil,
+            matchHeaders: [String]? = nil,
+            matchHosts: [String]? = nil,
+            matchPaths: [String]? = nil,
+            matchPort: Int64? = nil,
+            matchScheme: String? = nil,
+            relayId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            rewrite: LangSmith.SandboxapiProxyRewriteConfig? = nil,
+            type: String? = nil
         ) {
-            self.data = data
-            self.dataOffsetBytes = dataOffsetBytes
-            self.events = events
-            self.isEof = isEof
-            self.isTruncated = isTruncated
-            self.nextOffsetBytes = nextOffsetBytes
-            self.requestedOffsetBytes = requestedOffsetBytes
-            self.totalSizeBytes = totalSizeBytes
+            self.name = name
+            self.aws = aws
+            self.azure = azure
+            self.description = description
+            self.enabled = enabled
+            self.envVars = envVars
+            self.gcp = gcp
+            self.headers = headers
+            self.matchHeaders = matchHeaders
+            self.matchHosts = matchHosts
+            self.matchPaths = matchPaths
+            self.matchPort = matchPort
+            self.matchScheme = matchScheme
+            self.relayId = relayId
+            self.rewrite = rewrite
+            self.type = type
         }
     }
 }

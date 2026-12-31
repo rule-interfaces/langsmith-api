@@ -3,33 +3,51 @@ public import JSON_Macros
 public import Lang_Smith_Types_1
 
 extension LangSmith {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct SqlqueryColumn: Hashable, Sendable, JSON.Coded {
-        public var dataType: LangSmith.SqlqueryColumn.DataType?
-        public var name: String?
+    @Coded(keys: .snake)
+    public struct SessionFeedbackStat: Hashable, Sendable, JSON.Coded {
+        public var n: Int64
+        public var errors: Int64
+        public var values: [String: Int64]
+        public var type: LangSmith.SessionFeedbackStat.TypeValue
+        public var containsThreadFeedback: Bool
+        public var avg: Double?
+        public var median: Double?
+        public var stdev: Double?
+        public var min: Double?
+        public var max: Double?
 
-        public init(dataType: LangSmith.SqlqueryColumn.DataType? = nil, name: String? = nil) {
-            self.dataType = dataType
-            self.name = name
+        public init(
+            n: Int64,
+            errors: Int64,
+            values: [String: Int64],
+            type: LangSmith.SessionFeedbackStat.TypeValue,
+            containsThreadFeedback: Bool,
+            avg: Double? = nil,
+            median: Double? = nil,
+            stdev: Double? = nil,
+            min: Double? = nil,
+            max: Double? = nil
+        ) {
+            self.n = n
+            self.errors = errors
+            self.values = values
+            self.type = type
+            self.containsThreadFeedback = containsThreadFeedback
+            self.avg = avg
+            self.median = median
+            self.stdev = stdev
+            self.min = min
+            self.max = max
         }
     }
 }
 
-extension LangSmith.SqlqueryColumn.DataType {
+extension LangSmith.SessionFeedbackStat.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "uuid": .uuid
-            case "string": .string
-            case "integer": .integer
-            case "float": .float
-            case "boolean": .boolean
-            case "timestamp": .timestamp
-            case "date": .date
-            case "binary": .binary
-            case "list": .list
-            case "object": .object
-            case "null": .null
+            case "PRIMARY": .primary
+            case "COMPOSITE": .composite
             default: .other(rawValue)
             }
     }
@@ -38,35 +56,17 @@ extension LangSmith.SqlqueryColumn.DataType {
 
     public var description: String {
         switch self {
-        case .uuid: "uuid"
-        case .string: "string"
-        case .integer: "integer"
-        case .float: "float"
-        case .boolean: "boolean"
-        case .timestamp: "timestamp"
-        case .date: "date"
-        case .binary: "binary"
-        case .list: "list"
-        case .object: "object"
-        case .null: "null"
+        case .primary: "PRIMARY"
+        case .composite: "COMPOSITE"
         case .other(let value): value
         }
     }
 }
 
-extension LangSmith.SqlqueryColumn {
-    public enum DataType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case uuid
-        case string
-        case integer
-        case float
-        case boolean
-        case timestamp
-        case date
-        case binary
-        case list
-        case object
-        case null
+extension LangSmith.SessionFeedbackStat {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case primary
+        case composite
         case other(String)
     }
 }

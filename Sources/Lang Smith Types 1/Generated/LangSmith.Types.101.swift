@@ -3,52 +3,49 @@ public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OauthAuthorizationServerMetadata: Hashable, Sendable, JSON.Coded {
+    public struct OauthOIDCProviderMetadata: Hashable, Sendable, JSON.Coded {
         public var authorizationEndpoint: String?
+        public var claimsSupported: [String]?
         public var codeChallengeMethodsSupported: [String]?
-        public var deviceAuthorizationEndpoint: String?
         public var grantTypesSupported: [String]?
+        public var idTokenSigningAlgValuesSupported: [String]?
         public var issuer: String?
         public var jwksUri: String?
-        public var protectedResourcesSupported: [String]?
-        public var registrationEndpoint: String?
-        public var resourceParameterSupported: Bool?
         public var responseTypesSupported: [String]?
-        public var revocationEndpoint: String?
         public var scopesSupported: [String]?
+        public var subjectTypesSupported: [String]?
         public var tokenEndpoint: String?
         public var tokenEndpointAuthMethodsSupported: [String]?
+        public var userinfoEndpoint: String?
 
         public init(
             authorizationEndpoint: String? = nil,
+            claimsSupported: [String]? = nil,
             codeChallengeMethodsSupported: [String]? = nil,
-            deviceAuthorizationEndpoint: String? = nil,
             grantTypesSupported: [String]? = nil,
+            idTokenSigningAlgValuesSupported: [String]? = nil,
             issuer: String? = nil,
             jwksUri: String? = nil,
-            protectedResourcesSupported: [String]? = nil,
-            registrationEndpoint: String? = nil,
-            resourceParameterSupported: Bool? = nil,
             responseTypesSupported: [String]? = nil,
-            revocationEndpoint: String? = nil,
             scopesSupported: [String]? = nil,
+            subjectTypesSupported: [String]? = nil,
             tokenEndpoint: String? = nil,
-            tokenEndpointAuthMethodsSupported: [String]? = nil
+            tokenEndpointAuthMethodsSupported: [String]? = nil,
+            userinfoEndpoint: String? = nil
         ) {
             self.authorizationEndpoint = authorizationEndpoint
+            self.claimsSupported = claimsSupported
             self.codeChallengeMethodsSupported = codeChallengeMethodsSupported
-            self.deviceAuthorizationEndpoint = deviceAuthorizationEndpoint
             self.grantTypesSupported = grantTypesSupported
+            self.idTokenSigningAlgValuesSupported = idTokenSigningAlgValuesSupported
             self.issuer = issuer
             self.jwksUri = jwksUri
-            self.protectedResourcesSupported = protectedResourcesSupported
-            self.registrationEndpoint = registrationEndpoint
-            self.resourceParameterSupported = resourceParameterSupported
             self.responseTypesSupported = responseTypesSupported
-            self.revocationEndpoint = revocationEndpoint
             self.scopesSupported = scopesSupported
+            self.subjectTypesSupported = subjectTypesSupported
             self.tokenEndpoint = tokenEndpoint
             self.tokenEndpointAuthMethodsSupported = tokenEndpointAuthMethodsSupported
+            self.userinfoEndpoint = userinfoEndpoint
         }
     }
 }

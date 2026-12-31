@@ -3,14 +3,16 @@ public import JSON_Macros
 public import Lang_Smith_Types_1
 
 extension LangSmith {
-    @Coded(keys: .snake)
-    public struct ListFilterViewsResponse: Hashable, Sendable, JSON.Coded {
-        public var items: [LangSmith.FilterView]
-        public var nextCursor: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct SandboxesExecResponse: Hashable, Sendable, JSON.Coded {
+        public var exitCode: Int64?
+        public var stderr: String?
+        public var stdout: String?
 
-        public init(items: [LangSmith.FilterView], nextCursor: String? = nil) {
-            self.items = items
-            self.nextCursor = nextCursor
+        public init(exitCode: Int64? = nil, stderr: String? = nil, stdout: String? = nil) {
+            self.exitCode = exitCode
+            self.stderr = stderr
+            self.stdout = stdout
         }
     }
 }

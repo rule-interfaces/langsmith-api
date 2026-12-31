@@ -1,16 +1,15 @@
 public import JSON
 public import JSON_Macros
 public import Lang_Smith_Types_1
+public import Lang_Smith_Types_2
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DatasetsV2DatasetsExperimentRunsResponseBody: Hashable, Sendable, JSON.Coded {
-        public var items: [LangSmith.DatasetsV2ExampleWithRuns]?
-        public var nextCursor: String?
+    public struct DatasetsExampleFilter: Hashable, Sendable, JSON.Coded {
+        public var outputs: [LangSmith.DatasetsExampleOutputCondition]
 
-        public init(items: [LangSmith.DatasetsV2ExampleWithRuns]? = nil, nextCursor: String? = nil) {
-            self.items = items
-            self.nextCursor = nextCursor
+        public init(outputs: [LangSmith.DatasetsExampleOutputCondition]) {
+            self.outputs = outputs
         }
     }
 }

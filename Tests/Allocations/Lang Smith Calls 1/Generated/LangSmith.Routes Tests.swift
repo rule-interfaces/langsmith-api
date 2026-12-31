@@ -109,6 +109,7 @@
             Self.record("LangSmithContracts.API.V2.Sandboxes.Volumes.Clone.route", expected: 3) { Benchmark.consume(LangSmithContracts.API.V2.Sandboxes.Volumes.Clone.route) }
             Self.record("LangSmithContracts.API.V2.Sandboxes.Commands.Query.Run.route", expected: 3) { Benchmark.consume(LangSmithContracts.API.V2.Sandboxes.Commands.Query.Run.route) }
             Self.record("LangSmithContracts.API.V2.Sandboxes.Commands.Output.Get.route", expected: 4) { Benchmark.consume(LangSmithContracts.API.V2.Sandboxes.Commands.Output.Get.route) }
+            Self.record("LangSmithContracts.API.V2.Sandboxes.Commands.Create.route", expected: 3) { Benchmark.consume(LangSmithContracts.API.V2.Sandboxes.Commands.Create.route) }
             Self.record("LangSmithContracts.API.V2.Sandboxes.Commands.Get.route", expected: 4) { Benchmark.consume(LangSmithContracts.API.V2.Sandboxes.Commands.Get.route) }
             Self.record("LangSmithContracts.API.V2.Sandboxes.Download.Get.route", expected: 4) { Benchmark.consume(LangSmithContracts.API.V2.Sandboxes.Download.Get.route) }
             Self.record("LangSmithContracts.API.V2.Sandboxes.Download.Head.route", expected: 3) { Benchmark.consume(LangSmithContracts.API.V2.Sandboxes.Download.Head.route) }
@@ -129,11 +130,11 @@
             Self.record("LangSmithContracts.API.V2.Sessions.Create.route", expected: 2) { Benchmark.consume(LangSmithContracts.API.V2.Sessions.Create.route) }
             Self.record("LangSmithContracts.API.V2.Sessions.DeleteQuery.route", expected: 4) { Benchmark.consume(LangSmithContracts.API.V2.Sessions.DeleteQuery.route) }
             Self.record("LangSmithContracts.API.V2.Sessions.Get.route", expected: 2) { Benchmark.consume(LangSmithContracts.API.V2.Sessions.Get.route) }
-            Self.record("LangSmithContracts.API.V2.Sessions.Update.route", expected: 2) { Benchmark.consume(LangSmithContracts.API.V2.Sessions.Update.route) }
         }
 
         @Test
         func `Routes 3`() {
+            Self.record("LangSmithContracts.API.V2.Sessions.Update.route", expected: 2) { Benchmark.consume(LangSmithContracts.API.V2.Sessions.Update.route) }
             Self.record("LangSmithContracts.API.V2.Sessions.DeleteSessionId.route", expected: 2) { Benchmark.consume(LangSmithContracts.API.V2.Sessions.DeleteSessionId.route) }
             Self.record("LangSmithContracts.API.V2.Threads.Query.Run.route", expected: 2) { Benchmark.consume(LangSmithContracts.API.V2.Threads.Query.Run.route) }
             Self.record("LangSmithContracts.API.V2.Threads.Query.Stream.route", expected: 2) { Benchmark.consume(LangSmithContracts.API.V2.Threads.Query.Stream.route) }

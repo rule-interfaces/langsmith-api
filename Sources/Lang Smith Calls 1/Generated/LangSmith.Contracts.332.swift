@@ -1,7 +1,6 @@
 public import HTTP
 public import HTTP_Router_Reply
 public import Lang_Smith_Contracts_4
-public import Lang_Smith_Types
 public import Lang_Smith_Types_2
 
 extension LangSmith.Path.V1.Platform.Hub.Repo.Directories {
@@ -18,7 +17,7 @@ extension LangSmith.Path.V1.Platform.Hub.Repo.Directories {
 
 extension LangSmith.Path.V1.Platform.Hub.Repo.Directories.Commits {
     public func create(
-        files: [String: LangSmith.DirectoryDirectoryEntryInput]? = nil,
+        files: [String: LangSmith.DirectoryDirectoryEntryInput?]? = nil,
         parentCommit: String? = nil,
         skipWebhooks: Bool? = nil
     ) async throws(LangSmith.Failure) -> LangSmith.DirectoryCommitResponse {
@@ -30,7 +29,7 @@ extension LangSmith.Path.V1.Platform.Hub.Repo.Directories.Commits {
     }
 
     public func createReply(
-        files: [String: LangSmith.DirectoryDirectoryEntryInput]? = nil,
+        files: [String: LangSmith.DirectoryDirectoryEntryInput?]? = nil,
         parentCommit: String? = nil,
         skipWebhooks: Bool? = nil
     ) async throws(LangSmith.Failure) -> HTTP.Reply.Message<LangSmithContracts4.V1.Platform.Hub.Repos.Directories.Commits.Reply.CreateHeaders, LangSmith.DirectoryCommitResponse> {

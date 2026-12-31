@@ -1,5 +1,4 @@
 public import Lang_Smith_Contracts_3
-public import Lang_Smith_Types
 public import Lang_Smith_Types_2
 
 extension LangSmith.Path.V1.Repos.Item {

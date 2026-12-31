@@ -3,29 +3,27 @@ public import Lang_Smith_Types_1
 public import Lang_Smith_Types_2
 
 extension LangSmith {
-    public enum SandboxesProxyGCPConfig: Hashable, Sendable, JSON.Coded {
-        indirect case sandboxesProxyGcpWorkloadIdentityConfig(LangSmith.SandboxesProxyGCPWorkloadIdentityConfig)
-        indirect case sandboxesProxyGcpServiceAccountConfig(LangSmith.SandboxesProxyGCPServiceAccountConfig)
+    public enum SandboxesProxyAWSConfig: Hashable, Sendable, JSON.Coded {
+        indirect case sandboxesProxyAwsRoleConfig(LangSmith.SandboxesProxyAWSRoleConfig)
+        indirect case sandboxesProxyAwsStaticConfig(LangSmith.SandboxesProxyAWSStaticConfig)
         case other(JSON)
     }
 }
 
-extension LangSmith.SandboxesProxyGCPConfig {
+extension LangSmith.SandboxesProxyAWSConfig {
     public static var coder: LangSmith.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && LangSmith.has(json, ["workload_identity_provider"]) {
-                    return .sandboxesProxyGcpWorkloadIdentityConfig(try LangSmith.SandboxesProxyGCPWorkloadIdentityConfig.coder.parse(json: json))
+                if json.isObject && LangSmith.has(json, ["access_key_id", "secret_access_key"]) {
+                    return .sandboxesProxyAwsStaticConfig(try LangSmith.SandboxesProxyAWSStaticConfig.coder.parse(json: json))
                 }
-                if json.isObject && LangSmith.has(json, ["service_account_json"]) {
-                    return .sandboxesProxyGcpServiceAccountConfig(try LangSmith.SandboxesProxyGCPServiceAccountConfig.coder.parse(json: json))
-                }
+                if json.isObject && LangSmith.has(json, ["role_arn"]) { return .sandboxesProxyAwsRoleConfig(try LangSmith.SandboxesProxyAWSRoleConfig.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .sandboxesProxyGcpWorkloadIdentityConfig(let value): try LangSmith.SandboxesProxyGCPWorkloadIdentityConfig.coder.json(value)
-                case .sandboxesProxyGcpServiceAccountConfig(let value): try LangSmith.SandboxesProxyGCPServiceAccountConfig.coder.json(value)
+                case .sandboxesProxyAwsRoleConfig(let value): try LangSmith.SandboxesProxyAWSRoleConfig.coder.json(value)
+                case .sandboxesProxyAwsStaticConfig(let value): try LangSmith.SandboxesProxyAWSStaticConfig.coder.json(value)
                 case .other(let value): value
                 }
             }

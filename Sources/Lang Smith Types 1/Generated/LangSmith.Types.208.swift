@@ -3,44 +3,37 @@ public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AgentsSandboxConfig: Hashable, Sendable, JSON.Coded {
-        public var deleteAfterStopSeconds: Int64?
-        public var idleTtlSeconds: Int64?
-        public var policyIds: [String]?
-        public var sandboxId: String?
-        public var sandboxSlug: String?
-        public var scope: LangSmith.AgentsSandboxConfig.Scope?
-        public var snapshotId: String?
-        public var status: String?
+    public struct AgentsAgentRegistryEnvironment: Hashable, Sendable, JSON.Coded {
+        public var agentId: String?
+        public var environment: LangSmith.AgentsAgentRegistryEnvironment.Environment?
+        public var id: String?
+        public var tracerSessionId: String?
+        public var tracerSessionName: String?
 
         public init(
-            deleteAfterStopSeconds: Int64? = nil,
-            idleTtlSeconds: Int64? = nil,
-            policyIds: [String]? = nil,
-            sandboxId: String? = nil,
-            sandboxSlug: String? = nil,
-            scope: LangSmith.AgentsSandboxConfig.Scope? = nil,
-            snapshotId: String? = nil,
-            status: String? = nil
+            agentId: String? = nil,
+            environment: LangSmith.AgentsAgentRegistryEnvironment.Environment? = nil,
+            id: String? = nil,
+            tracerSessionId: String? = nil,
+            tracerSessionName: String? = nil
         ) {
-            self.deleteAfterStopSeconds = deleteAfterStopSeconds
-            self.idleTtlSeconds = idleTtlSeconds
-            self.policyIds = policyIds
-            self.sandboxId = sandboxId
-            self.sandboxSlug = sandboxSlug
-            self.scope = scope
-            self.snapshotId = snapshotId
-            self.status = status
+            self.agentId = agentId
+            self.environment = environment
+            self.id = id
+            self.tracerSessionId = tracerSessionId
+            self.tracerSessionName = tracerSessionName
         }
     }
 }
 
-extension LangSmith.AgentsSandboxConfig.Scope {
+extension LangSmith.AgentsAgentRegistryEnvironment.Environment {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "thread": .thread
-            case "agent": .agent
+            case "local": .local
+            case "development": .development
+            case "staging": .staging
+            case "production": .production
             default: .other(rawValue)
             }
     }
@@ -49,17 +42,21 @@ extension LangSmith.AgentsSandboxConfig.Scope {
 
     public var description: String {
         switch self {
-        case .thread: "thread"
-        case .agent: "agent"
+        case .local: "local"
+        case .development: "development"
+        case .staging: "staging"
+        case .production: "production"
         case .other(let value): value
         }
     }
 }
 
-extension LangSmith.AgentsSandboxConfig {
-    public enum Scope: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case thread
-        case agent
+extension LangSmith.AgentsAgentRegistryEnvironment {
+    public enum Environment: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case local
+        case development
+        case staging
+        case production
         case other(String)
     }
 }

@@ -4,7 +4,7 @@ public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct QueryQueryRunsResponseBody: Hashable, Sendable, JSON.Coded {
+    public struct QueryQueryTraceResponseBody: Hashable, Sendable, JSON.Coded {
         public var items: [LangSmith.QueryRunResponse]?
         public var nextCursor: String?
 

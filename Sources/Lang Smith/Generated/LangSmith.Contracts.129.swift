@@ -1,25 +1,20 @@
 public import Coder
 public import IETF_RFC_9562
 public import Lang_Smith_Calls_1
-import Lang_Smith_Contracts_2
-public import Lang_Smith_Types
-public import Lang_Smith_Types_2
+import Lang_Smith_Contracts_3
 
-extension LangSmith.Path.V1.Queue {
-    public struct Index: Sendable {
+extension LangSmith.Path.V1.BulkExport {
+    public struct Run: Sendable {
         package let contract: LangSmithContracts.API
-        package let queueId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        package let index: Int64
+        package let bulkExportId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        package let runId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension LangSmith.Path.V1.Queue {
-    public func index(_ index: Int64) -> LangSmith.Path.V1.Queue.Index { .init(contract: contract, queueId: queueId, index: index) }
+extension LangSmith.Path.V1.BulkExport {
+    public func run(_ runId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> LangSmith.Path.V1.BulkExport.Run { .init(contract: contract, bulkExportId: bulkExportId, runId: runId) }
 }
 
-extension LangSmith.Path.V1.Queue.Index {
-    @available(*, deprecated, message: "The description marks this call as deprecated.")
-    public func get(includeExtra: Bool? = nil) async throws(LangSmith.Failure) -> LangSmith.RunWithAnnotationQueueInfo {
-        try await self.contract.v1.annotationQueues.run.get(queueId: self.queueId, index: self.index, LangSmithContracts2.V1.AnnotationQueues.Run.Request.GetQuery(includeExtra: includeExtra))
-    }
+extension LangSmith.Path.V1.BulkExport.Run {
+    public func get() async throws(LangSmith.Failure) -> LangSmith.BulkExportRun { try await self.contract.v1.bulkExports.runs.get(bulkExportId: self.bulkExportId, runId: self.runId) }
 }

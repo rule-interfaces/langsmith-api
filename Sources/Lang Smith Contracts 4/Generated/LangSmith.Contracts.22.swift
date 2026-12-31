@@ -63,11 +63,11 @@ extension LangSmithContracts4.V1.Platform.Hub.Repos.Directories.Commits {
 extension LangSmithContracts4.V1.Platform.Hub.Repos.Directories.Commits.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
-        public var files: [String: LangSmith.DirectoryDirectoryEntryInput]?
+        public var files: [String: LangSmith.DirectoryDirectoryEntryInput?]?
         public var parentCommit: String?
         public var skipWebhooks: Bool?
 
-        public init(files: [String: LangSmith.DirectoryDirectoryEntryInput]? = nil, parentCommit: String? = nil, skipWebhooks: Bool? = nil) {
+        public init(files: [String: LangSmith.DirectoryDirectoryEntryInput?]? = nil, parentCommit: String? = nil, skipWebhooks: Bool? = nil) {
             self.files = files
             self.parentCommit = parentCommit
             self.skipWebhooks = skipWebhooks
@@ -80,7 +80,7 @@ extension LangSmithContracts4.V1.Platform.Hub.Repos.Directories.Commits {
 }
 
 extension LangSmithContracts4.V1.Platform.Hub.Repos.Directories.Commits.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var location: String?
 
         public init(location: String? = nil) {

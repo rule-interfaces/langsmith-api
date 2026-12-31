@@ -3,15 +3,11 @@ public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EvaluatorsSpendLimit: Hashable, Sendable, JSON.Coded {
-        public var limitUsd: Double?
-        public var utilizationPct: Double?
-        public var window: String?
+    public struct McpVendorsMcpGatewayToolFilter: Hashable, Sendable, JSON.Coded {
+        public var allowedTools: [String]?
 
-        public init(limitUsd: Double? = nil, utilizationPct: Double? = nil, window: String? = nil) {
-            self.limitUsd = limitUsd
-            self.utilizationPct = utilizationPct
-            self.window = window
+        public init(allowedTools: [String]? = nil) {
+            self.allowedTools = allowedTools
         }
     }
 }

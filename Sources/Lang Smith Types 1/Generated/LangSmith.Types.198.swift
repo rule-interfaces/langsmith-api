@@ -3,11 +3,11 @@ public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CustomChartFeedbackScoreMetricScalarParams: Hashable, Sendable, JSON.Coded {
-        public var feedbackKey: String
+    public struct CustomChartMetricPercentileParams: Hashable, Sendable, JSON.Coded {
+        public var p: Double
 
-        public init(feedbackKey: String) {
-            self.feedbackKey = feedbackKey
+        public init(p: Double) {
+            self.p = p
         }
     }
 }

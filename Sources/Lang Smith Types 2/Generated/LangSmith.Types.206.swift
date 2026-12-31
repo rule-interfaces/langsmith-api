@@ -1,16 +1,19 @@
+public import Coder
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SandboxCreateRateLimit: Hashable, Sendable, JSON.Coded {
-        public var perSecond: Int64?
-        public var burst: Int64?
+    public struct OCSFMetadata: Hashable, Sendable, JSON.Coded {
+        public var uid: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var product: LangSmith.OCSFProduct
 
-        public init(perSecond: Int64? = nil, burst: Int64? = nil) {
-            self.perSecond = perSecond
-            self.burst = burst
+        public init(uid: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, product: LangSmith.OCSFProduct) {
+            self.uid = uid
+            self.product = product
         }
     }
 }

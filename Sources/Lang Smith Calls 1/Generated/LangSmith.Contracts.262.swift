@@ -1,5 +1,4 @@
 public import Lang_Smith_Contracts_3
-public import Lang_Smith_Types
 
 extension LangSmith.Path.V1.Charts {
     public struct Create: Sendable {

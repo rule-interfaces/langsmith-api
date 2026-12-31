@@ -4,13 +4,28 @@ public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SandboxapiMountCacheSpec: Hashable, Sendable, JSON.Coded {
-        public var maxSizeBytes: Int64?
-        public var writebackSeconds: Int64?
+    public struct RulesSpendLimit: Hashable, Sendable, JSON.Coded {
+        public var limitUsd: String
+        public let window: LangSmith.RulesSpendLimit.Window
 
-        public init(maxSizeBytes: Int64? = nil, writebackSeconds: Int64? = nil) {
-            self.maxSizeBytes = maxSizeBytes
-            self.writebackSeconds = writebackSeconds
+        public init(limitUsd: String) {
+            self.limitUsd = limitUsd
+            self.window = .weekly
         }
+
+        private init(limitUsd: String, window: LangSmith.RulesSpendLimit.Window) {
+            self.limitUsd = limitUsd
+            self.window = window
+        }
+    }
+}
+
+extension LangSmith.RulesSpendLimit.Window {
+    public var description: String { rawValue }
+}
+
+extension LangSmith.RulesSpendLimit {
+    public enum Window: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case weekly = "WEEKLY"
     }
 }

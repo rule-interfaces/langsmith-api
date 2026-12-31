@@ -4,15 +4,22 @@ public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AgentplatformAgentListResponse: Hashable, Sendable, JSON.Coded {
-        public var items: [LangSmith.AgentplatformAgent]
-        public var nextCursor: String?
-        public var totalCount: Int64?
+    public struct CreateRepoResponse: Hashable, Sendable, JSON.Coded {
+        public var repo: LangSmith.RepoWithLookups
 
-        public init(items: [LangSmith.AgentplatformAgent], nextCursor: String? = nil, totalCount: Int64? = nil) {
-            self.items = items
-            self.nextCursor = nextCursor
-            self.totalCount = totalCount
+        public init(repo: LangSmith.RepoWithLookups) {
+            self.repo = repo
+        }
+    }
+}
+
+extension LangSmith {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct GetRepoResponse: Hashable, Sendable, JSON.Coded {
+        public var repo: LangSmith.RepoWithLookups
+
+        public init(repo: LangSmith.RepoWithLookups) {
+            self.repo = repo
         }
     }
 }

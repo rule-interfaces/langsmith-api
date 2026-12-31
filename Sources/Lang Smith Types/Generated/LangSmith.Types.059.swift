@@ -1,21 +1,32 @@
-public import Coder
-public import IETF_RFC_9562
 public import JSON
-import JSON_IETF_RFC_9562
-public import JSON_Macros
 public import Lang_Smith_Types_1
 
 extension LangSmith {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct DirectoryGetDirectoryResponse: Hashable, Sendable, JSON.Coded {
-        public var commitHash: String
-        public var commitId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var files: [String: LangSmith.DirectoryDirectoryEntryOutput]
+    public enum DirectoryDirectoryEntryInput: Hashable, Sendable, JSON.Coded {
+        indirect case directoryFileEntry(LangSmith.DirectoryFileEntry)
+        indirect case directoryAgentEntryInput(LangSmith.DirectoryAgentEntryInput)
+        indirect case directorySkillEntryInput(LangSmith.DirectorySkillEntryInput)
+        case other(JSON)
+    }
+}
 
-        public init(commitHash: String, commitId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, files: [String: LangSmith.DirectoryDirectoryEntryOutput]) {
-            self.commitHash = commitHash
-            self.commitId = commitId
-            self.files = files
-        }
+extension LangSmith.DirectoryDirectoryEntryInput {
+    public static var coder: LangSmith.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("file") { return .directoryFileEntry(try LangSmith.DirectoryFileEntry.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("agent") { return .directoryAgentEntryInput(try LangSmith.DirectoryAgentEntryInput.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("skill") { return .directorySkillEntryInput(try LangSmith.DirectorySkillEntryInput.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .directoryFileEntry(let value): try LangSmith.DirectoryFileEntry.coder.json(value)
+                case .directoryAgentEntryInput(let value): try LangSmith.DirectoryAgentEntryInput.coder.json(value)
+                case .directorySkillEntryInput(let value): try LangSmith.DirectorySkillEntryInput.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

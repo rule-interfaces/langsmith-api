@@ -3,7 +3,6 @@ public import HTTP
 public import HTTP_Router_Reply
 public import IETF_RFC_9562
 public import Lang_Smith_Contracts_4
-public import Lang_Smith_Types
 
 extension LangSmith.Path.V1.Platform {
     public struct Issues: Sendable {

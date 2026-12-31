@@ -1,59 +1,31 @@
+public import Coder
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DataPlanesCreateDataPlaneRequestAzure: Hashable, Sendable, JSON.Coded {
-        public var azureEntraTenantId: String
-        public var name: String
-        public var region: String
-        public var resourceGroupId: String
-        public var vpcCidr: String
-        public var additionalTags: [LangSmith.AzureResourceTag]?
-        public var byoiam: LangSmith.DataPlanesDataPlaneBYOIAMSettings?
-        public var customHostname: String?
-        public var privateLink: Bool?
-        public var publicLoadBalancer: Bool?
-        public var sandboxesEnabled: Bool?
-        public var tier: LangSmith.DataPlanesCreateDataPlaneRequestAzure.Tier?
+    public struct TracerSessionsDeleteSessionStatus: Hashable, Sendable, JSON.Coded {
+        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var status: LangSmith.TracerSessionsDeleteSessionStatus.Status
+        public var description: String?
 
-        public init(
-            azureEntraTenantId: String,
-            name: String,
-            region: String,
-            resourceGroupId: String,
-            vpcCidr: String,
-            additionalTags: [LangSmith.AzureResourceTag]? = nil,
-            byoiam: LangSmith.DataPlanesDataPlaneBYOIAMSettings? = nil,
-            customHostname: String? = nil,
-            privateLink: Bool? = nil,
-            publicLoadBalancer: Bool? = nil,
-            sandboxesEnabled: Bool? = nil,
-            tier: LangSmith.DataPlanesCreateDataPlaneRequestAzure.Tier? = nil
-        ) {
-            self.azureEntraTenantId = azureEntraTenantId
-            self.name = name
-            self.region = region
-            self.resourceGroupId = resourceGroupId
-            self.vpcCidr = vpcCidr
-            self.additionalTags = additionalTags
-            self.byoiam = byoiam
-            self.customHostname = customHostname
-            self.privateLink = privateLink
-            self.publicLoadBalancer = publicLoadBalancer
-            self.sandboxesEnabled = sandboxesEnabled
-            self.tier = tier
+        public init(id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, status: LangSmith.TracerSessionsDeleteSessionStatus.Status, description: String? = nil) {
+            self.id = id
+            self.status = status
+            self.description = description
         }
     }
 }
 
-extension LangSmith.DataPlanesCreateDataPlaneRequestAzure.Tier {
+extension LangSmith.TracerSessionsDeleteSessionStatus.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "PROD": .prod
-            case "DEV": .dev
+            case "DELETED": .deleted
+            case "FAILED": .failed
             default: .other(rawValue)
             }
     }
@@ -62,17 +34,17 @@ extension LangSmith.DataPlanesCreateDataPlaneRequestAzure.Tier {
 
     public var description: String {
         switch self {
-        case .prod: "PROD"
-        case .dev: "DEV"
+        case .deleted: "DELETED"
+        case .failed: "FAILED"
         case .other(let value): value
         }
     }
 }
 
-extension LangSmith.DataPlanesCreateDataPlaneRequestAzure {
-    public enum Tier: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case prod
-        case dev
+extension LangSmith.TracerSessionsDeleteSessionStatus {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case deleted
+        case failed
         case other(String)
     }
 }

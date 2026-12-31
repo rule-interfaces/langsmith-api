@@ -3,34 +3,19 @@ public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AgentLinearIntegration: Hashable, Sendable, JSON.Coded {
-        public var enabled: Bool?
-        public var projectId: String?
-        public var projectName: String?
-        public var teamId: String?
-        public var teamKey: String?
-        public var teamName: String?
-        public var workspaceId: String?
-        public var workspaceName: String?
+    public struct AgentLinearSyncHealth: Hashable, Sendable, JSON.Coded {
+        public var authRequired: Int64?
+        public var failed: Int64?
+        public var paused: Int64?
+        public var pending: Int64?
+        public var synced: Int64?
 
-        public init(
-            enabled: Bool? = nil,
-            projectId: String? = nil,
-            projectName: String? = nil,
-            teamId: String? = nil,
-            teamKey: String? = nil,
-            teamName: String? = nil,
-            workspaceId: String? = nil,
-            workspaceName: String? = nil
-        ) {
-            self.enabled = enabled
-            self.projectId = projectId
-            self.projectName = projectName
-            self.teamId = teamId
-            self.teamKey = teamKey
-            self.teamName = teamName
-            self.workspaceId = workspaceId
-            self.workspaceName = workspaceName
+        public init(authRequired: Int64? = nil, failed: Int64? = nil, paused: Int64? = nil, pending: Int64? = nil, synced: Int64? = nil) {
+            self.authRequired = authRequired
+            self.failed = failed
+            self.paused = paused
+            self.pending = pending
+            self.synced = synced
         }
     }
 }

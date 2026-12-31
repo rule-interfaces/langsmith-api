@@ -3,11 +3,13 @@ public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DataPlanesDataPlaneBYOIAMSettings: Hashable, Sendable, JSON.Coded {
-        public var isEnabled: Bool?
+    public struct OCSFProduct: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        public var vendorName: String
 
-        public init(isEnabled: Bool? = nil) {
-            self.isEnabled = isEnabled
+        public init(name: String, vendorName: String) {
+            self.name = name
+            self.vendorName = vendorName
         }
     }
 }

@@ -1,20 +1,17 @@
-public import Coder
-public import IETF_RFC_9562
 public import JSON
-import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AgentplatformAgentRuntimeBinding: Hashable, Sendable, JSON.Coded {
-        public var agentEnvironmentId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var sourceId: String
+    public struct EvaluatorsSpendLimit: Hashable, Sendable, JSON.Coded {
+        public var limitUsd: Double?
+        public var utilizationPct: Double?
+        public var window: String?
 
-        public init(agentEnvironmentId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, sourceId: String) {
-            self.agentEnvironmentId = agentEnvironmentId
-            self.id = id
-            self.sourceId = sourceId
+        public init(limitUsd: Double? = nil, utilizationPct: Double? = nil, window: String? = nil) {
+            self.limitUsd = limitUsd
+            self.utilizationPct = utilizationPct
+            self.window = window
         }
     }
 }

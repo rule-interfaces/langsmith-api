@@ -1,23 +1,34 @@
-public import Coder
-public import IETF_RFC_3339
-public import IETF_RFC_9562
+public import HTTP
+public import HTTP_Router
+public import HTTP_Router_Multipart
 public import Lang_Smith_Calls_1
-public import Lang_Smith_Types
+public import Lang_Smith_Types_2
 
-extension LangSmith.Path.V2.ShareToken {
-    public struct RunStep: Sendable {
+extension LangSmith.Path.V2 {
+    public struct Sandbox: Sendable {
         package let contract: LangSmithContracts.API
-        package let shareToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        package let runId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        package let sandboxId: String
     }
 }
 
-extension LangSmith.Path.V2.ShareToken {
-    public func run(_ runId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> LangSmith.Path.V2.ShareToken.RunStep { .init(contract: contract, shareToken: shareToken, runId: runId) }
+extension LangSmith.Path.V2 {
+    public func sandbox(_ sandboxId: String) -> LangSmith.Path.V2.Sandbox { .init(contract: contract, sandboxId: sandboxId) }
 }
 
-extension LangSmith.Path.V2.ShareToken.RunStep {
-    public func get(startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, selects: [String]) async throws(LangSmith.Failure) -> LangSmith.QueryRunResponse {
-        try await self.contract.v2.`public`.run.get(shareToken: self.shareToken, runId: self.runId, LangSmithContracts.API.V2.Public.Run.Request.GetQuery(startTime: startTime, selects: selects))
+extension LangSmith.Path.V2.Sandbox {
+    public func glob(limit: Int64? = nil, path: String? = nil, pattern: String? = nil) async throws(LangSmith.Failure) -> LangSmith.SandboxesGlobResponse {
+        try await self.contract.v2.sandboxes.glob(sandboxId: self.sandboxId, LangSmithContracts.API.V2.Sandboxes.Request.Glob(limit: limit, path: path, pattern: pattern))
+    }
+
+    public func grep(glob: String? = nil, limit: Int64? = nil, path: String? = nil, pattern: String? = nil) async throws(LangSmith.Failure) -> LangSmith.SandboxesGrepResponse {
+        try await self.contract.v2.sandboxes.grep(sandboxId: self.sandboxId, LangSmithContracts.API.V2.Sandboxes.Request.Grep(glob: glob, limit: limit, path: path, pattern: pattern))
+    }
+
+    public func upload(path: String, file: HTTP.Body.Multipart.File) async throws(LangSmith.Failure) -> LangSmith.SandboxesUploadResponse {
+        try await self.contract.v2.sandboxes.upload(
+            sandboxId: self.sandboxId,
+            LangSmithContracts.API.V2.Sandboxes.Request.UploadQuery(path: path),
+            LangSmithContracts.API.V2.Sandboxes.Request.Upload(file: file)
+        )
     }
 }

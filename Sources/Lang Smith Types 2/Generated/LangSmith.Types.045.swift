@@ -1,198 +1,100 @@
 public import Coder
 public import IETF_RFC_3339
-public import IETF_RFC_9562
 public import JSON
 import JSON_IETF_RFC_3339
-import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RunPublicDataset: Hashable, Sendable, JSON.Coded {
-        public var name: String
-        public var runType: LangSmith.RunPublicDataset.RunType
-        public var traceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var dottedOrder: String
-        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var status: String
-        public var sessionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var inputs: JSON?
-        public var inputsPreview: String?
-        public var startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var endTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var extra: JSON?
-        public var error: String?
-        public var executionOrder: Int64?
-        public var serialized: JSON?
-        public var outputs: JSON?
-        public var outputsPreview: String?
-        public var parentRunId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var manifestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var manifestS3Id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var events: [JSON]?
-        public var tags: [String]?
-        public var inputsS3Urls: JSON?
-        public var outputsS3Urls: JSON?
-        public var s3Urls: JSON?
-        public var traceMinStartTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var traceMaxStartTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var childRunIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]?
-        public var directChildRunIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]?
-        public var parentRunIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]?
-        public var feedbackStats: [String: JSON]?
-        public var referenceExampleId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
+    public struct RunStats: Hashable, Sendable, JSON.Coded {
+        public var runCount: Int64?
+        public var latencyP50: Double?
+        public var latencyP99: Double?
+        public var firstTokenP50: Double?
+        public var firstTokenP99: Double?
         public var totalTokens: Int64?
         public var promptTokens: Int64?
         public var completionTokens: Int64?
-        public var promptTokenDetails: [String: Int64]?
-        public var completionTokenDetails: [String: Int64]?
-        public var totalCost: String?
-        public var promptCost: String?
-        public var completionCost: String?
-        public var promptCostDetails: [String: String]?
-        public var completionCostDetails: [String: String]?
-        public var priceModelId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var firstTokenTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var messages: [JSON]?
+        public var medianTokens: Int64?
+        public var completionTokensP50: Int64?
+        public var promptTokensP50: Int64?
+        public var tokensP99: Int64?
+        public var completionTokensP99: Int64?
+        public var promptTokensP99: Int64?
+        public var lastRunStartTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var feedbackStats: JSON?
+        public var runFacets: [JSON]?
+        public var errorRate: Double?
+        public var streamingRate: Double?
+        public var totalCost: Double?
+        public var promptCost: Double?
+        public var completionCost: Double?
+        public var costP50: Double?
+        public var costP99: Double?
+        public var promptTokenDetails: JSON?
+        public var completionTokenDetails: JSON?
+        public var promptCostDetails: JSON?
+        public var completionCostDetails: JSON?
 
-        @inline(never)
         public init(
-            name: String,
-            runType: LangSmith.RunPublicDataset.RunType,
-            traceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            dottedOrder: String,
-            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            status: String,
-            sessionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            inputs: JSON? = nil,
-            inputsPreview: String? = nil,
-            startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            endTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            extra: JSON? = nil,
-            error: String? = nil,
-            executionOrder: Int64? = nil,
-            serialized: JSON? = nil,
-            outputs: JSON? = nil,
-            outputsPreview: String? = nil,
-            parentRunId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            manifestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            manifestS3Id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            events: [JSON]? = nil,
-            tags: [String]? = nil,
-            inputsS3Urls: JSON? = nil,
-            outputsS3Urls: JSON? = nil,
-            s3Urls: JSON? = nil,
-            traceMinStartTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            traceMaxStartTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            childRunIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]? = nil,
-            directChildRunIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]? = nil,
-            parentRunIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]? = nil,
-            feedbackStats: [String: JSON]? = nil,
-            referenceExampleId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            runCount: Int64? = nil,
+            latencyP50: Double? = nil,
+            latencyP99: Double? = nil,
+            firstTokenP50: Double? = nil,
+            firstTokenP99: Double? = nil,
             totalTokens: Int64? = nil,
             promptTokens: Int64? = nil,
             completionTokens: Int64? = nil,
-            promptTokenDetails: [String: Int64]? = nil,
-            completionTokenDetails: [String: Int64]? = nil,
-            totalCost: String? = nil,
-            promptCost: String? = nil,
-            completionCost: String? = nil,
-            promptCostDetails: [String: String]? = nil,
-            completionCostDetails: [String: String]? = nil,
-            priceModelId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            firstTokenTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            messages: [JSON]? = nil
+            medianTokens: Int64? = nil,
+            completionTokensP50: Int64? = nil,
+            promptTokensP50: Int64? = nil,
+            tokensP99: Int64? = nil,
+            completionTokensP99: Int64? = nil,
+            promptTokensP99: Int64? = nil,
+            lastRunStartTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            feedbackStats: JSON? = nil,
+            runFacets: [JSON]? = nil,
+            errorRate: Double? = nil,
+            streamingRate: Double? = nil,
+            totalCost: Double? = nil,
+            promptCost: Double? = nil,
+            completionCost: Double? = nil,
+            costP50: Double? = nil,
+            costP99: Double? = nil,
+            promptTokenDetails: JSON? = nil,
+            completionTokenDetails: JSON? = nil,
+            promptCostDetails: JSON? = nil,
+            completionCostDetails: JSON? = nil
         ) {
-            self.name = name
-            self.runType = runType
-            self.traceId = traceId
-            self.dottedOrder = dottedOrder
-            self.id = id
-            self.status = status
-            self.sessionId = sessionId
-            self.inputs = inputs
-            self.inputsPreview = inputsPreview
-            self.startTime = startTime
-            self.endTime = endTime
-            self.extra = extra
-            self.error = error
-            self.executionOrder = executionOrder
-            self.serialized = serialized
-            self.outputs = outputs
-            self.outputsPreview = outputsPreview
-            self.parentRunId = parentRunId
-            self.manifestId = manifestId
-            self.manifestS3Id = manifestS3Id
-            self.events = events
-            self.tags = tags
-            self.inputsS3Urls = inputsS3Urls
-            self.outputsS3Urls = outputsS3Urls
-            self.s3Urls = s3Urls
-            self.traceMinStartTime = traceMinStartTime
-            self.traceMaxStartTime = traceMaxStartTime
-            self.childRunIds = childRunIds
-            self.directChildRunIds = directChildRunIds
-            self.parentRunIds = parentRunIds
-            self.feedbackStats = feedbackStats
-            self.referenceExampleId = referenceExampleId
+            self.runCount = runCount
+            self.latencyP50 = latencyP50
+            self.latencyP99 = latencyP99
+            self.firstTokenP50 = firstTokenP50
+            self.firstTokenP99 = firstTokenP99
             self.totalTokens = totalTokens
             self.promptTokens = promptTokens
             self.completionTokens = completionTokens
-            self.promptTokenDetails = promptTokenDetails
-            self.completionTokenDetails = completionTokenDetails
+            self.medianTokens = medianTokens
+            self.completionTokensP50 = completionTokensP50
+            self.promptTokensP50 = promptTokensP50
+            self.tokensP99 = tokensP99
+            self.completionTokensP99 = completionTokensP99
+            self.promptTokensP99 = promptTokensP99
+            self.lastRunStartTime = lastRunStartTime
+            self.feedbackStats = feedbackStats
+            self.runFacets = runFacets
+            self.errorRate = errorRate
+            self.streamingRate = streamingRate
             self.totalCost = totalCost
             self.promptCost = promptCost
             self.completionCost = completionCost
+            self.costP50 = costP50
+            self.costP99 = costP99
+            self.promptTokenDetails = promptTokenDetails
+            self.completionTokenDetails = completionTokenDetails
             self.promptCostDetails = promptCostDetails
             self.completionCostDetails = completionCostDetails
-            self.priceModelId = priceModelId
-            self.firstTokenTime = firstTokenTime
-            self.messages = messages
         }
-    }
-}
-
-extension LangSmith.RunPublicDataset.RunType {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "tool": .tool
-            case "chain": .chain
-            case "llm": .llm
-            case "retriever": .retriever
-            case "embedding": .embedding
-            case "prompt": .prompt
-            case "parser": .parser
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .tool: "tool"
-        case .chain: "chain"
-        case .llm: "llm"
-        case .retriever: "retriever"
-        case .embedding: "embedding"
-        case .prompt: "prompt"
-        case .parser: "parser"
-        case .other(let value): value
-        }
-    }
-}
-
-extension LangSmith.RunPublicDataset {
-    public enum RunType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case tool
-        case chain
-        case llm
-        case retriever
-        case embedding
-        case prompt
-        case parser
-        case other(String)
     }
 }

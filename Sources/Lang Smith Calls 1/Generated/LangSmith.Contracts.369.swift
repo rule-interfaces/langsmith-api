@@ -1,7 +1,7 @@
 public import HTTP
 public import HTTP_Router_Reply
 public import Lang_Smith_Contracts_4
-public import Lang_Smith_Types
+public import Lang_Smith_Types_1
 public import Lang_Smith_Types_2
 
 extension LangSmith.Path.V1.Platform {
@@ -16,16 +16,28 @@ extension LangSmith.Path.V1.Platform {
 
 extension LangSmith.Path.V1.Platform.ProductFeedbacks {
     public func create(
-        _ headers: LangSmithContracts4.V1.Platform.ProductFeedbacks.Request.CreateHeaders,
-        _ request: LangSmithContracts4.V1.Platform.ProductFeedbacks.Request.Create
+        category: LangSmithContracts4.V1.Platform.ProductFeedbacks.Request.Create.Category,
+        message: String,
+        source: LangSmithContracts4.V1.Platform.ProductFeedbacks.Request.Create.Source,
+        client: LangSmith.ProductfeedbackClientContext? = nil,
+        idempotencyKey: String? = nil
     ) async throws(LangSmith.Failure) -> LangSmith.ProductfeedbackProductFeedback {
-        try await self.contract.v1.platform.productFeedbacks.create(headers, request).body
+        try await self.contract.v1.platform.productFeedbacks.create(
+            LangSmithContracts4.V1.Platform.ProductFeedbacks.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            LangSmithContracts4.V1.Platform.ProductFeedbacks.Request.Create(category: category, message: message, source: source, client: client)
+        ).body
     }
 
     public func createReply(
-        _ headers: LangSmithContracts4.V1.Platform.ProductFeedbacks.Request.CreateHeaders,
-        _ request: LangSmithContracts4.V1.Platform.ProductFeedbacks.Request.Create
+        category: LangSmithContracts4.V1.Platform.ProductFeedbacks.Request.Create.Category,
+        message: String,
+        source: LangSmithContracts4.V1.Platform.ProductFeedbacks.Request.Create.Source,
+        client: LangSmith.ProductfeedbackClientContext? = nil,
+        idempotencyKey: String? = nil
     ) async throws(LangSmith.Failure) -> HTTP.Reply.Message<LangSmithContracts4.V1.Platform.ProductFeedbacks.Reply.CreateHeaders, LangSmith.ProductfeedbackProductFeedback> {
-        try await self.contract.v1.platform.productFeedbacks.create(headers, request)
+        try await self.contract.v1.platform.productFeedbacks.create(
+            LangSmithContracts4.V1.Platform.ProductFeedbacks.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            LangSmithContracts4.V1.Platform.ProductFeedbacks.Request.Create(category: category, message: message, source: source, client: client)
+        )
     }
 }

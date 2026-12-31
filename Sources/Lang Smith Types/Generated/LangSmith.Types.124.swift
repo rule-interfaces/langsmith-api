@@ -1,16 +1,15 @@
 public import JSON
 public import JSON_Macros
 public import Lang_Smith_Types_1
+public import Lang_Smith_Types_2
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ThreadsQueryThreadsResponseBody: Hashable, Sendable, JSON.Coded {
-        public var items: [LangSmith.ThreadsThreadListItem]?
-        public var nextCursor: String?
+    public struct TracerSessionsDeleteSessionsResponse: Hashable, Sendable, JSON.Coded {
+        public var statuses: [LangSmith.TracerSessionsDeleteSessionStatus]
 
-        public init(items: [LangSmith.ThreadsThreadListItem]? = nil, nextCursor: String? = nil) {
-            self.items = items
-            self.nextCursor = nextCursor
+        public init(statuses: [LangSmith.TracerSessionsDeleteSessionStatus]) {
+            self.statuses = statuses
         }
     }
 }

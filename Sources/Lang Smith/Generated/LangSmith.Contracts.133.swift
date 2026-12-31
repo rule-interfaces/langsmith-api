@@ -1,38 +1,25 @@
-public import Coder
-public import IETF_RFC_3986
-public import IETF_RFC_9562
 public import JSON
 public import Lang_Smith_Calls_1
-public import Lang_Smith_Contracts_3
-public import Lang_Smith_Types
-public import Lang_Smith_Types_1
+import Lang_Smith_Contracts_3
 
 extension LangSmith.Path.V1 {
-    public struct Webhook: Sendable {
+    public struct OrgChart: Sendable {
         package let contract: LangSmithContracts.API
-        package let webhookId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        package let chartId: String
     }
 }
 
 extension LangSmith.Path.V1 {
-    public func webhook(_ webhookId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> LangSmith.Path.V1.Webhook { .init(contract: contract, webhookId: webhookId) }
+    public func orgChart(_ chartId: String) -> LangSmith.Path.V1.OrgChart { .init(contract: contract, chartId: chartId) }
 }
 
-extension LangSmith.Path.V1.Webhook {
-    public func get() async throws(LangSmith.Failure) -> LangSmith.PromptWebhook { try await self.contract.v1.promptWebhooks.get(webhookId: self.webhookId) }
+extension LangSmith.Path.V1.OrgChart {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func get() async throws(LangSmith.Failure) -> JSON { try await self.contract.v1.orgCharts.get(chartId: self.chartId) }
 
-    public func update(
-        includePrompts: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]? = nil,
-        excludePrompts: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]? = nil,
-        url: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
-        headers: JSON? = nil,
-        triggers: [LangSmithContracts3.V1.PromptWebhooks.Request.Update.Triggers]? = nil
-    ) async throws(LangSmith.Failure) -> LangSmith.PromptWebhook {
-        try await self.contract.v1.promptWebhooks.update(
-            webhookId: self.webhookId,
-            LangSmithContracts3.V1.PromptWebhooks.Request.Update(includePrompts: includePrompts, excludePrompts: excludePrompts, url: url, headers: headers, triggers: triggers)
-        )
-    }
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func update() async throws(LangSmith.Failure) -> JSON { try await self.contract.v1.orgCharts.update(chartId: self.chartId) }
 
-    public func delete() async throws(LangSmith.Failure) { try await self.contract.v1.promptWebhooks.delete(webhookId: self.webhookId) }
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func delete() async throws(LangSmith.Failure) -> JSON { try await self.contract.v1.orgCharts.delete(chartId: self.chartId) }
 }

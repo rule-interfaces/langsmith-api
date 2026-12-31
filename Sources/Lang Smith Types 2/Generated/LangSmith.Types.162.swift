@@ -1,55 +1,72 @@
+public import Coder
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EvaluatorsSpendGroup: Hashable, Sendable, JSON.Coded {
-        public var datasetId: String?
-        public var datasetName: String?
-        public var days: [LangSmith.EvaluatorsSpendDay]?
-        public var evaluatorId: String?
-        public var evaluatorName: String?
-        public var prevTotalSpendUsd: Double?
-        public var prevTotalTraceCount: Int64?
-        public var runRuleId: String?
-        public var runRuleName: String?
-        public var sessionId: String?
-        public var sessionName: String?
-        public var spendLimit: LangSmith.EvaluatorsSpendLimit?
-        public var totalSpendUsd: Double?
-        public var totalTraceCount: Int64?
+    public struct AgentplatformAgentEnvironment: Hashable, Sendable, JSON.Coded {
+        public var agentId: String
+        public var environment: LangSmith.AgentplatformAgentEnvironment.Environment
+        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var tracerSessionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var tracerSessionName: String
+        public var identifier: String?
+        public var runtimeBindings: [LangSmith.AgentplatformAgentRuntimeBinding]?
 
         public init(
-            datasetId: String? = nil,
-            datasetName: String? = nil,
-            days: [LangSmith.EvaluatorsSpendDay]? = nil,
-            evaluatorId: String? = nil,
-            evaluatorName: String? = nil,
-            prevTotalSpendUsd: Double? = nil,
-            prevTotalTraceCount: Int64? = nil,
-            runRuleId: String? = nil,
-            runRuleName: String? = nil,
-            sessionId: String? = nil,
-            sessionName: String? = nil,
-            spendLimit: LangSmith.EvaluatorsSpendLimit? = nil,
-            totalSpendUsd: Double? = nil,
-            totalTraceCount: Int64? = nil
+            agentId: String,
+            environment: LangSmith.AgentplatformAgentEnvironment.Environment,
+            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            tracerSessionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            tracerSessionName: String,
+            identifier: String? = nil,
+            runtimeBindings: [LangSmith.AgentplatformAgentRuntimeBinding]? = nil
         ) {
-            self.datasetId = datasetId
-            self.datasetName = datasetName
-            self.days = days
-            self.evaluatorId = evaluatorId
-            self.evaluatorName = evaluatorName
-            self.prevTotalSpendUsd = prevTotalSpendUsd
-            self.prevTotalTraceCount = prevTotalTraceCount
-            self.runRuleId = runRuleId
-            self.runRuleName = runRuleName
-            self.sessionId = sessionId
-            self.sessionName = sessionName
-            self.spendLimit = spendLimit
-            self.totalSpendUsd = totalSpendUsd
-            self.totalTraceCount = totalTraceCount
+            self.agentId = agentId
+            self.environment = environment
+            self.id = id
+            self.tracerSessionId = tracerSessionId
+            self.tracerSessionName = tracerSessionName
+            self.identifier = identifier
+            self.runtimeBindings = runtimeBindings
         }
+    }
+}
+
+extension LangSmith.AgentplatformAgentEnvironment.Environment {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "LOCAL": .local
+            case "DEVELOPMENT": .development
+            case "STAGING": .staging
+            case "PRODUCTION": .production
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .local: "LOCAL"
+        case .development: "DEVELOPMENT"
+        case .staging: "STAGING"
+        case .production: "PRODUCTION"
+        case .other(let value): value
+        }
+    }
+}
+
+extension LangSmith.AgentplatformAgentEnvironment {
+    public enum Environment: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case local
+        case development
+        case staging
+        case production
+        case other(String)
     }
 }

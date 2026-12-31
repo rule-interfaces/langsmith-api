@@ -9,165 +9,63 @@ public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Feedback: Hashable, Sendable, JSON.Coded {
-        public var key: String
+    public struct FeedbackFormula: Hashable, Sendable, JSON.Coded {
+        public var feedbackKey: String
+        public var aggregationType: LangSmith.FeedbackFormula.AggregationType
+        public var formulaParts: [LangSmith.FeedbackFormulaWeightedVariable]
         public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var modifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var score: LangSmith.Feedback.Score?
-        public var value: LangSmith.Feedback.Value?
-        public var comment: String?
-        public var correction: LangSmith.Feedback.Correction?
-        public var feedbackGroupId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var comparativeExperimentId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var runId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var modifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var datasetId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var sessionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var traceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var isRoot: Bool?
-        public var feedbackSource: LangSmith.FeedbackSource?
-        public var extra: JSON?
-        public var feedbackThreadId: String?
 
         public init(
-            key: String,
+            feedbackKey: String,
+            aggregationType: LangSmith.FeedbackFormula.AggregationType,
+            formulaParts: [LangSmith.FeedbackFormulaWeightedVariable],
             id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            modifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            score: LangSmith.Feedback.Score? = nil,
-            value: LangSmith.Feedback.Value? = nil,
-            comment: String? = nil,
-            correction: LangSmith.Feedback.Correction? = nil,
-            feedbackGroupId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            comparativeExperimentId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            runId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            sessionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            traceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            isRoot: Bool? = nil,
-            feedbackSource: LangSmith.FeedbackSource? = nil,
-            extra: JSON? = nil,
-            feedbackThreadId: String? = nil
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            modifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            datasetId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            sessionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
         ) {
-            self.key = key
+            self.feedbackKey = feedbackKey
+            self.aggregationType = aggregationType
+            self.formulaParts = formulaParts
             self.id = id
             self.createdAt = createdAt
             self.modifiedAt = modifiedAt
-            self.score = score
-            self.value = value
-            self.comment = comment
-            self.correction = correction
-            self.feedbackGroupId = feedbackGroupId
-            self.comparativeExperimentId = comparativeExperimentId
-            self.runId = runId
+            self.datasetId = datasetId
             self.sessionId = sessionId
-            self.traceId = traceId
-            self.startTime = startTime
-            self.isRoot = isRoot
-            self.feedbackSource = feedbackSource
-            self.extra = extra
-            self.feedbackThreadId = feedbackThreadId
         }
     }
 }
 
-extension LangSmith.Feedback.Score {
-    public static var coder: LangSmith.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isNumber {
-                    do throws(JSON.Error) {
-                        return .number(try Double.coder.parse(json: json))
-                    } catch {}
-                }
-                if json.isNumber { return .integer(try Int64.coder.parse(json: json)) }
-                if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .number(let value): try Double.coder.json(value)
-                case .integer(let value): try Int64.coder.json(value)
-                case .flag(let value): try Bool.coder.json(value)
-                case .other(let value): value
-                }
+extension LangSmith.FeedbackFormula.AggregationType {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "sum": .sum
+            case "avg": .avg
+            default: .other(rawValue)
             }
-        )
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .sum: "sum"
+        case .avg: "avg"
+        case .other(let value): value
+        }
     }
 }
 
-extension LangSmith.Feedback.Value {
-    public static var coder: LangSmith.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isNumber {
-                    do throws(JSON.Error) {
-                        return .number(try Double.coder.parse(json: json))
-                    } catch {}
-                }
-                if json.isNumber { return .integer(try Int64.coder.parse(json: json)) }
-                if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                if json.isObject { return .object(try JSON.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .number(let value): try Double.coder.json(value)
-                case .integer(let value): try Int64.coder.json(value)
-                case .flag(let value): try Bool.coder.json(value)
-                case .text(let value): try String.coder.json(value)
-                case .object(let value): try JSON.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension LangSmith.Feedback.Correction {
-    public static var coder: LangSmith.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject { return .object(try JSON.coder.parse(json: json)) }
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .object(let value): try JSON.coder.json(value)
-                case .text(let value): try String.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension LangSmith.Feedback {
-    public enum Score: Hashable, Sendable, JSON.Coded {
-        indirect case number(Double)
-        indirect case integer(Int64)
-        indirect case flag(Bool)
-        case other(JSON)
-    }
-}
-
-extension LangSmith.Feedback {
-    public enum Value: Hashable, Sendable, JSON.Coded {
-        indirect case number(Double)
-        indirect case integer(Int64)
-        indirect case flag(Bool)
-        indirect case text(String)
-        indirect case object(JSON)
-        case other(JSON)
-    }
-}
-
-extension LangSmith.Feedback {
-    public enum Correction: Hashable, Sendable, JSON.Coded {
-        indirect case object(JSON)
-        indirect case text(String)
-        case other(JSON)
+extension LangSmith.FeedbackFormula {
+    public enum AggregationType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case sum
+        case avg
+        case other(String)
     }
 }

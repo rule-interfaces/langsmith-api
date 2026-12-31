@@ -1,33 +1,30 @@
+public import Coder
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EvaluatorStructuredOutput: Hashable, Sendable, JSON.Coded {
-        public var hubRef: String?
-        public var prompt: [[JSON]]?
-        public var templateFormat: String?
-        public var schema: JSON?
-        public var variableMapping: [String: String]?
-        public var model: JSON?
-        public var playgroundSettingsId: String?
+    public struct FeedbackSource: Hashable, Sendable, JSON.Coded {
+        public var type: String?
+        public var metadata: JSON?
+        public var userId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
+        public var lsUserId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
+        public var userName: String?
 
         public init(
-            hubRef: String? = nil,
-            prompt: [[JSON]]? = nil,
-            templateFormat: String? = nil,
-            schema: JSON? = nil,
-            variableMapping: [String: String]? = nil,
-            model: JSON? = nil,
-            playgroundSettingsId: String? = nil
+            type: String? = nil,
+            metadata: JSON? = nil,
+            userId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            lsUserId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            userName: String? = nil
         ) {
-            self.hubRef = hubRef
-            self.prompt = prompt
-            self.templateFormat = templateFormat
-            self.schema = schema
-            self.variableMapping = variableMapping
-            self.model = model
-            self.playgroundSettingsId = playgroundSettingsId
+            self.type = type
+            self.metadata = metadata
+            self.userId = userId
+            self.lsUserId = lsUserId
+            self.userName = userName
         }
     }
 }

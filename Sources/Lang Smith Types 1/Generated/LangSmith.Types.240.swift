@@ -3,21 +3,49 @@ public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AuditLogAgentCheck: Hashable, Sendable, JSON.Coded {
-        public var outcome: String
-        public var foundBy: String?
-        public var lsAgentId: String?
-        public var lsAgentUuid: String?
-        public var lsEnvironmentId: String?
-        public var lsEnv: String?
+    public struct AuditLogSSOProvisioning: Hashable, Sendable, JSON.Coded {
+        public var method: LangSmith.AuditLogSSOProvisioning.Method
+        public var organizationRoleId: String?
+        public var workspaceRoleId: String?
+        public var workspaceIds: [String]?
 
-        public init(outcome: String, foundBy: String? = nil, lsAgentId: String? = nil, lsAgentUuid: String? = nil, lsEnvironmentId: String? = nil, lsEnv: String? = nil) {
-            self.outcome = outcome
-            self.foundBy = foundBy
-            self.lsAgentId = lsAgentId
-            self.lsAgentUuid = lsAgentUuid
-            self.lsEnvironmentId = lsEnvironmentId
-            self.lsEnv = lsEnv
+        public init(method: LangSmith.AuditLogSSOProvisioning.Method, organizationRoleId: String? = nil, workspaceRoleId: String? = nil, workspaceIds: [String]? = nil) {
+            self.method = method
+            self.organizationRoleId = organizationRoleId
+            self.workspaceRoleId = workspaceRoleId
+            self.workspaceIds = workspaceIds
         }
+    }
+}
+
+extension LangSmith.AuditLogSSOProvisioning.Method {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "saml": .saml
+            case "oidc": .oidc
+            case "self_hosted_oidc": .selfHostedOidc
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .saml: "saml"
+        case .oidc: "oidc"
+        case .selfHostedOidc: "self_hosted_oidc"
+        case .other(let value): value
+        }
+    }
+}
+
+extension LangSmith.AuditLogSSOProvisioning {
+    public enum Method: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case saml
+        case oidc
+        case selfHostedOidc
+        case other(String)
     }
 }

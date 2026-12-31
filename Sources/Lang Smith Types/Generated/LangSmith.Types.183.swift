@@ -1,19 +1,39 @@
 public import JSON
-public import JSON_Macros
 public import Lang_Smith_Types_1
 public import Lang_Smith_Types_2
 
 extension LangSmith {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct SandboxapiGitMountSpec: Hashable, Sendable, JSON.Coded {
-        public var remoteUrl: String
-        public var ref: LangSmith.SandboxapiGitMountRefSpec?
-        public var refreshIntervalSeconds: Int64?
+    public enum SandboxesSandboxAzureMountAuthConfig: Hashable, Sendable, JSON.Coded {
+        indirect case sandboxesSandboxAzureMountWorkloadIdentityAuthConfig(LangSmith.SandboxesSandboxAzureMountWorkloadIdentityAuthConfig)
+        indirect case sandboxesSandboxAzureMountAccountKeyAuthConfig(LangSmith.SandboxesSandboxAzureMountAccountKeyAuthConfig)
+        indirect case sandboxesSandboxAzureMountSasAuthConfig(LangSmith.SandboxesSandboxAzureMountSASAuthConfig)
+        case other(JSON)
+    }
+}
 
-        public init(remoteUrl: String, ref: LangSmith.SandboxapiGitMountRefSpec? = nil, refreshIntervalSeconds: Int64? = nil) {
-            self.remoteUrl = remoteUrl
-            self.ref = ref
-            self.refreshIntervalSeconds = refreshIntervalSeconds
-        }
+extension LangSmith.SandboxesSandboxAzureMountAuthConfig {
+    public static var coder: LangSmith.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && LangSmith.has(json, ["tenant_id", "client_id"]) {
+                    return .sandboxesSandboxAzureMountWorkloadIdentityAuthConfig(try LangSmith.SandboxesSandboxAzureMountWorkloadIdentityAuthConfig.coder.parse(json: json))
+                }
+                if json.isObject && LangSmith.has(json, ["account_key"]) {
+                    return .sandboxesSandboxAzureMountAccountKeyAuthConfig(try LangSmith.SandboxesSandboxAzureMountAccountKeyAuthConfig.coder.parse(json: json))
+                }
+                if json.isObject && LangSmith.has(json, ["sas_token"]) {
+                    return .sandboxesSandboxAzureMountSasAuthConfig(try LangSmith.SandboxesSandboxAzureMountSASAuthConfig.coder.parse(json: json))
+                }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .sandboxesSandboxAzureMountWorkloadIdentityAuthConfig(let value): try LangSmith.SandboxesSandboxAzureMountWorkloadIdentityAuthConfig.coder.json(value)
+                case .sandboxesSandboxAzureMountAccountKeyAuthConfig(let value): try LangSmith.SandboxesSandboxAzureMountAccountKeyAuthConfig.coder.json(value)
+                case .sandboxesSandboxAzureMountSasAuthConfig(let value): try LangSmith.SandboxesSandboxAzureMountSASAuthConfig.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

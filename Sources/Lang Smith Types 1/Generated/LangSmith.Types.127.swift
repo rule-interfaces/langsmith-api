@@ -1,87 +1,56 @@
-import Coder_Macros
+public import Coder
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BotocoreS3Config: Hashable, Sendable, JSON.Coded {
-        public var addressingStyle: LangSmith.BotocoreS3Config.AddressingStyle?
-        public var useAccelerateEndpoint: Bool?
-        public var payloadSigningEnabled: Bool?
-        @Named("us_east_1_regional_endpoint")
-        public var usEast1RegionalEndpoint: LangSmith.BotocoreS3Config.UsEast1RegionalEndpoint?
+    public struct CustomChartsDataPoint: Hashable, Sendable, JSON.Coded {
+        public var seriesId: String
+        public var timestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var value: LangSmith.CustomChartsDataPoint.Value?
+        public var group: String?
 
-        public init(
-            addressingStyle: LangSmith.BotocoreS3Config.AddressingStyle? = nil,
-            useAccelerateEndpoint: Bool? = nil,
-            payloadSigningEnabled: Bool? = nil,
-            usEast1RegionalEndpoint: LangSmith.BotocoreS3Config.UsEast1RegionalEndpoint? = nil
-        ) {
-            self.addressingStyle = addressingStyle
-            self.useAccelerateEndpoint = useAccelerateEndpoint
-            self.payloadSigningEnabled = payloadSigningEnabled
-            self.usEast1RegionalEndpoint = usEast1RegionalEndpoint
+        public init(seriesId: String, timestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, value: LangSmith.CustomChartsDataPoint.Value? = nil, group: String? = nil) {
+            self.seriesId = seriesId
+            self.timestamp = timestamp
+            self.value = value
+            self.group = group
         }
     }
 }
 
-extension LangSmith.BotocoreS3Config.AddressingStyle {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "auto": .auto
-            case "virtual": .virtual
-            case "path": .path
-            default: .other(rawValue)
+extension LangSmith.CustomChartsDataPoint.Value {
+    public static var coder: LangSmith.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isNumber {
+                    do throws(JSON.Error) {
+                        return .integer(try Int64.coder.parse(json: json))
+                    } catch {}
+                }
+                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
+                if json.isObject { return .object(try JSON.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .integer(let value): try Int64.coder.json(value)
+                case .number(let value): try Double.coder.json(value)
+                case .object(let value): try JSON.coder.json(value)
+                case .other(let value): value
+                }
             }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .auto: "auto"
-        case .virtual: "virtual"
-        case .path: "path"
-        case .other(let value): value
-        }
+        )
     }
 }
 
-extension LangSmith.BotocoreS3Config.UsEast1RegionalEndpoint {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "regional": .regional
-            case "legacy": .legacy
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .regional: "regional"
-        case .legacy: "legacy"
-        case .other(let value): value
-        }
-    }
-}
-
-extension LangSmith.BotocoreS3Config {
-    public enum AddressingStyle: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case auto
-        case virtual
-        case path
-        case other(String)
-    }
-}
-
-extension LangSmith.BotocoreS3Config {
-    public enum UsEast1RegionalEndpoint: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case regional
-        case legacy
-        case other(String)
+extension LangSmith.CustomChartsDataPoint {
+    public enum Value: Hashable, Sendable, JSON.Coded {
+        indirect case integer(Int64)
+        indirect case number(Double)
+        indirect case object(JSON)
+        case other(JSON)
     }
 }

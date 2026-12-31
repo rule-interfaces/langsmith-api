@@ -87,7 +87,7 @@ extension LangSmithContracts.API.V2.Sandboxes.Download.Request {
 }
 
 extension LangSmithContracts.API.V2.Sandboxes.Download.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var range: String?
 
         public init(range: String? = nil) {
@@ -108,7 +108,7 @@ extension LangSmithContracts.API.V2.Sandboxes.Download.Request {
 }
 
 extension LangSmithContracts.API.V2.Sandboxes.Download.Request {
-    public struct HeadHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct HeadHeaders: Hashable, HTTP.Header.Record {
         public var range: String?
 
         public init(range: String? = nil) {

@@ -8,36 +8,33 @@ public import Lang_Smith_Types_2
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CustomChartSeriesOutput: Hashable, Sendable, JSON.Coded {
+    public struct CustomChartSeriesCreate: Hashable, Sendable, JSON.Coded {
         public var name: String
-        public var id: LangSmith.CustomChartSeriesOutput.Id
         public var metadata: JSON?
         public var filters: LangSmith.CustomChartSeriesFilters?
-        public var metric: LangSmith.CustomChartSeriesOutput.Metric?
-        public var projectMetric: LangSmith.CustomChartSeriesOutput.ProjectMetric?
+        public var metric: LangSmith.CustomChartSeriesCreate.Metric?
+        public var projectMetric: LangSmith.CustomChartSeriesCreate.ProjectMetric?
         public var feedbackKey: String?
         public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var metricDefinition: LangSmith.CustomChartSeriesOutput.MetricDefinition?
-        public var groupByDefinitions: [LangSmith.CustomChartSeriesOutput.GroupByDefinitions]?
-        public var filterDefinition: LangSmith.CustomChartSeriesOutput.FilterDefinition?
-        public var groupBy: LangSmith.RunStatsGroupBySeriesResponse?
+        public var metricDefinition: LangSmith.CustomChartSeriesCreate.MetricDefinition?
+        public var groupByDefinitions: [LangSmith.CustomChartSeriesCreate.GroupByDefinitions]?
+        public var filterDefinition: LangSmith.CustomChartSeriesCreate.FilterDefinition?
+        public var groupBy: LangSmith.RunStatsGroupBy?
 
         public init(
             name: String,
-            id: LangSmith.CustomChartSeriesOutput.Id,
             metadata: JSON? = nil,
             filters: LangSmith.CustomChartSeriesFilters? = nil,
-            metric: LangSmith.CustomChartSeriesOutput.Metric? = nil,
-            projectMetric: LangSmith.CustomChartSeriesOutput.ProjectMetric? = nil,
+            metric: LangSmith.CustomChartSeriesCreate.Metric? = nil,
+            projectMetric: LangSmith.CustomChartSeriesCreate.ProjectMetric? = nil,
             feedbackKey: String? = nil,
             workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            metricDefinition: LangSmith.CustomChartSeriesOutput.MetricDefinition? = nil,
-            groupByDefinitions: [LangSmith.CustomChartSeriesOutput.GroupByDefinitions]? = nil,
-            filterDefinition: LangSmith.CustomChartSeriesOutput.FilterDefinition? = nil,
-            groupBy: LangSmith.RunStatsGroupBySeriesResponse? = nil
+            metricDefinition: LangSmith.CustomChartSeriesCreate.MetricDefinition? = nil,
+            groupByDefinitions: [LangSmith.CustomChartSeriesCreate.GroupByDefinitions]? = nil,
+            filterDefinition: LangSmith.CustomChartSeriesCreate.FilterDefinition? = nil,
+            groupBy: LangSmith.RunStatsGroupBy? = nil
         ) {
             self.name = name
-            self.id = id
             self.metadata = metadata
             self.filters = filters
             self.metric = metric
@@ -52,7 +49,7 @@ extension LangSmith {
     }
 }
 
-extension LangSmith.CustomChartSeriesOutput.Metric {
+extension LangSmith.CustomChartSeriesCreate.Metric {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -119,7 +116,7 @@ extension LangSmith.CustomChartSeriesOutput.Metric {
     }
 }
 
-extension LangSmith.CustomChartSeriesOutput.ProjectMetric {
+extension LangSmith.CustomChartSeriesCreate.ProjectMetric {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -166,7 +163,7 @@ extension LangSmith.CustomChartSeriesOutput.ProjectMetric {
     }
 }
 
-extension LangSmith.CustomChartSeriesOutput.MetricDefinition {
+extension LangSmith.CustomChartSeriesCreate.MetricDefinition {
     public static var coder: LangSmith.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
@@ -180,7 +177,7 @@ extension LangSmith.CustomChartSeriesOutput.MetricDefinition {
                     return .customChartFeedbackScoreMetricScalar(try LangSmith.CustomChartFeedbackScoreMetricScalar.coder.parse(json: json))
                 }
                 if json.isObject && json["type"] == .string("percentile") { return .customChartMetricPercentile(try LangSmith.CustomChartMetricPercentile.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("ratio") { return .customChartMetricRatioOutput(try LangSmith.CustomChartMetricRatioOutput.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("ratio") { return .customChartMetricRatioInput(try LangSmith.CustomChartMetricRatioInput.coder.parse(json: json)) }
                 if json.isObject && json["type"] == .string("count") { return .customChartMetricCount(try LangSmith.CustomChartMetricCount.coder.parse(json: json)) }
                 if json.isObject && LangSmith.has(json, ["type", "field"]) { return .customChartMetricScalar(try LangSmith.CustomChartMetricScalar.coder.parse(json: json)) }
                 return .other(json)
@@ -193,7 +190,7 @@ extension LangSmith.CustomChartSeriesOutput.MetricDefinition {
                 case .customChartMetricScalar(let value): try LangSmith.CustomChartMetricScalar.coder.json(value)
                 case .customChartFeedbackScoreMetricPercentile(let value): try LangSmith.CustomChartFeedbackScoreMetricPercentile.coder.json(value)
                 case .customChartMetricPercentile(let value): try LangSmith.CustomChartMetricPercentile.coder.json(value)
-                case .customChartMetricRatioOutput(let value): try LangSmith.CustomChartMetricRatioOutput.coder.json(value)
+                case .customChartMetricRatioInput(let value): try LangSmith.CustomChartMetricRatioInput.coder.json(value)
                 case .other(let value): value
                 }
             }
@@ -201,7 +198,7 @@ extension LangSmith.CustomChartSeriesOutput.MetricDefinition {
     }
 }
 
-extension LangSmith.CustomChartSeriesOutput.GroupByDefinitions {
+extension LangSmith.CustomChartSeriesCreate.GroupByDefinitions {
     public static var coder: LangSmith.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
@@ -220,7 +217,7 @@ extension LangSmith.CustomChartSeriesOutput.GroupByDefinitions {
     }
 }
 
-extension LangSmith.CustomChartSeriesOutput.FilterDefinition {
+extension LangSmith.CustomChartSeriesCreate.FilterDefinition {
     public static var coder: LangSmith.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
@@ -241,30 +238,7 @@ extension LangSmith.CustomChartSeriesOutput.FilterDefinition {
     }
 }
 
-extension LangSmith.CustomChartSeriesOutput.Id {
-    public static var coder: LangSmith.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString {
-                    do throws(JSON.Error) {
-                        return .uuid(try Coder::Coder.Text<IETF.RFC.`9562`.UUID>.coder.parse(json: json))
-                    } catch {}
-                }
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .uuid(let value): try Coder::Coder.Text<IETF.RFC.`9562`.UUID>.coder.json(value)
-                case .text(let value): try String.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension LangSmith.CustomChartSeriesOutput {
+extension LangSmith.CustomChartSeriesCreate {
     public enum Metric: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case runCount
         case latencyP50
@@ -295,7 +269,7 @@ extension LangSmith.CustomChartSeriesOutput {
     }
 }
 
-extension LangSmith.CustomChartSeriesOutput {
+extension LangSmith.CustomChartSeriesCreate {
     public enum ProjectMetric: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case memoryUsage
         case cpuUsage
@@ -316,7 +290,7 @@ extension LangSmith.CustomChartSeriesOutput {
     }
 }
 
-extension LangSmith.CustomChartSeriesOutput {
+extension LangSmith.CustomChartSeriesCreate {
     public enum MetricDefinition: Hashable, Sendable, JSON.Coded {
         indirect case customChartFeedbackCountMetric(LangSmith.CustomChartFeedbackCountMetric)
         indirect case customChartMetricCount(LangSmith.CustomChartMetricCount)
@@ -324,12 +298,12 @@ extension LangSmith.CustomChartSeriesOutput {
         indirect case customChartMetricScalar(LangSmith.CustomChartMetricScalar)
         indirect case customChartFeedbackScoreMetricPercentile(LangSmith.CustomChartFeedbackScoreMetricPercentile)
         indirect case customChartMetricPercentile(LangSmith.CustomChartMetricPercentile)
-        indirect case customChartMetricRatioOutput(LangSmith.CustomChartMetricRatioOutput)
+        indirect case customChartMetricRatioInput(LangSmith.CustomChartMetricRatioInput)
         case other(JSON)
     }
 }
 
-extension LangSmith.CustomChartSeriesOutput {
+extension LangSmith.CustomChartSeriesCreate {
     public enum GroupByDefinitions: Hashable, Sendable, JSON.Coded {
         indirect case customChartGroupByPlain(LangSmith.CustomChartGroupByPlain)
         indirect case customChartGroupByComplex(LangSmith.CustomChartGroupByComplex)
@@ -337,18 +311,10 @@ extension LangSmith.CustomChartSeriesOutput {
     }
 }
 
-extension LangSmith.CustomChartSeriesOutput {
+extension LangSmith.CustomChartSeriesCreate {
     public enum FilterDefinition: Hashable, Sendable, JSON.Coded {
         indirect case customChartFilterByTracingProject(LangSmith.CustomChartFilterByTracingProject)
         indirect case customChartFilterByDataset(LangSmith.CustomChartFilterByDataset)
-        case other(JSON)
-    }
-}
-
-extension LangSmith.CustomChartSeriesOutput {
-    public enum Id: Hashable, Sendable, JSON.Coded {
-        indirect case uuid(Coder::Coder.Text<IETF.RFC.`9562`.UUID>)
-        indirect case text(String)
         case other(JSON)
     }
 }

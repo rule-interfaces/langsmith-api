@@ -4,22 +4,15 @@ public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CreateRepoResponse: Hashable, Sendable, JSON.Coded {
-        public var repo: LangSmith.RepoWithLookups
+    public struct ListReposResponse: Hashable, Sendable, JSON.Coded {
+        public var repos: [LangSmith.RepoWithLookups]
+        public var total: Int64
+        public var nextCursor: String?
 
-        public init(repo: LangSmith.RepoWithLookups) {
-            self.repo = repo
-        }
-    }
-}
-
-extension LangSmith {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct GetRepoResponse: Hashable, Sendable, JSON.Coded {
-        public var repo: LangSmith.RepoWithLookups
-
-        public init(repo: LangSmith.RepoWithLookups) {
-            self.repo = repo
+        public init(repos: [LangSmith.RepoWithLookups], total: Int64, nextCursor: String? = nil) {
+            self.repos = repos
+            self.total = total
+            self.nextCursor = nextCursor
         }
     }
 }

@@ -1,35 +1,20 @@
-public import Coder
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 public import Lang_Smith_Types_1
-public import Lang_Smith_Types_2
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SandboxapiNetworkHistoryQueryResponse: Hashable, Sendable, JSON.Coded {
-        public var coverage: LangSmith.SandboxapiNetworkCoverage?
-        public var items: [LangSmith.SandboxapiNetworkActivity]?
-        public var nextCursor: String?
-        public var snapshotAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var tailCursor: String?
-        public var tailOverflow: Bool?
+    public struct SandboxapiCommandHistoryOutputResponse: Hashable, Sendable, JSON.Coded {
+        public var commandId: String?
+        public var cursor: String?
+        public var stderr: LangSmith.SandboxapiCommandHistoryOutputChunk?
+        public var stdout: LangSmith.SandboxapiCommandHistoryOutputChunk?
 
-        public init(
-            coverage: LangSmith.SandboxapiNetworkCoverage? = nil,
-            items: [LangSmith.SandboxapiNetworkActivity]? = nil,
-            nextCursor: String? = nil,
-            snapshotAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            tailCursor: String? = nil,
-            tailOverflow: Bool? = nil
-        ) {
-            self.coverage = coverage
-            self.items = items
-            self.nextCursor = nextCursor
-            self.snapshotAt = snapshotAt
-            self.tailCursor = tailCursor
-            self.tailOverflow = tailOverflow
+        public init(commandId: String? = nil, cursor: String? = nil, stderr: LangSmith.SandboxapiCommandHistoryOutputChunk? = nil, stdout: LangSmith.SandboxapiCommandHistoryOutputChunk? = nil) {
+            self.commandId = commandId
+            self.cursor = cursor
+            self.stderr = stderr
+            self.stdout = stdout
         }
     }
 }

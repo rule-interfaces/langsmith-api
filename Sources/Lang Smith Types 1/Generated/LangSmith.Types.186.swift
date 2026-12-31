@@ -3,13 +3,17 @@ public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DataPlanesDataPlaneImageRegistry: Hashable, Sendable, JSON.Coded {
-        public var location: String
-        public var repositoryId: String
+    public struct DataPlanesDataPlaneSandboxHostSettings: Hashable, Sendable, JSON.Coded {
+        public var headroomHosts: Int64
+        public var maxHosts: Int64
+        public var maxHostsLimit: Int64
+        public var minHosts: Int64
 
-        public init(location: String, repositoryId: String) {
-            self.location = location
-            self.repositoryId = repositoryId
+        public init(headroomHosts: Int64, maxHosts: Int64, maxHostsLimit: Int64, minHosts: Int64) {
+            self.headroomHosts = headroomHosts
+            self.maxHosts = maxHosts
+            self.maxHostsLimit = maxHostsLimit
+            self.minHosts = minHosts
         }
     }
 }

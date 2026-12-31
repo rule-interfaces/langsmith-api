@@ -4,40 +4,30 @@ public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AgentsAgentRegistry: Hashable, Sendable, JSON.Coded {
-        public var environments: [LangSmith.AgentsAgentRegistryEnvironment]?
-        public var id: String?
-        public var name: String?
-        public var sourceType: LangSmith.AgentsAgentRegistry.SourceType?
-        public var tagKeyId: String?
-        public var tagValueId: String?
+    public struct AgentsAgentBackend: Hashable, Sendable, JSON.Coded {
+        public var computerEnvironment: LangSmith.AgentsComputerEnvironmentReference?
+        public var sandboxConfig: LangSmith.AgentsSandboxConfig?
+        public var type: LangSmith.AgentsAgentBackend.TypeValue?
 
         public init(
-            environments: [LangSmith.AgentsAgentRegistryEnvironment]? = nil,
-            id: String? = nil,
-            name: String? = nil,
-            sourceType: LangSmith.AgentsAgentRegistry.SourceType? = nil,
-            tagKeyId: String? = nil,
-            tagValueId: String? = nil
+            computerEnvironment: LangSmith.AgentsComputerEnvironmentReference? = nil,
+            sandboxConfig: LangSmith.AgentsSandboxConfig? = nil,
+            type: LangSmith.AgentsAgentBackend.TypeValue? = nil
         ) {
-            self.environments = environments
-            self.id = id
-            self.name = name
-            self.sourceType = sourceType
-            self.tagKeyId = tagKeyId
-            self.tagValueId = tagValueId
+            self.computerEnvironment = computerEnvironment
+            self.sandboxConfig = sandboxConfig
+            self.type = type
         }
     }
 }
 
-extension LangSmith.AgentsAgentRegistry.SourceType {
+extension LangSmith.AgentsAgentBackend.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "lsd": .lsd
-            case "mda": .mda
-            case "external": .external
-            case "fleet": .fleet
+            case "state": .state
+            case "sandbox": .sandbox
+            case "computer_environment": .computerEnvironment
             default: .other(rawValue)
             }
     }
@@ -46,21 +36,19 @@ extension LangSmith.AgentsAgentRegistry.SourceType {
 
     public var description: String {
         switch self {
-        case .lsd: "lsd"
-        case .mda: "mda"
-        case .external: "external"
-        case .fleet: "fleet"
+        case .state: "state"
+        case .sandbox: "sandbox"
+        case .computerEnvironment: "computer_environment"
         case .other(let value): value
         }
     }
 }
 
-extension LangSmith.AgentsAgentRegistry {
-    public enum SourceType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case lsd
-        case mda
-        case external
-        case fleet
+extension LangSmith.AgentsAgentBackend {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case state
+        case sandbox
+        case computerEnvironment
         case other(String)
     }
 }

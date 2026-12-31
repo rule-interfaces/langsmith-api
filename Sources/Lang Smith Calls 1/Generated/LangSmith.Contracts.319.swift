@@ -1,5 +1,4 @@
 public import Lang_Smith_Contracts_4
-public import Lang_Smith_Types
 public import Lang_Smith_Types_1
 
 extension LangSmith.Path.V1.Platform.AnnotationQueues {

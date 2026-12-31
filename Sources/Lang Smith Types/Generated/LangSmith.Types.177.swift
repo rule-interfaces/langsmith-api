@@ -1,28 +1,41 @@
-public import Coder
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 public import Lang_Smith_Types_1
+public import Lang_Smith_Types_2
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IssuesSeriesEvidence: Hashable, Sendable, JSON.Coded {
-        public var metricDefinition: LangSmith.RunsanalyticsMetricDefinition
-        public var runFilter: String?
-        public var windowEnd: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var windowStart: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+    public struct DirectoryAgentEntryOutput: Hashable, Sendable, JSON.Coded {
+        public let type: LangSmith.DirectoryAgentEntryOutput.TypeValue
+        public var repoHandle: String
+        public var owner: String
+        public var commitHash: String
+        public var selector: LangSmith.DirectoryDirectorySelector?
 
-        public init(
-            metricDefinition: LangSmith.RunsanalyticsMetricDefinition,
-            runFilter: String? = nil,
-            windowEnd: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            windowStart: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
-        ) {
-            self.metricDefinition = metricDefinition
-            self.runFilter = runFilter
-            self.windowEnd = windowEnd
-            self.windowStart = windowStart
+        public init(repoHandle: String, owner: String, commitHash: String, selector: LangSmith.DirectoryDirectorySelector? = nil) {
+            self.repoHandle = repoHandle
+            self.owner = owner
+            self.commitHash = commitHash
+            self.selector = selector
+            self.type = .agent
         }
+
+        private init(type: LangSmith.DirectoryAgentEntryOutput.TypeValue, repoHandle: String, owner: String, commitHash: String, selector: LangSmith.DirectoryDirectorySelector?) {
+            self.type = type
+            self.repoHandle = repoHandle
+            self.owner = owner
+            self.commitHash = commitHash
+            self.selector = selector
+        }
+    }
+}
+
+extension LangSmith.DirectoryAgentEntryOutput.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension LangSmith.DirectoryAgentEntryOutput {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case agent
     }
 }

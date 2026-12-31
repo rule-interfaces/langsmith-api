@@ -1,17 +1,16 @@
-public import Coder
-public import IETF_RFC_9562
 public import JSON
-import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ThreadshareShareTokenResponseBody: Hashable, Sendable, JSON.Coded {
-        public var shareToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
+    public struct SandboxesUploadResponse: Hashable, Sendable, JSON.Coded {
+        public var path: String?
+        public var written: Int64?
 
-        public init(shareToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
-            self.shareToken = shareToken
+        public init(path: String? = nil, written: Int64? = nil) {
+            self.path = path
+            self.written = written
         }
     }
 }

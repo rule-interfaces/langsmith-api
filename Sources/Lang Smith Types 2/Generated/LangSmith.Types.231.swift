@@ -3,20 +3,47 @@ public import JSON_Macros
 public import Lang_Smith_Types_1
 
 extension LangSmith {
-    @Coded(keys: .snake)
-    public struct ListingRunProgress: Hashable, Sendable, JSON.Coded {
-        public var exportPath: String
-        public var exportedFiles: [String]
-        public var rowsWritten: Int64
-        public var latestCursor: String?
-        public var pendingUpload: LangSmith.ListingPendingUpload?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct SandboxapiCommandHistoryOutputEvent: Hashable, Sendable, JSON.Coded {
+        public var dataOffsetBytes: Int64?
+        public var sizeBytes: Int64?
+        public var stream: LangSmith.SandboxapiCommandHistoryOutputEvent.Stream?
+        public var timestampMicros: Int64?
 
-        public init(exportPath: String, exportedFiles: [String], rowsWritten: Int64, latestCursor: String? = nil, pendingUpload: LangSmith.ListingPendingUpload? = nil) {
-            self.exportPath = exportPath
-            self.exportedFiles = exportedFiles
-            self.rowsWritten = rowsWritten
-            self.latestCursor = latestCursor
-            self.pendingUpload = pendingUpload
+        public init(dataOffsetBytes: Int64? = nil, sizeBytes: Int64? = nil, stream: LangSmith.SandboxapiCommandHistoryOutputEvent.Stream? = nil, timestampMicros: Int64? = nil) {
+            self.dataOffsetBytes = dataOffsetBytes
+            self.sizeBytes = sizeBytes
+            self.stream = stream
+            self.timestampMicros = timestampMicros
         }
+    }
+}
+
+extension LangSmith.SandboxapiCommandHistoryOutputEvent.Stream {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "STDOUT": .stdout
+            case "STDERR": .stderr
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .stdout: "STDOUT"
+        case .stderr: "STDERR"
+        case .other(let value): value
+        }
+    }
+}
+
+extension LangSmith.SandboxapiCommandHistoryOutputEvent {
+    public enum Stream: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case stdout
+        case stderr
+        case other(String)
     }
 }

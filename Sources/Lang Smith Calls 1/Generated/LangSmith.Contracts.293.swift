@@ -4,7 +4,6 @@ public import HTTP_Router_Reply
 public import IETF_RFC_9562
 public import JSON
 public import Lang_Smith_Contracts_3
-public import Lang_Smith_Types
 
 extension LangSmith.Path.V1 {
     public struct Repos: Sendable {

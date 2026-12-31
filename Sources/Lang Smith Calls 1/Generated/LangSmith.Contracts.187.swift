@@ -1,6 +1,5 @@
 public import JSON
 public import Lang_Smith_Contracts_2
-public import Lang_Smith_Types
 public import Lang_Smith_Types_1
 public import Lang_Smith_Types_2
 

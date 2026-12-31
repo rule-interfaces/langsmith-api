@@ -3,17 +3,15 @@ public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DataPlanesDataPlaneSandboxHostSettings: Hashable, Sendable, JSON.Coded {
-        public var headroomHosts: Int64
-        public var maxHosts: Int64
-        public var maxHostsLimit: Int64
-        public var minHosts: Int64
+    public struct DataPlanesDataPlaneTTLSettings: Hashable, Sendable, JSON.Coded {
+        public var enabled: Bool
+        public var longDays: Int64
+        public var shortDays: Int64
 
-        public init(headroomHosts: Int64, maxHosts: Int64, maxHostsLimit: Int64, minHosts: Int64) {
-            self.headroomHosts = headroomHosts
-            self.maxHosts = maxHosts
-            self.maxHostsLimit = maxHostsLimit
-            self.minHosts = minHosts
+        public init(enabled: Bool, longDays: Int64, shortDays: Int64) {
+            self.enabled = enabled
+            self.longDays = longDays
+            self.shortDays = shortDays
         }
     }
 }

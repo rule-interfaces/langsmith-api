@@ -3,25 +3,35 @@ public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GatewayPoliciesRateLimitUsage: Hashable, Sendable, JSON.Coded {
-        public var metric: LangSmith.GatewayPoliciesRateLimitUsage.Metric?
-        public var value: Int64?
-        public var window: LangSmith.GatewayPoliciesRateLimitUsage.Window?
+    public struct DirectoryFileEntry: Hashable, Sendable, JSON.Coded {
+        public let type: LangSmith.DirectoryFileEntry.TypeValue
+        public var content: String
+        public var encoding: LangSmith.DirectoryFileEntry.Encoding?
 
-        public init(metric: LangSmith.GatewayPoliciesRateLimitUsage.Metric? = nil, value: Int64? = nil, window: LangSmith.GatewayPoliciesRateLimitUsage.Window? = nil) {
-            self.metric = metric
-            self.value = value
-            self.window = window
+        public init(content: String, encoding: LangSmith.DirectoryFileEntry.Encoding? = nil) {
+            self.content = content
+            self.encoding = encoding
+            self.type = .file
+        }
+
+        private init(type: LangSmith.DirectoryFileEntry.TypeValue, content: String, encoding: LangSmith.DirectoryFileEntry.Encoding?) {
+            self.type = type
+            self.content = content
+            self.encoding = encoding
         }
     }
 }
 
-extension LangSmith.GatewayPoliciesRateLimitUsage.Metric {
+extension LangSmith.DirectoryFileEntry.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension LangSmith.DirectoryFileEntry.Encoding {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "requests": .requests
-            case "tokens": .tokens
+            case "utf-8": .utf8
+            case "base64": .base64
             default: .other(rawValue)
             }
     }
@@ -30,46 +40,23 @@ extension LangSmith.GatewayPoliciesRateLimitUsage.Metric {
 
     public var description: String {
         switch self {
-        case .requests: "requests"
-        case .tokens: "tokens"
+        case .utf8: "utf-8"
+        case .base64: "base64"
         case .other(let value): value
         }
     }
 }
 
-extension LangSmith.GatewayPoliciesRateLimitUsage.Window {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "minute": .minute
-            case "hour": .hour
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .minute: "minute"
-        case .hour: "hour"
-        case .other(let value): value
-        }
+extension LangSmith.DirectoryFileEntry {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case file
     }
 }
 
-extension LangSmith.GatewayPoliciesRateLimitUsage {
-    public enum Metric: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case requests
-        case tokens
-        case other(String)
-    }
-}
-
-extension LangSmith.GatewayPoliciesRateLimitUsage {
-    public enum Window: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case minute
-        case hour
+extension LangSmith.DirectoryFileEntry {
+    public enum Encoding: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case utf8
+        case base64
         case other(String)
     }
 }

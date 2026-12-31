@@ -5,11 +5,19 @@ public import Lang_Smith_Types_2
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SandboxesSandboxUsageDailyResponse: Hashable, Sendable, JSON.Coded {
-        public var entries: [LangSmith.SandboxesSandboxUsageDaily]
+    public struct SandboxesProxyOutbound: Hashable, Sendable, JSON.Coded {
+        public var url: String
+        public var interceptHttps: Bool?
+        public var requestHeaders: [LangSmith.SandboxesProxyHeader]?
+        public var timeoutSeconds: Int64?
+        public var ttlSeconds: Int64?
 
-        public init(entries: [LangSmith.SandboxesSandboxUsageDaily]) {
-            self.entries = entries
+        public init(url: String, interceptHttps: Bool? = nil, requestHeaders: [LangSmith.SandboxesProxyHeader]? = nil, timeoutSeconds: Int64? = nil, ttlSeconds: Int64? = nil) {
+            self.url = url
+            self.interceptHttps = interceptHttps
+            self.requestHeaders = requestHeaders
+            self.timeoutSeconds = timeoutSeconds
+            self.ttlSeconds = ttlSeconds
         }
     }
 }

@@ -73,7 +73,7 @@ extension LangSmithContracts4.V1.Platform.ProductFeedbacks {
 }
 
 extension LangSmithContracts4.V1.Platform.ProductFeedbacks.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -109,7 +109,7 @@ extension LangSmithContracts4.V1.Platform.ProductFeedbacks {
 }
 
 extension LangSmithContracts4.V1.Platform.ProductFeedbacks.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var location: String?
 
         public init(location: String? = nil) {

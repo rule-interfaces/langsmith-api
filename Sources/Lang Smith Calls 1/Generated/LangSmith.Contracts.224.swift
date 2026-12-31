@@ -3,7 +3,6 @@ public import IETF_RFC_3339
 public import IETF_RFC_9562
 public import JSON
 public import Lang_Smith_Contracts_2
-public import Lang_Smith_Types
 public import Lang_Smith_Types_2
 
 extension LangSmith.Path.V1.Runs {

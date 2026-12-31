@@ -3,11 +3,13 @@ public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AgentsAgentModel: Hashable, Sendable, JSON.Coded {
-        public var id: String?
+    public struct AgentsAgentOptions: Hashable, Sendable, JSON.Coded {
+        public var traceInputsOutputs: Bool?
+        public var userTimezone: String?
 
-        public init(id: String? = nil) {
-            self.id = id
+        public init(traceInputsOutputs: Bool? = nil, userTimezone: String? = nil) {
+            self.traceInputsOutputs = traceInputsOutputs
+            self.userTimezone = userTimezone
         }
     }
 }

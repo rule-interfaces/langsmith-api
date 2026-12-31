@@ -5,11 +5,11 @@ public import Lang_Smith_Types_2
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SandboxesGrepResponse: Hashable, Sendable, JSON.Coded {
-        public var matches: [LangSmith.SandboxapiGrepMatch]?
+    public struct SandboxesGlobResponse: Hashable, Sendable, JSON.Coded {
+        public var matches: [LangSmith.SandboxapiFileInfo]?
         public var truncated: Bool?
 
-        public init(matches: [LangSmith.SandboxapiGrepMatch]? = nil, truncated: Bool? = nil) {
+        public init(matches: [LangSmith.SandboxapiFileInfo]? = nil, truncated: Bool? = nil) {
             self.matches = matches
             self.truncated = truncated
         }

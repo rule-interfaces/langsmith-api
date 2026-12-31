@@ -1,103 +1,123 @@
-public import Coder
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RunGroupStats: Hashable, Sendable, JSON.Coded {
-        public var groupCount: Int64
-        public var runCount: Int64?
-        public var latencyP50: Double?
-        public var latencyP99: Double?
-        public var firstTokenP50: Double?
-        public var firstTokenP99: Double?
-        public var totalTokens: Int64?
-        public var promptTokens: Int64?
-        public var completionTokens: Int64?
-        public var medianTokens: Int64?
-        public var completionTokensP50: Int64?
-        public var promptTokensP50: Int64?
-        public var tokensP99: Int64?
-        public var completionTokensP99: Int64?
-        public var promptTokensP99: Int64?
-        public var lastRunStartTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var feedbackStats: JSON?
-        public var runFacets: [JSON]?
-        public var errorRate: Double?
-        public var streamingRate: Double?
-        public var totalCost: Double?
-        public var promptCost: Double?
-        public var completionCost: Double?
-        public var costP50: Double?
-        public var costP99: Double?
-        public var promptTokenDetails: JSON?
-        public var completionTokenDetails: JSON?
-        public var promptCostDetails: JSON?
-        public var completionCostDetails: JSON?
+    public struct RunsRun: Hashable, Sendable, JSON.Coded {
+        public var address: String?
+        public var dottedOrder: String?
+        public var endTime: String?
+        public var error: String?
+        public var events: [JSON]?
+        public var extra: JSON?
+        public var id: String?
+        public var inputAttachments: JSON?
+        public var inputs: JSON?
+        public var name: String?
+        public var outputAttachments: JSON?
+        public var outputs: JSON?
+        public var parentRunId: String?
+        public var referenceExampleId: String?
+        public var runType: LangSmith.RunsRun.RunType?
+        public var serialized: JSON?
+        public var sessionId: String?
+        public var sessionName: String?
+        public var startTime: String?
+        public var status: String?
+        public var tags: [String]?
+        public var traceId: String?
 
         public init(
-            groupCount: Int64,
-            runCount: Int64? = nil,
-            latencyP50: Double? = nil,
-            latencyP99: Double? = nil,
-            firstTokenP50: Double? = nil,
-            firstTokenP99: Double? = nil,
-            totalTokens: Int64? = nil,
-            promptTokens: Int64? = nil,
-            completionTokens: Int64? = nil,
-            medianTokens: Int64? = nil,
-            completionTokensP50: Int64? = nil,
-            promptTokensP50: Int64? = nil,
-            tokensP99: Int64? = nil,
-            completionTokensP99: Int64? = nil,
-            promptTokensP99: Int64? = nil,
-            lastRunStartTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            feedbackStats: JSON? = nil,
-            runFacets: [JSON]? = nil,
-            errorRate: Double? = nil,
-            streamingRate: Double? = nil,
-            totalCost: Double? = nil,
-            promptCost: Double? = nil,
-            completionCost: Double? = nil,
-            costP50: Double? = nil,
-            costP99: Double? = nil,
-            promptTokenDetails: JSON? = nil,
-            completionTokenDetails: JSON? = nil,
-            promptCostDetails: JSON? = nil,
-            completionCostDetails: JSON? = nil
+            address: String? = nil,
+            dottedOrder: String? = nil,
+            endTime: String? = nil,
+            error: String? = nil,
+            events: [JSON]? = nil,
+            extra: JSON? = nil,
+            id: String? = nil,
+            inputAttachments: JSON? = nil,
+            inputs: JSON? = nil,
+            name: String? = nil,
+            outputAttachments: JSON? = nil,
+            outputs: JSON? = nil,
+            parentRunId: String? = nil,
+            referenceExampleId: String? = nil,
+            runType: LangSmith.RunsRun.RunType? = nil,
+            serialized: JSON? = nil,
+            sessionId: String? = nil,
+            sessionName: String? = nil,
+            startTime: String? = nil,
+            status: String? = nil,
+            tags: [String]? = nil,
+            traceId: String? = nil
         ) {
-            self.groupCount = groupCount
-            self.runCount = runCount
-            self.latencyP50 = latencyP50
-            self.latencyP99 = latencyP99
-            self.firstTokenP50 = firstTokenP50
-            self.firstTokenP99 = firstTokenP99
-            self.totalTokens = totalTokens
-            self.promptTokens = promptTokens
-            self.completionTokens = completionTokens
-            self.medianTokens = medianTokens
-            self.completionTokensP50 = completionTokensP50
-            self.promptTokensP50 = promptTokensP50
-            self.tokensP99 = tokensP99
-            self.completionTokensP99 = completionTokensP99
-            self.promptTokensP99 = promptTokensP99
-            self.lastRunStartTime = lastRunStartTime
-            self.feedbackStats = feedbackStats
-            self.runFacets = runFacets
-            self.errorRate = errorRate
-            self.streamingRate = streamingRate
-            self.totalCost = totalCost
-            self.promptCost = promptCost
-            self.completionCost = completionCost
-            self.costP50 = costP50
-            self.costP99 = costP99
-            self.promptTokenDetails = promptTokenDetails
-            self.completionTokenDetails = completionTokenDetails
-            self.promptCostDetails = promptCostDetails
-            self.completionCostDetails = completionCostDetails
+            self.address = address
+            self.dottedOrder = dottedOrder
+            self.endTime = endTime
+            self.error = error
+            self.events = events
+            self.extra = extra
+            self.id = id
+            self.inputAttachments = inputAttachments
+            self.inputs = inputs
+            self.name = name
+            self.outputAttachments = outputAttachments
+            self.outputs = outputs
+            self.parentRunId = parentRunId
+            self.referenceExampleId = referenceExampleId
+            self.runType = runType
+            self.serialized = serialized
+            self.sessionId = sessionId
+            self.sessionName = sessionName
+            self.startTime = startTime
+            self.status = status
+            self.tags = tags
+            self.traceId = traceId
         }
+    }
+}
+
+extension LangSmith.RunsRun.RunType {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "tool": .tool
+            case "chain": .chain
+            case "llm": .llm
+            case "retriever": .retriever
+            case "embedding": .embedding
+            case "prompt": .prompt
+            case "parser": .parser
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .tool: "tool"
+        case .chain: "chain"
+        case .llm: "llm"
+        case .retriever: "retriever"
+        case .embedding: "embedding"
+        case .prompt: "prompt"
+        case .parser: "parser"
+        case .other(let value): value
+        }
+    }
+}
+
+extension LangSmith.RunsRun {
+    public enum RunType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case tool
+        case chain
+        case llm
+        case retriever
+        case embedding
+        case prompt
+        case parser
+        case other(String)
     }
 }

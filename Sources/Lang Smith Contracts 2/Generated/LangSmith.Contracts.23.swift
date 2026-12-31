@@ -354,7 +354,7 @@ extension LangSmithContracts2.V1.Datasets {
 }
 
 extension LangSmithContracts2.V1.Datasets.Reply {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var xUpdatedExamplesCount: Int64?
 
         public init(xUpdatedExamplesCount: Int64? = nil) {

@@ -3,15 +3,13 @@ public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EvaluatorsSpendDay: Hashable, Sendable, JSON.Coded {
-        public var date: String?
-        public var spendUsd: Double?
-        public var traceCount: Int64?
+    public struct McpVendorsMcpGatewayBinding: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var type: String?
 
-        public init(date: String? = nil, spendUsd: Double? = nil, traceCount: Int64? = nil) {
-            self.date = date
-            self.spendUsd = spendUsd
-            self.traceCount = traceCount
+        public init(id: String? = nil, type: String? = nil) {
+            self.id = id
+            self.type = type
         }
     }
 }

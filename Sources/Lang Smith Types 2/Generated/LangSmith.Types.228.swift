@@ -4,27 +4,28 @@ public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SandboxapiCommandHistoryOutputEvent: Hashable, Sendable, JSON.Coded {
-        public var dataOffsetBytes: Int64?
-        public var sizeBytes: Int64?
-        public var stream: LangSmith.SandboxapiCommandHistoryOutputEvent.Stream?
-        public var timestampMicros: Int64?
+    public struct SandboxesProxyHeader: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        public var type: LangSmith.SandboxesProxyHeader.TypeValue
+        public var isSet: Bool?
+        public var value: String?
 
-        public init(dataOffsetBytes: Int64? = nil, sizeBytes: Int64? = nil, stream: LangSmith.SandboxapiCommandHistoryOutputEvent.Stream? = nil, timestampMicros: Int64? = nil) {
-            self.dataOffsetBytes = dataOffsetBytes
-            self.sizeBytes = sizeBytes
-            self.stream = stream
-            self.timestampMicros = timestampMicros
+        public init(name: String, type: LangSmith.SandboxesProxyHeader.TypeValue, isSet: Bool? = nil, value: String? = nil) {
+            self.name = name
+            self.type = type
+            self.isSet = isSet
+            self.value = value
         }
     }
 }
 
-extension LangSmith.SandboxapiCommandHistoryOutputEvent.Stream {
+extension LangSmith.SandboxesProxyHeader.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "STDOUT": .stdout
-            case "STDERR": .stderr
+            case "plaintext": .plaintext
+            case "opaque": .opaque
+            case "workspace_secret": .workspaceSecret
             default: .other(rawValue)
             }
     }
@@ -33,17 +34,19 @@ extension LangSmith.SandboxapiCommandHistoryOutputEvent.Stream {
 
     public var description: String {
         switch self {
-        case .stdout: "STDOUT"
-        case .stderr: "STDERR"
+        case .plaintext: "plaintext"
+        case .opaque: "opaque"
+        case .workspaceSecret: "workspace_secret"
         case .other(let value): value
         }
     }
 }
 
-extension LangSmith.SandboxapiCommandHistoryOutputEvent {
-    public enum Stream: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case stdout
-        case stderr
+extension LangSmith.SandboxesProxyHeader {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case plaintext
+        case opaque
+        case workspaceSecret
         case other(String)
     }
 }

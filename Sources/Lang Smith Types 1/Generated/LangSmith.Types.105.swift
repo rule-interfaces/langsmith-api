@@ -3,48 +3,31 @@ public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct QueryStrideRequestBody: Hashable, Sendable, JSON.Coded {
-        public var unit: LangSmith.QueryStrideRequestBody.Unit?
-        public var value: Int64?
+    public struct AuthnPublicAuthInfo: Hashable, Sendable, JSON.Coded {
+        public var langsmithChatByokAllowed: Bool?
+        public var langsmithChatHostedAllowed: Bool?
+        public var lsUserId: String?
+        public var organizationId: String?
+        public var tenantId: String?
+        public var userEmail: String?
+        public var userId: String?
 
-        public init(unit: LangSmith.QueryStrideRequestBody.Unit? = nil, value: Int64? = nil) {
-            self.unit = unit
-            self.value = value
+        public init(
+            langsmithChatByokAllowed: Bool? = nil,
+            langsmithChatHostedAllowed: Bool? = nil,
+            lsUserId: String? = nil,
+            organizationId: String? = nil,
+            tenantId: String? = nil,
+            userEmail: String? = nil,
+            userId: String? = nil
+        ) {
+            self.langsmithChatByokAllowed = langsmithChatByokAllowed
+            self.langsmithChatHostedAllowed = langsmithChatHostedAllowed
+            self.lsUserId = lsUserId
+            self.organizationId = organizationId
+            self.tenantId = tenantId
+            self.userEmail = userEmail
+            self.userId = userId
         }
-    }
-}
-
-extension LangSmith.QueryStrideRequestBody.Unit {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "SECOND": .second
-            case "MINUTE": .minute
-            case "HOUR": .hour
-            case "DAY": .day
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .second: "SECOND"
-        case .minute: "MINUTE"
-        case .hour: "HOUR"
-        case .day: "DAY"
-        case .other(let value): value
-        }
-    }
-}
-
-extension LangSmith.QueryStrideRequestBody {
-    public enum Unit: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case second
-        case minute
-        case hour
-        case day
-        case other(String)
     }
 }

@@ -1,22 +1,21 @@
-public import Coder
-public import IETF_RFC_9562
 public import Lang_Smith_Calls_1
-public import Lang_Smith_Contracts_4
-public import Lang_Smith_Types
+import Lang_Smith_Contracts_4
 
 extension LangSmith.Path.V1.Fleet {
-    public struct Agent: Sendable {
+    public struct Secret: Sendable {
         package let contract: LangSmithContracts.API
-        package let agentId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        package let name: String
     }
 }
 
 extension LangSmith.Path.V1.Fleet {
-    public func agent(_ agentId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> LangSmith.Path.V1.Fleet.Agent { .init(contract: contract, agentId: agentId) }
+    public func secret(_ name: String) -> LangSmith.Path.V1.Fleet.Secret { .init(contract: contract, name: name) }
 }
 
-extension LangSmith.Path.V1.Fleet.Agent {
-    public func get(include: LangSmithContracts4.V1.Fleet.Agents.Request.GetQuery.Include? = nil) async throws(LangSmith.Failure) -> LangSmith.LangchainComSmithFleetAgentsAgent {
-        try await self.contract.v1.fleet.agents.get(agentId: self.agentId, LangSmithContracts4.V1.Fleet.Agents.Request.GetQuery(include: include))
+extension LangSmith.Path.V1.Fleet.Secret {
+    public func replace(value: String? = nil) async throws(LangSmith.Failure) {
+        try await self.contract.v1.fleet.secrets.replace(name: self.name, LangSmithContracts4.V1.Fleet.Secrets.Request.Replace(value: value))
     }
+
+    public func delete() async throws(LangSmith.Failure) { try await self.contract.v1.fleet.secrets.delete(name: self.name) }
 }

@@ -4,26 +4,29 @@ public import Lang_Smith_Types_1
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SandboxesProxySecretValue: Hashable, Sendable, JSON.Coded {
-        public var type: LangSmith.SandboxesProxySecretValue.TypeValue
-        public var isSet: Bool?
-        public var value: String?
+    public struct SandboxesProxyAzureWorkloadIdentityConfig: Hashable, Sendable, JSON.Coded {
+        public var tenantId: String
+        public var clientId: String
+        public var subjectScope: String?
+        public var resources: [LangSmith.SandboxesProxyAzureWorkloadIdentityConfig.Resources]?
 
-        public init(type: LangSmith.SandboxesProxySecretValue.TypeValue, isSet: Bool? = nil, value: String? = nil) {
-            self.type = type
-            self.isSet = isSet
-            self.value = value
+        public init(tenantId: String, clientId: String, subjectScope: String? = nil, resources: [LangSmith.SandboxesProxyAzureWorkloadIdentityConfig.Resources]? = nil) {
+            self.tenantId = tenantId
+            self.clientId = clientId
+            self.subjectScope = subjectScope
+            self.resources = resources
         }
     }
 }
 
-extension LangSmith.SandboxesProxySecretValue.TypeValue {
+extension LangSmith.SandboxesProxyAzureWorkloadIdentityConfig.Resources {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "plaintext": .plaintext
-            case "opaque": .opaque
-            case "workspace_secret": .workspaceSecret
+            case "https://storage.azure.com": .httpsStorageAzureCom
+            case "https://vault.azure.net": .httpsVaultAzureNet
+            case "https://management.azure.com": .httpsManagementAzureCom
+            case "https://cognitiveservices.azure.com": .httpsCognitiveservicesAzureCom
             default: .other(rawValue)
             }
     }
@@ -32,19 +35,21 @@ extension LangSmith.SandboxesProxySecretValue.TypeValue {
 
     public var description: String {
         switch self {
-        case .plaintext: "plaintext"
-        case .opaque: "opaque"
-        case .workspaceSecret: "workspace_secret"
+        case .httpsStorageAzureCom: "https://storage.azure.com"
+        case .httpsVaultAzureNet: "https://vault.azure.net"
+        case .httpsManagementAzureCom: "https://management.azure.com"
+        case .httpsCognitiveservicesAzureCom: "https://cognitiveservices.azure.com"
         case .other(let value): value
         }
     }
 }
 
-extension LangSmith.SandboxesProxySecretValue {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case plaintext
-        case opaque
-        case workspaceSecret
+extension LangSmith.SandboxesProxyAzureWorkloadIdentityConfig {
+    public enum Resources: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case httpsStorageAzureCom
+        case httpsVaultAzureNet
+        case httpsManagementAzureCom
+        case httpsCognitiveservicesAzureCom
         case other(String)
     }
 }

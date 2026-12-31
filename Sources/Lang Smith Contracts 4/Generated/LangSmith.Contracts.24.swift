@@ -87,7 +87,7 @@ extension LangSmithContracts4.V1.Platform.Hub.Repos.Files {
 }
 
 extension LangSmithContracts4.V1.Platform.Hub.Repos.Files.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var eTag: String?
 
         public init(eTag: String? = nil) {
@@ -97,7 +97,7 @@ extension LangSmithContracts4.V1.Platform.Hub.Repos.Files.Reply {
 }
 
 extension LangSmithContracts4.V1.Platform.Hub.Repos.Files.Reply {
-    public struct ReplaceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReplaceHeaders: Hashable, HTTP.Header.Record {
         public var location: String?
 
         public init(location: String? = nil) {

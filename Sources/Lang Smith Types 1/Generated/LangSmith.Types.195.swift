@@ -1,16 +1,13 @@
-public import Coder
-public import IETF_RFC_9562
 public import JSON
-import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OCSFResourceDetails: Hashable, Sendable, JSON.Coded {
-        public var uid: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+    public struct CustomChartFeedbackCountMetricParams: Hashable, Sendable, JSON.Coded {
+        public var feedbackKey: String
 
-        public init(uid: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) {
-            self.uid = uid
+        public init(feedbackKey: String) {
+            self.feedbackKey = feedbackKey
         }
     }
 }

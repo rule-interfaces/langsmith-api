@@ -1,24 +1,57 @@
 public import Coder
+public import IETF_RFC_3339
 public import IETF_RFC_9562
 public import Lang_Smith_Calls_1
-import Lang_Smith_Contracts_2
-public import Lang_Smith_Types
-public import Lang_Smith_Types_2
+public import Lang_Smith_Contracts_2
 
-extension LangSmith.Path.V1.ShareToken.Runs {
-    public struct Query: Sendable {
+extension LangSmith.Path.V1.ShareToken.Datasets {
+    public struct Sessions: Sendable {
         package let contract: LangSmithContracts.API
         package let shareToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension LangSmith.Path.V1.ShareToken.Runs {
-    public var query: LangSmith.Path.V1.ShareToken.Runs.Query { .init(contract: contract, shareToken: shareToken) }
+extension LangSmith.Path.V1.ShareToken.Datasets {
+    public var sessions: LangSmith.Path.V1.ShareToken.Datasets.Sessions { .init(contract: contract, shareToken: shareToken) }
 }
 
-extension LangSmith.Path.V1.ShareToken.Runs.Query {
-    @available(*, deprecated, message: "The description marks this call as deprecated.")
-    public func callAsFunction(id: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]? = nil) async throws(LangSmith.Failure) -> LangSmith.ListPublicRunsResponse {
-        try await self.contract.v1.`public`.runs.query(shareToken: self.shareToken, LangSmithContracts2.V1.Public.Runs.Query.RequestValues.CallAsFunction(id: id))
+extension LangSmith.Path.V1.ShareToken.Datasets.Sessions {
+    public func list(
+        id: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]? = nil,
+        name: String? = nil,
+        nameContains: String? = nil,
+        datasetVersion: String? = nil,
+        sortBy: LangSmithContracts2.V1.Public.Datasets.Sessions.Request.ListQuery.SortBy? = nil,
+        sortByDesc: Bool? = nil,
+        sortByFeedbackKey: String? = nil,
+        sortByFeedbackSource: String? = nil,
+        offset: Int64? = nil,
+        limit: Int64? = nil,
+        facets: Bool? = nil,
+        useApproxStats: Bool? = nil,
+        statsStartTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        statsSelect: [String]? = nil,
+        statsFilter: String? = nil
+    ) async throws(LangSmith.Failure) -> [LangSmith.TracerSession] {
+        try await self.contract.v1.`public`.datasets.sessions.list(
+            shareToken: self.shareToken,
+            LangSmithContracts2.V1.Public.Datasets.Sessions.Request.ListQuery(
+                id: id,
+                name: name,
+                nameContains: nameContains,
+                datasetVersion: datasetVersion,
+                sortBy: sortBy,
+                sortByDesc: sortByDesc,
+                sortByFeedbackKey: sortByFeedbackKey,
+                sortByFeedbackSource: sortByFeedbackSource,
+                offset: offset,
+                limit: limit,
+                facets: facets,
+                useApproxStats: useApproxStats,
+                statsStartTime: statsStartTime,
+                statsSelect: statsSelect,
+                statsFilter: statsFilter
+            )
+        )
     }
 }

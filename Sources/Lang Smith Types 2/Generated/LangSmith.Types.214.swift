@@ -3,35 +3,48 @@ public import JSON_Macros
 public import Lang_Smith_Types_1
 
 extension LangSmith {
-    @Coded(keys: .snake)
-    public struct ListingS3Config: Hashable, Sendable, JSON.Coded {
-        public var includeBucketInPrefix: Bool
-        public var prefix: String
-        public var awsRoleArn: String?
-        public var bucketName: String?
-        public var configKwargsS3: LangSmith.ListingBotocoreS3Config?
-        public var endpointUrl: String?
-        public var region: String?
-        public var s3AdditionalKwargs: JSON?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AnnotationqueuesItemKeyAgreement: Hashable, Sendable, JSON.Coded {
+        public var answer: LangSmith.AgreementAnswer?
+        public var hasFinal: Bool?
+        public var state: LangSmith.AnnotationqueuesItemKeyAgreement.State?
 
-        public init(
-            includeBucketInPrefix: Bool,
-            prefix: String,
-            awsRoleArn: String? = nil,
-            bucketName: String? = nil,
-            configKwargsS3: LangSmith.ListingBotocoreS3Config? = nil,
-            endpointUrl: String? = nil,
-            region: String? = nil,
-            s3AdditionalKwargs: JSON? = nil
-        ) {
-            self.includeBucketInPrefix = includeBucketInPrefix
-            self.prefix = prefix
-            self.awsRoleArn = awsRoleArn
-            self.bucketName = bucketName
-            self.configKwargsS3 = configKwargsS3
-            self.endpointUrl = endpointUrl
-            self.region = region
-            self.s3AdditionalKwargs = s3AdditionalKwargs
+        public init(answer: LangSmith.AgreementAnswer? = nil, hasFinal: Bool? = nil, state: LangSmith.AnnotationqueuesItemKeyAgreement.State? = nil) {
+            self.answer = answer
+            self.hasFinal = hasFinal
+            self.state = state
         }
+    }
+}
+
+extension LangSmith.AnnotationqueuesItemKeyAgreement.State {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "agreed": .agreed
+            case "disagreed": .disagreed
+            case "none": .none
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .agreed: "agreed"
+        case .disagreed: "disagreed"
+        case .none: "none"
+        case .other(let value): value
+        }
+    }
+}
+
+extension LangSmith.AnnotationqueuesItemKeyAgreement {
+    public enum State: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case agreed
+        case disagreed
+        case none
+        case other(String)
     }
 }

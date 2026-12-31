@@ -3,17 +3,13 @@ public import JSON_Macros
 
 extension LangSmith {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IntegrationsIntegrationCatalogEntry: Hashable, Sendable, JSON.Coded {
-        public var canInvoke: Bool?
-        public var displayName: String?
-        public var id: String?
-        public var key: String?
+    public struct IntegrationsIntegrationOverride: Hashable, Sendable, JSON.Coded {
+        public var integrationKey: String?
+        public var isEnabled: Bool?
 
-        public init(canInvoke: Bool? = nil, displayName: String? = nil, id: String? = nil, key: String? = nil) {
-            self.canInvoke = canInvoke
-            self.displayName = displayName
-            self.id = id
-            self.key = key
+        public init(integrationKey: String? = nil, isEnabled: Bool? = nil) {
+            self.integrationKey = integrationKey
+            self.isEnabled = isEnabled
         }
     }
 }

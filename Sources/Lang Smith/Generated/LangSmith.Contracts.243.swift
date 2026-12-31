@@ -1,20 +1,12 @@
 public import Lang_Smith_Calls_1
-public import Lang_Smith_Types
 
-extension LangSmith.Path.V2.Sandbox {
-    public struct Activity: Sendable {
+extension LangSmith.Path.V2 {
+    public struct Thread: Sendable {
         package let contract: LangSmithContracts.API
-        package let sandboxId: String
-        package let activityId: String
+        package let threadId: String
     }
 }
 
-extension LangSmith.Path.V2.Sandbox {
-    public func activity(_ activityId: String) -> LangSmith.Path.V2.Sandbox.Activity { .init(contract: contract, sandboxId: sandboxId, activityId: activityId) }
-}
-
-extension LangSmith.Path.V2.Sandbox.Activity {
-    public func get() async throws(LangSmith.Failure) -> LangSmith.SandboxapiNetworkActivity {
-        try await self.contract.v2.sandboxes.networkLogs.get(sandboxId: self.sandboxId, activityId: self.activityId)
-    }
+extension LangSmith.Path.V2 {
+    public func thread(_ threadId: String) -> LangSmith.Path.V2.Thread { .init(contract: contract, threadId: threadId) }
 }
