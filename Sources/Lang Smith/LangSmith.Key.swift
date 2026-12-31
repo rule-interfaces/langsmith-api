@@ -2,7 +2,7 @@ public import IETF_RFC_9110
 public import Lang_Smith_Types
 
 extension LangSmith {
-    @frozen public struct Key: RawRepresentable, Hashable, Sendable {
+    @frozen public struct Key: RawRepresentable, Hashable {
         public let rawValue: String
 
         public init(rawValue: String) {
