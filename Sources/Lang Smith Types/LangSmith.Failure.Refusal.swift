@@ -40,16 +40,15 @@ extension LangSmith.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
-            try LangSmith.Failure.Explanation.coder.serialize(
-                .init(detail: reason.map { .string($0) }, code: code.map { .string($0) }),
-                into: &text
+            text = try LangSmith.Failure.Explanation.coder.serialize(
+                .init(detail: reason.map { .string($0) }, code: code.map { .string($0) })
             )
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 
