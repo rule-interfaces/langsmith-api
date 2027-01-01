@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Coder
 public import HTTP
 import HTTP_Router
@@ -20,7 +21,9 @@ extension LangSmithContracts.API.V2.Threads {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Query: Query.Interface, Sendable {
         public protocol Interface {
-            func stream(_ request: LangSmithContracts.API.V2.Threads.Query.RequestValues.CallAsFunction) async throws(LangSmith.Failure) -> HTTP.Stream<LangSmith.SharedSSEEvent, LangSmith.Failure>
+            func stream(
+                _ request: LangSmithContracts.API.V2.Threads.Query.RequestValues.CallAsFunction
+            ) async throws(LangSmith.Failure) -> Async.Sequence.Witness<LangSmith.SharedSSEEvent, LangSmith.Failure>
             func callAsFunction(_ request: LangSmithContracts.API.V2.Threads.Query.RequestValues.CallAsFunction) async throws(LangSmith.Failure) -> LangSmith.ThreadsQueryThreadsResponseBody
         }
     }

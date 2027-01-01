@@ -1,5 +1,4 @@
-public import HTTP
-public import HTTP_Router_Interface
+public import Async_Sequence
 public import IETF_RFC_4648
 public import Lang_Smith_Calls_1
 public import Lang_Smith_Types_2
@@ -29,7 +28,7 @@ extension LangSmith.Path.V2.Sandbox.Execute.Stream.Start {
         stdinOpen: Bool? = nil,
         timeoutSeconds: Int64? = nil,
         ttlSeconds: Int64? = nil
-    ) async throws(LangSmith.Failure) -> HTTP.Stream<LangSmith.StreamEvent, LangSmith.Failure> {
+    ) async throws(LangSmith.Failure) -> Async.Sequence.Witness<LangSmith.StreamEvent, LangSmith.Failure> {
         try await self.contract.v2.sandboxes.execute.stream.start(
             sandboxId: self.sandboxId,
             LangSmithContracts.API.V2.Sandboxes.Execute.Stream.Start.RequestValues.CallAsFunction(

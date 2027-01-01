@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Coder
 public import Form
 import Form_IETF_RFC_4122
@@ -25,7 +26,7 @@ extension LangSmithContracts.API.V2.Public.Threads.Traces {
                 shareToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
                 traceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
                 _ query: LangSmithContracts.API.V2.Public.Threads.Traces.Runs.Request.GetQuery
-            ) async throws(LangSmith.Failure) -> HTTP.Stream<LangSmith.StreamEvent, LangSmith.Failure>
+            ) async throws(LangSmith.Failure) -> Async.Sequence.Witness<LangSmith.StreamEvent, LangSmith.Failure>
             func get(
                 shareToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
                 traceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,

@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import HTTP
 import HTTP_Router
 public import HTTP_Router_Interface
@@ -20,7 +21,7 @@ extension LangSmithContracts.API.V2.Sandboxes.Execute.Stream {
             func callAsFunction(
                 sandboxId: String,
                 _ request: LangSmithContracts.API.V2.Sandboxes.Execute.Stream.Start.RequestValues.CallAsFunction
-            ) async throws(LangSmith.Failure) -> HTTP.Stream<LangSmith.StreamEvent, LangSmith.Failure>
+            ) async throws(LangSmith.Failure) -> Async.Sequence.Witness<LangSmith.StreamEvent, LangSmith.Failure>
         }
     }
 }

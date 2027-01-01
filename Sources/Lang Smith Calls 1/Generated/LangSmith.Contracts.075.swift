@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Coder
 public import Form
 import Form_IETF_RFC_4122
@@ -25,7 +26,7 @@ extension LangSmithContracts.API.V2.Sql {
             func stream(
                 _ query: LangSmithContracts.API.V2.Sql.Query.RequestValues.CallAsFunctionQuery,
                 _ request: LangSmithContracts.API.V2.Sql.Query.RequestValues.CallAsFunction
-            ) async throws(LangSmith.Failure) -> HTTP.Stream<LangSmith.SharedSSEEvent, LangSmith.Failure>
+            ) async throws(LangSmith.Failure) -> Async.Sequence.Witness<LangSmith.SharedSSEEvent, LangSmith.Failure>
             func callAsFunction(
                 _ query: LangSmithContracts.API.V2.Sql.Query.RequestValues.CallAsFunctionQuery,
                 _ request: LangSmithContracts.API.V2.Sql.Query.RequestValues.CallAsFunction

@@ -21,6 +21,7 @@ let package = Package(
         .trait(name: "Generator", description: "Lang Smith Generator: writes the Generated folders from the pinned description"),
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/async-sequence", branch: "main"),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/coder", branch: "main", traits: ["Macros", "Syntax"]),
         .package(url: "https://github.com/rule-codes/decimal", branch: "main"),
@@ -51,6 +52,7 @@ let package = Package(
                 .target(name: "Lang Smith Types 1"),
                 .target(name: "Lang Smith Types 2"),
                 .target(name: "Lang Smith Types"),
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Form IETF RFC 4122", package: "form"),
@@ -80,6 +82,7 @@ let package = Package(
                 .target(name: "Lang Smith Types 1"),
                 .target(name: "Lang Smith Types 2"),
                 .target(name: "Lang Smith Types"),
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Coder", package: "coder"),
